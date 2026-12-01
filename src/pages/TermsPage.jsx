@@ -1,0 +1,85 @@
+import React from 'react';
+import { FileText, CheckCircle2, AlertTriangle, ShieldCheck, HelpCircle } from 'lucide-react';
+import SEO from '../components/common/SEO';
+
+export default function TermsPage() {
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+      <SEO
+        title="Terms of Service | TaskFlow"
+        description="Review the terms and conditions for using the TaskFlow platform."
+      />
+      {/* Header */}
+      <div className="space-y-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold text-blue-700">
+          <FileText className="w-3.5 h-3.5 text-blue-600" />
+          <span>Legal Agreement</span>
+        </div>
+        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+          Terms of Use
+        </h1>
+        <p className="text-xs sm:text-sm text-slate-500">
+          Last updated: October 2026 • Please review before using TaskFlow
+        </p>
+      </div>
+
+      {/* Main Terms Sections */}
+      <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-10 shadow-2xs space-y-8 text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <section className="space-y-2">
+          <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-indigo-600" />
+            1. Acceptance of Terms
+          </h2>
+          <p>
+            By creating an account, browsing the website, or using any feature of the TaskFlow project management platform, you agree to comply with and be bound by these Terms of Use. If you do not agree to these terms, please do not use the application.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-indigo-600" />
+            2. Account Registration and Security
+          </h2>
+          <p>
+            To access workspace features, you must register for an account using a valid email address and secure password. You are responsible for safeguarding your credentials and for all activities that occur under your authenticated session. You must notify us immediately if you suspect unauthorized access to your account.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 text-amber-600" />
+            3. Acceptable Use Policy
+          </h2>
+          <p>
+            You agree not to misuse TaskFlow services. Prohibited activities include:
+          </p>
+          <ul className="list-disc pl-5 space-y-1 text-slate-500 text-xs">
+            <li>Attempting to bypass authentication or access workspaces you do not belong to.</li>
+            <li>Uploading malicious code, automated bots, or spam into tasks and comments.</li>
+            <li>Conducting denial-of-service attempts or overloading the API rate limits.</li>
+            <li>Impersonating other workspace members or administrators.</li>
+          </ul>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2">
+            <HelpCircle className="w-4 h-4 text-indigo-600" />
+            4. Free-Tier Availability and Disclaimers
+          </h2>
+          <p>
+            TaskFlow is provided on an <strong>"as-is" and "as-available" basis</strong>. The platform is designed as an open portfolio demonstration running on free cloud tiers (such as Render, Vercel, and MongoDB Atlas). Temporary cold-starts, maintenance windows, or service interruptions may occur in accordance with host provider limits.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-base font-bold text-slate-800 tracking-tight">
+            5. Intellectual Property and Content Ownership
+          </h2>
+          <p>
+            You retain all rights to the project titles, task descriptions, and team comments you create in TaskFlow. TaskFlow's codebase, UI design, and logos are open-source assets governed by their respective repository licenses.
+          </p>
+        </section>
+      </div>
+    </div>
+  );
+}

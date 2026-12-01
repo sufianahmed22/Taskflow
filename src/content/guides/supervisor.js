@@ -1,0 +1,106 @@
+import { step, task, qa, word, RULES } from './shared.js';
+
+export const supervisor = {
+  id: 'supervisor',
+  title: 'Project Supervisor',
+  summary: 'You check the finished work of a project. You decide if it is good enough and you help people who are stuck.',
+  who: 'The Owner or an Admin chose you as the supervisor of one or more projects. You can be a Member or an Admin at the same time.',
+  steps: [
+    step('Find your projects', 'Open Projects and use the "Supervisor Projects" tab.', 'You see only the projects you supervise.', '/projects'),
+    step('Open the Tasks board', 'Go to Tasks and look at the "Waiting for review" column.', 'These tasks are waiting for you.', '/tasks'),
+    step('Open a task waiting for review', 'Click the card. Read the description, the checklist and the comments.', 'You can judge the work.', '/tasks'),
+    step('Approve or reject', 'Approve good work. For work that needs changes click "Reject" and write what to fix, then "Confirm Rejection & Send Note".', 'The person is told right away.', '/tasks'),
+    step('Watch for problems', 'A "Task Blocker Reported" box on a task means someone is stuck.', 'You can help them.', '/tasks'),
+    step('Check the bell', 'New work for review and new problems come as notifications.', 'You never miss anything.', '/dashboard'),
+  ],
+  tasks: [
+    task('sup-add-people', 'Add people to my project', [
+      'Open the project from Projects and open the tab "Project Team & Supervisor".',
+      'Under "Project team" click "Add team members".',
+      'Tick the people you want. Only people who are already in the workspace are listed. To add someone new, invite them to the workspace first.',
+      'Click "Add". Each person gets a message in the bell. To take someone off, click the bin button on their row and confirm. Their tasks stay as they are.',
+      'You can do this only on projects you supervise.',
+    ]),
+    task('sup-new-task', 'Create a task from the project page', [
+      'Open the project from Projects.',
+      'Click "New task" at the top of the task list.',
+      'Type the title. The project is already chosen for you. People on this project are listed first, then the rest of the workspace.',
+      'Click "Create Task". It appears in the project list at once, and everyone on the project sees it.',
+      'Only the Owner, Admins and the supervisor of this project can add tasks. Team members work on the tasks they are given.',
+    ]),
+    task('sup-progress', 'Start and complete a project', [
+      'Open the project. The status at the top says "Not started", "In progress" or "Completed".',
+      'People on the project team press "Start project" when they begin. Tasks can still be added later.',
+      'When every task is done, the team, the supervisor, an Admin or the Owner can press "Complete project". It stays disabled, with a reason, while tasks are open or there are no tasks.',
+      'If a new task is added to a completed project, or a finished task is moved back, the project goes back to "In progress" by itself and the supervisor is told.',
+    ]),
+    task('sup-tutorial', 'Take a tutorial of a page', [
+      'Look for the small "Tutorials" button (a cap icon) at the top of the page, next to the bell.',
+      'Press it and pick the page you want to learn about. Only pages your job can open are in the list.',
+      'A short tour opens on the real page. It is look-only: buttons are switched off, so nothing can change while you learn.',
+      'Press "Stop tutorial" or Esc at any time. Pages you finished get a tick next to them.',
+    ]),
+    task('sup-approve', 'Approve a task', [
+      'Open a task whose status is Waiting for review (it says "Awaiting review by project supervisor").',
+      'Check the work.',
+      'Approve it.',
+      'The task becomes Done and each assigned person gets the approval points (15 unless the Owner changed it). Points are paid only once per task, even if the task is reopened later.',
+      'You cannot approve a task that is assigned to you.',
+    ]),
+    task('sup-reject', 'Send work back', [
+      'Open the task and click "Reject".',
+      'Write clear feedback in "Mandatory Revision Feedback for Assignees". The note is required.',
+      'Click "Confirm Rejection & Send Note".',
+      'The task goes back to In Progress with your note on top. The person can fix it and submit again.',
+    ]),
+    task('sup-answer', 'Answer a problem', [
+      'Open the task with "Task Blocker Reported".',
+      'Read the reason.',
+      'Type your help under "Supervisor Guidance & Solution".',
+      'Click "Send Guidance to Team Member".',
+    ]),
+    task('sup-escalate', 'Send a problem to the Owner', [
+      'If you cannot solve it, click "Escalate to Owner" on the task.',
+      'Confirm with "Confirm Escalation to Owner".',
+      'Only the project supervisor can do this step. The Owner will write the final answer.',
+    ]),
+    task('sup-resolve', 'Close a problem', [
+      'When the person is unblocked, click "Mark as Resolved & Unblock".',
+      'The "Needs help" marker disappears. If another open problem remains on the task, the marker stays until that one is resolved too.',
+    ]),
+  ],
+  can: [
+    'Approve work and reject it with feedback, for the projects you supervise.',
+    'Answer problem flags and escalate them to the Owner.',
+    'Mark a task Done directly.',
+    'Edit tasks in your projects.',
+  ],
+  cannot: [
+    'Approve a task that is assigned to you.',
+    'Approve the same task twice - the second click is refused.',
+    'Approve or reject a task that is not Waiting for review.',
+    'Reject without writing a note.',
+    'Change who supervises the project (Owner or Admin only).',
+  ],
+  rules: [RULES.approvalPoints.text, 'A rejected task goes back to In Progress and keeps your note.'],
+  routine: [
+    'Check the Waiting for review column at least once a day.',
+    'Answer problem flags the same day.',
+    'Write feedback that says what to change, not only "bad".',
+    'Look at overdue 24-hour tasks and talk to the people involved.',
+  ],
+  problems: [
+    qa('I cannot approve a task.', 'Check that the task is Waiting for review, that you are the supervisor of that project (or an Admin/Owner), and that it is not assigned to you.'),
+    qa('The message says "This task has already been reviewed".', 'Someone approved or rejected it a moment earlier. Refresh the page.'),
+    qa('The message says "This task is not waiting for review".', 'The person moved it out of Waiting for review, or it was never submitted. Ask them to click "Submit for Review".'),
+    qa('Can I escalate a problem?', 'Yes, only supervisors can send a problem to the Owner.'),
+    qa('I am no longer the supervisor.', 'An Owner or Admin changed it. Projects you no longer supervise leave your "Supervisor Projects" tab.'),
+    qa('Did I give points twice?', 'No. Points are paid once per task, even when a task is reopened and approved again.'),
+    qa('I want to close a task but it is not Waiting for review.', 'You can change its status to Done yourself, but no points are given. Ask the person to submit it if points matter.'),
+    qa('The person was removed from the workspace.', 'Their tasks become unassigned. If they were a project supervisor, the Owner becomes the supervisor.'),
+  ],
+  words: [
+    word('Revision note', 'Your written feedback when you reject work.'),
+    word('Escalate', 'Send a problem to the Workspace Owner when you cannot solve it.'),
+  ],
+};

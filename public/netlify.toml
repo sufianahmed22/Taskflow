@@ -1,0 +1,20 @@
+# NOTE: Netlify only reads netlify.toml from the base of the site, NOT from the publish folder.
+# This copy is therefore documentation. What Netlify really applies:
+#   - public/_redirects  (single-page-app rule)
+#   - public/_headers    (security headers)
+#   - Dashboard settings: build command "npm run build", publish directory "dist"
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
