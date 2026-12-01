@@ -9,8 +9,8 @@ function Tbl({ caption, head, rows }) {
     <div className="overflow-x-auto">
       <table className="w-full text-xs text-left border-collapse">
         <caption className="text-left text-sm font-bold mb-2">{caption}</caption>
-        <thead><tr className="border-b border-slate-200">{head.map((h) => <th key={h} scope="col" className="py-2 pr-4 font-bold text-slate-600">{h}</th>)}</tr></thead>
-        <tbody>{rows.map((r, i) => <tr key={i} className="border-b border-slate-100">{r.map((c, j) => (j === 0 ? <th key={j} scope="row" className="py-2 pr-4 font-semibold">{c}</th> : <td key={j} className="py-2 pr-4">{c}</td>))}</tr>)}</tbody>
+        <thead><tr className="border-b border-slate-200 dark:border-slate-800">{head.map((h) => <th key={h} scope="col" className="py-2 pr-4 font-bold text-slate-600 dark:text-slate-300">{h}</th>)}</tr></thead>
+        <tbody>{rows.map((r, i) => <tr key={i} className="border-b border-slate-100 dark:border-slate-800">{r.map((c, j) => (j === 0 ? <th key={j} scope="row" className="py-2 pr-4 font-semibold">{c}</th> : <td key={j} className="py-2 pr-4">{c}</td>))}</tr>)}</tbody>
       </table>
     </div>
   );
@@ -34,17 +34,17 @@ export default function ProjectCharts({ projectId, from, to }) {
     return () => { alive = false; };
   }, [projectId, from, to]);
 
-  if (!projectId) return <p className="text-xs text-slate-600 print:hidden">{T.pickProject}</p>;
+  if (!projectId) return <p className="text-xs text-slate-600 print:hidden dark:text-slate-300">{T.pickProject}</p>;
   return (
     <section aria-labelledby={`${id}-h`} className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 space-y-4">
       <h2 id={`${id}-h`} className="text-sm font-bold">{burn?.project?.name ? `${burn.project.name}: ${T.burndown}` : T.burndown}</h2>
       <div aria-live="polite">
         {!burn && !error && <p className="text-xs">{T.loading}</p>}
-        {error && <p role="alert" className="text-xs font-medium text-rose-700">{error}</p>}
+        {error && <p role="alert" className="text-xs font-medium text-rose-700 dark:text-rose-300">{error}</p>}
       </div>
       {burn && vel && (
         <>
-          <p className="text-[11px] text-slate-600">{T.note}</p>
+          <p className="text-[11px] text-slate-600 dark:text-slate-300">{T.note}</p>
           <div role="img" aria-label={T.burndownLabel} className="h-56 w-full print:hidden">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={burn.days} margin={{ top: 4, right: 8, left: -16, bottom: 0 }}>
@@ -64,7 +64,7 @@ export default function ProjectCharts({ projectId, from, to }) {
             </ResponsiveContainer>
           </div>
           <p className="text-xs font-semibold">{T.average(vel.average)}</p>
-          <button type="button" aria-expanded={table} onClick={() => setTable((v) => !v)} className="min-h-[44px] px-4 rounded-xl text-xs font-bold border border-slate-300 print:hidden focus-visible:ring-2 focus-visible:ring-indigo-500">{table ? T.hideTable : T.showTable}</button>
+          <button type="button" aria-expanded={table} onClick={() => setTable((v) => !v)} className="min-h-[44px] px-4 rounded-xl text-xs font-bold border border-slate-300 print:hidden focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-slate-700">{table ? T.hideTable : T.showTable}</button>
           <div className={table ? 'space-y-4' : 'hidden print:block space-y-4'}>
             <Tbl caption={T.burndown} head={[T.colDate, T.colTotal, T.colDone, T.colLeft, T.colIdeal]} rows={burn.days.map((d) => [d.date, d.total, d.done, d.remaining, d.ideal])} />
             <Tbl caption={T.velocity} head={[T.colWeek, T.colDone]} rows={vel.weeks.map((w) => [w.weekStart, w.completed])} />

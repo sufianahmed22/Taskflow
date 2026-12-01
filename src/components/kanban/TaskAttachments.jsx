@@ -177,7 +177,7 @@ export default function TaskAttachments({ taskId, currentUserId, canManage = fal
       </p>
 
       {loading ? (
-        <p className="text-xs text-slate-500">Loading files...</p>
+        <p className="text-xs text-slate-500 dark:text-slate-400">Loading files...</p>
       ) : items.length === 0 ? (
         <p className="text-sm text-slate-600 dark:text-slate-300">{FILE_TEXT.empty}</p>
       ) : (
@@ -201,7 +201,7 @@ export default function TaskAttachments({ taskId, currentUserId, canManage = fal
                     type="button"
                     onClick={() => remove(item)}
                     aria-label={`Remove ${item.name}`}
-                    className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+                    className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-slate-400 dark:hover:text-rose-400"
                   >
                     <Trash2 className="w-4 h-4" aria-hidden="true" />
                   </button>

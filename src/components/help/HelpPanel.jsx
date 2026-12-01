@@ -101,7 +101,7 @@ export function HelpPanel({ open, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close help"
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-slate-400"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>

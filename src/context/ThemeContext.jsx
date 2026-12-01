@@ -2,31 +2,52 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const ThemeContext = createContext(null);
 
+export const THEME_KEY = 'taskflow_theme';
+const META_COLOR = { light: '#f8fafc', dark: '#020617' };
+
+// Storage can be blocked (private mode, strict settings): never let that crash the app.
+const readSaved = () => {
+  try {
+    return localStorage.getItem(THEME_KEY);
+  } catch {
+    return null;
+  }
+};
+const writeSaved = (value) => {
+  try {
+    localStorage.setItem(THEME_KEY, value);
+  } catch {
+    /* the choice just won't be remembered */
+  }
+};
+
+// Light unless the person chose dark. The device setting is deliberately ignored.
+const normalize = (value) => (value === 'dark' ? 'dark' : 'light');
+
+const applyTheme = (theme) => {
+  const root = document.documentElement;
+  root.classList.toggle('dark', theme === 'dark');
+  root.style.colorScheme = theme;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', META_COLOR[theme]);
+};
+
 export const ThemeProvider = ({ children }) => {
-  const [theme, setThemeState] = useState(() => {
-    // 1. Check local storage
-    const saved = localStorage.getItem('taskflow_theme');
-    if (saved === 'dark' || saved === 'light') {
-      return saved;
-    }
-    // 2. Fall back to system preference
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
-    return 'light';
-  });
+  const [theme, setThemeState] = useState(() => normalize(readSaved()));
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-      root.style.colorScheme = 'dark';
-    } else {
-      root.classList.remove('dark');
-      root.style.colorScheme = 'light';
-    }
-    localStorage.setItem('taskflow_theme', theme);
+    applyTheme(theme);
+    writeSaved(theme);
   }, [theme]);
+
+  // Another tab changed the theme: follow it.
+  useEffect(() => {
+    const onStorage = (e) => {
+      if (e.key === THEME_KEY) setThemeState(normalize(e.newValue));
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
 
   const toggleTheme = () => {
     setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
@@ -59,5 +80,3 @@ export const useTheme = () => {
   }
   return context;
 };
-
-export default ThemeContext;

@@ -17,7 +17,7 @@ export default function FeedbackPage() {
         <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">{T.intro}</p>
       </div>
       {user?.isSuperAdmin ? (
-        <p className="text-sm">{T.superAdminNote} <Link to="/admin" className="font-bold text-indigo-600 underline">{T.superAdminLink}</Link></p>
+        <p className="text-sm">{T.superAdminNote} <Link to="/admin" className="font-bold text-indigo-600 underline dark:text-indigo-400">{T.superAdminLink}</Link></p>
       ) : (
         <FeedbackForm fromPath={fromPath} />
       )}

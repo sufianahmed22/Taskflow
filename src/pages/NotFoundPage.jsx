@@ -10,8 +10,8 @@ export default function NotFoundPage() {
       <div className="w-14 h-14 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 rounded-2xl flex items-center justify-center mx-auto mb-4">
         <HelpCircle className="w-8 h-8" />
       </div>
-      <h2 className="text-2xl font-bold text-slate-800">Page Not Found</h2>
-      <p className="text-sm text-slate-500 mt-2 mb-6">
+      <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100">Page Not Found</h2>
+      <p className="text-sm text-slate-500 mt-2 mb-6 dark:text-slate-400">
         The route you are trying to access does not exist or has moved.
       </p>
       <Link

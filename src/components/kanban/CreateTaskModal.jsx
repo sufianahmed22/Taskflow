@@ -157,18 +157,18 @@ export const CreateTaskModal = ({
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && (
-          <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
+          <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-300">
             {error}
           </div>
         )}
 
         {/* Project Select */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 dark:text-slate-300">
             Project <span className="text-rose-500">*</span>
           </label>
           {lockProject ? (
-            <p className="w-full text-xs font-semibold bg-slate-100 border border-slate-200 rounded-xl px-3 py-2.5 text-slate-800" data-testid="locked-project">
+            <p className="w-full text-xs font-semibold bg-slate-100 border border-slate-200 rounded-xl px-3 py-2.5 text-slate-800 dark:bg-slate-800 dark:border-slate-800 dark:text-slate-100" data-testid="locked-project">
               {projects.find((p) => p._id === projectId)?.name || projects[0]?.name}
             </p>
           ) : (
@@ -176,7 +176,7 @@ export const CreateTaskModal = ({
             value={projectId}
             onChange={(e) => setProjectId(e.target.value)}
             required
-            className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all"
+            className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all dark:bg-slate-800/60 dark:border-slate-800 dark:focus:bg-slate-900"
           >
             <option value="" disabled>
               Select a project...
@@ -201,7 +201,7 @@ export const CreateTaskModal = ({
 
         {/* Description */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 dark:text-slate-300">
             Description
           </label>
           <textarea
@@ -209,20 +209,20 @@ export const CreateTaskModal = ({
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Add any relevant details, requirements, or links..."
-            className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl p-3 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all resize-none"
+            className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl p-3 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all resize-none dark:bg-slate-800/60 dark:border-slate-800 dark:focus:bg-slate-900"
           />
         </div>
 
         {/* Status & Priority Row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 dark:text-slate-300">
               Column Status
             </label>
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all"
+              className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all dark:bg-slate-800/60 dark:border-slate-800 dark:focus:bg-slate-900"
             >
               <option value="todo">To Do</option>
               <option value="in-progress">In Progress</option>
@@ -232,13 +232,13 @@ export const CreateTaskModal = ({
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 dark:text-slate-300">
               Priority
             </label>
             <select
               value={priority}
               onChange={(e) => setPriority(e.target.value)}
-              className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all"
+              className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all dark:bg-slate-800/60 dark:border-slate-800 dark:focus:bg-slate-900"
             >
               <option value="low">Low</option>
               <option value="medium">Medium</option>
@@ -250,7 +250,7 @@ export const CreateTaskModal = ({
 
         {/* Due Date */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 dark:text-slate-300">
             Due Date
           </label>
           <div className="relative">
@@ -258,7 +258,7 @@ export const CreateTaskModal = ({
               type="date"
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
-              className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all"
+              className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all dark:bg-slate-800/60 dark:border-slate-800 dark:focus:bg-slate-900"
             />
           </div>
         </div>
@@ -266,20 +266,20 @@ export const CreateTaskModal = ({
         <NewTaskRepeat value={repeat} onChange={setRepeat} blocked={isDailyTask} />
 
         {/* 24-Hour Priority Task & Gamification Flag */}
-        <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1">
+        <div className="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 space-y-1 dark:border-amber-800">
           <label className="flex items-center gap-2 cursor-pointer select-none">
             <input
               type="checkbox"
               checked={isDailyTask}
               disabled={Boolean(repeat)}
               onChange={(e) => setIsDailyTask(e.target.checked)}
-              className="w-4 h-4 rounded text-amber-600 focus:ring-amber-500 border-slate-300 cursor-pointer"
+              className="w-4 h-4 rounded text-amber-600 focus:ring-amber-500 border-slate-300 cursor-pointer dark:text-amber-400 dark:border-slate-700"
             />
-            <span className="text-xs font-extrabold text-amber-900 flex items-center gap-1.5">
+            <span className="text-xs font-extrabold text-amber-900 flex items-center gap-1.5 dark:text-amber-200">
               ⚡ 24-Hour Daily Task (1-Day Deadline)
             </span>
           </label>
-          <p className="text-[11px] text-amber-800 leading-relaxed pl-6">
+          <p className="text-[11px] text-amber-800 leading-relaxed pl-6 dark:text-amber-300">
             Must be completed within 24 hours. If overdue, <strong>10 points</strong> will be deducted from assigned team members.{' '}
             <InfoTip text={HELP_TIPS.dailyTask} label="What is a 24-hour task?" />
           </p>
@@ -288,10 +288,10 @@ export const CreateTaskModal = ({
         {/* Assignees (Workspace Members). People on this project come first when the project is known. */}
         {workspaceMembers.length > 0 && (
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 dark:text-slate-300">
               Assign Team Members
             </label>
-            <div className="space-y-2 max-h-40 overflow-y-auto p-2 bg-slate-50/70 border border-slate-200/70 rounded-xl">
+            <div className="space-y-2 max-h-40 overflow-y-auto p-2 bg-slate-50/70 border border-slate-200/70 rounded-xl dark:bg-slate-800/60 dark:border-slate-800/70">
               {(() => {
                 const people = workspaceMembers
                   .map((member) => member.user || member.userId)
@@ -310,7 +310,7 @@ export const CreateTaskModal = ({
                       className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-medium transition-all ${
                         isSelected
                           ? 'bg-indigo-600 text-white shadow-2xs'
-                          : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300'
+                          : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:border-slate-700'
                       }`}
                     >
                       <span>{memberUser.name}</span>
@@ -321,12 +321,12 @@ export const CreateTaskModal = ({
                 return (
                   <>
                     <div role="group" aria-label="On this project">
-                      <p className="text-[11px] font-bold text-slate-600 mb-1">On this project</p>
+                      <p className="text-[11px] font-bold text-slate-600 mb-1 dark:text-slate-300">On this project</p>
                       <div className="flex flex-wrap gap-2">{first.map(chip)}</div>
                     </div>
                     {rest.length > 0 && (
                       <div role="group" aria-label="Others in the workspace">
-                        <p className="text-[11px] font-bold text-slate-600 mb-1">Others in the workspace</p>
+                        <p className="text-[11px] font-bold text-slate-600 mb-1 dark:text-slate-300">Others in the workspace</p>
                         <div className="flex flex-wrap gap-2">{rest.map(chip)}</div>
                       </div>
                     )}
@@ -339,21 +339,21 @@ export const CreateTaskModal = ({
 
         {/* Labels / Tags */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 dark:text-slate-300">
             Labels (Press Enter to add)
             <InfoTip text={HELP_TIPS.labels} label="What are labels?" />
           </label>
-          <div className="flex flex-wrap items-center gap-1.5 p-2 bg-slate-50/70 border border-slate-200/70 rounded-xl focus-within:bg-white focus-within:ring-2 focus-within:ring-indigo-500/20 focus-within:border-indigo-600 transition-all">
+          <div className="flex flex-wrap items-center gap-1.5 p-2 bg-slate-50/70 border border-slate-200/70 rounded-xl focus-within:bg-white focus-within:ring-2 focus-within:ring-indigo-500/20 focus-within:border-indigo-600 transition-all dark:bg-slate-800/60 dark:border-slate-800/70 dark:focus-within:bg-slate-900">
             {labels.map((l, i) => (
               <span
                 key={i}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-md px-2 py-0.5"
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-md px-2 py-0.5 dark:text-indigo-300 dark:bg-indigo-950/40 dark:border-indigo-800"
               >
                 #{l}
                 <button
                   type="button"
                   onClick={() => handleRemoveLabel(l)}
-                  className="hover:text-rose-600 ml-0.5"
+                  className="hover:text-rose-600 ml-0.5 dark:hover:text-rose-400"
                 >
                   &times;
                 </button>
@@ -372,7 +372,7 @@ export const CreateTaskModal = ({
 
         {/* Subtasks Section */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 dark:text-slate-300">
             Subtask Checklist
           </label>
           <div className="space-y-2">
@@ -388,7 +388,7 @@ export const CreateTaskModal = ({
                     handleAddSubtask();
                   }
                 }}
-                className="flex-1 text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all"
+                className="flex-1 text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all dark:bg-slate-800/60 dark:border-slate-800 dark:focus:bg-slate-900"
               />
               <Button
                 type="button"
@@ -405,15 +405,15 @@ export const CreateTaskModal = ({
                 {subtasks.map((st, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-200/60 text-xs"
+                    className="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-200/60 text-xs dark:bg-slate-800/60 dark:border-slate-800/60"
                   >
-                    <span className="text-slate-700 font-medium truncate">
+                    <span className="text-slate-700 font-medium truncate dark:text-slate-300">
                       {st.title}
                     </span>
                     <button
                       type="button"
                       onClick={() => handleRemoveSubtask(idx)}
-                      className="text-slate-400 hover:text-rose-600 transition-colors"
+                      className="text-slate-400 hover:text-rose-600 transition-colors dark:hover:text-rose-400"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>

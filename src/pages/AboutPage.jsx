@@ -37,14 +37,14 @@ export default function AboutPage() {
       />
       {/* Header Banner */}
       <div className="space-y-3 text-center sm:text-left">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-700">
-          <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-700 dark:bg-indigo-950/40 dark:border-indigo-800 dark:text-indigo-300">
+          <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
           <span>Our Vision & Architecture</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight dark:text-slate-100">
           About TaskFlow
         </h1>
-        <p className="text-sm sm:text-base text-slate-500 max-w-2xl leading-relaxed">
+        <p className="text-sm sm:text-base text-slate-500 max-w-2xl leading-relaxed dark:text-slate-400">
           TaskFlow was engineered from the ground up to demonstrate a complete, production-grade MERN web application with a focus on simplicity, speed, and real-time collaboration.
         </p>
       </div>
@@ -53,61 +53,61 @@ export default function AboutPage() {
       <TutorialSection className="!px-0" />
 
       {/* Mission & Problem Statement */}
-      <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-2xs space-y-4">
-        <h2 className="text-lg font-bold text-slate-800 tracking-tight">
+      <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-2xs space-y-4 dark:bg-slate-900 dark:border-slate-800/80">
+        <h2 className="text-lg font-bold text-slate-800 tracking-tight dark:text-slate-100">
           The Motivation
         </h2>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed dark:text-slate-300">
           Many modern project management platforms have become bloated, sluggish, and burdened by expensive enterprise pricing tiers. TaskFlow strips away the complexity to deliver what development and product teams care about most: <strong>clear workspaces, fast visual task board management, and rock-solid team permission boundaries.</strong>
         </p>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed dark:text-slate-300">
           Designed with a strict <strong>$0 budget principle</strong>, TaskFlow showcases how to leverage free modern development tools, cloud databases (MongoDB Atlas), and contemporary web frameworks without compromising on security or code quality.
         </p>
       </div>
 
       {/* Pillars of Engineering */}
       <div className="space-y-4">
-        <h2 className="text-lg font-bold text-slate-800 tracking-tight">
+        <h2 className="text-lg font-bold text-slate-800 tracking-tight dark:text-slate-100">
           Core Engineering Principles
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-2">
-            <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-2 dark:bg-slate-900 dark:border-slate-800/80">
+            <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold dark:bg-indigo-950/40 dark:text-indigo-400">
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <h3 className="text-sm font-bold text-slate-800">Security By Default</h3>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">Security By Default</h3>
+            <p className="text-xs text-slate-500 leading-relaxed dark:text-slate-400">
               Passwords hashed with bcrypt, input schemas validated with Zod, and authentication tokens delivered strictly via HTTP-only SameSite cookies to protect against script injection.
             </p>
           </div>
 
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-2">
-            <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-2 dark:bg-slate-900 dark:border-slate-800/80">
+            <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold dark:bg-purple-950/40 dark:text-purple-400">
               <Users className="w-5 h-5" />
             </div>
-            <h3 className="text-sm font-bold text-slate-800">Multi-Tenant Boundaries</h3>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">Multi-Tenant Boundaries</h3>
+            <p className="text-xs text-slate-500 leading-relaxed dark:text-slate-400">
               Every project, task, and activity log is strictly scoped to its parent workspace. Custom middleware ensures zero accidental cross-team data access.
             </p>
           </div>
 
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-2">
-            <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-2 dark:bg-slate-900 dark:border-slate-800/80">
+            <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold dark:bg-emerald-950/40 dark:text-emerald-400">
               <Code2 className="w-5 h-5" />
             </div>
-            <h3 className="text-sm font-bold text-slate-800">Flat Backend Simplicity</h3>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">Flat Backend Simplicity</h3>
+            <p className="text-xs text-slate-500 leading-relaxed dark:text-slate-400">
               A streamlined, flat Express backend layout with no redundant nested folders, standardizing controllers, middleware, models, routes, and utilities.
             </p>
           </div>
 
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-2">
-            <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-2 dark:bg-slate-900 dark:border-slate-800/80">
+            <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold dark:bg-blue-950/40 dark:text-blue-400">
               <Zap className="w-5 h-5" />
             </div>
-            <h3 className="text-sm font-bold text-slate-800">Test-Driven Verification</h3>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">Test-Driven Verification</h3>
+            <p className="text-xs text-slate-500 leading-relaxed dark:text-slate-400">
               Automated testing suites using Vitest and Supertest prove that authentication, permissions, and health diagnostics remain regression-free.
             </p>
           </div>
@@ -115,25 +115,25 @@ export default function AboutPage() {
       </div>
 
       {/* Technology Specifications */}
-      <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-2xs space-y-4">
-        <h2 className="text-lg font-bold text-slate-800 tracking-tight">
+      <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-2xs space-y-4 dark:bg-slate-900 dark:border-slate-800/80">
+        <h2 className="text-lg font-bold text-slate-800 tracking-tight dark:text-slate-100">
           Technology Specifications
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+          <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100 dark:bg-slate-800/60 dark:border-slate-800">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 dark:text-emerald-400" />
             <span><strong>Frontend:</strong> React 19, Vite, Tailwind CSS v4</span>
           </div>
-          <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+          <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100 dark:bg-slate-800/60 dark:border-slate-800">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 dark:text-emerald-400" />
             <span><strong>Backend:</strong> Node.js, Express.js (Flat architecture)</span>
           </div>
-          <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+          <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100 dark:bg-slate-800/60 dark:border-slate-800">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 dark:text-emerald-400" />
             <span><strong>Database:</strong> MongoDB Atlas Free Tier + Mongoose</span>
           </div>
-          <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+          <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100 dark:bg-slate-800/60 dark:border-slate-800">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 dark:text-emerald-400" />
             <span><strong>Testing:</strong> Vitest, Supertest, RTL</span>
           </div>
         </div>

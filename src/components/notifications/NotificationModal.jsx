@@ -280,7 +280,7 @@ export const NotificationModal = ({ isOpen, onClose }) => {
                 <button
                   onClick={handleDisablePush}
                   disabled={isSubscribing}
-                  className="px-2.5 py-1 text-xs font-medium rounded-lg text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-700/50 transition-colors cursor-pointer"
+                  className="px-2.5 py-1 text-xs font-medium rounded-lg text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-700/50 transition-colors cursor-pointer dark:text-slate-400"
                 >
                   Turn off
                 </button>
@@ -337,7 +337,7 @@ export const NotificationModal = ({ isOpen, onClose }) => {
           {unreadList.length > 0 && (
             <button
               onClick={handleMarkAllRead}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 hover:underline cursor-pointer self-end sm:self-auto"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 hover:underline cursor-pointer self-end sm:self-auto dark:hover:text-indigo-300"
             >
               <CheckCheck className="w-3.5 h-3.5" />
               Mark all as read
@@ -348,11 +348,11 @@ export const NotificationModal = ({ isOpen, onClose }) => {
         {/* Notifications List */}
         <div className="max-h-[380px] overflow-y-auto pr-1 space-y-2.5">
           {loading ? (
-            <div className="py-12 text-center text-slate-400 dark:text-slate-500 text-xs font-medium">
+            <div className="py-12 text-center text-slate-400 dark:text-slate-400 text-xs font-medium">
               Loading notifications...
             </div>
           ) : displayedList.length === 0 ? (
-            <div className="py-12 text-center text-slate-400 dark:text-slate-500 space-y-2">
+            <div className="py-12 text-center text-slate-400 dark:text-slate-400 space-y-2">
               <Bell className="w-8 h-8 mx-auto opacity-40" />
               <p className="text-xs font-bold text-slate-700 dark:text-slate-300">
                 {activeTab === 'unread'
@@ -401,7 +401,7 @@ export const NotificationModal = ({ isOpen, onClose }) => {
                           <span className="w-2 h-2 rounded-full bg-indigo-600 shrink-0" />
                         )}
                       </div>
-                      <span className="text-[10px] text-slate-400 dark:text-slate-500 shrink-0">
+                      <span className="text-[10px] text-slate-400 dark:text-slate-400 shrink-0">
                         {formatTime(notif.createdAt)}
                       </span>
                     </div>

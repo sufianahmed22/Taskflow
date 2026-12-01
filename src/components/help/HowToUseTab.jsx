@@ -131,7 +131,7 @@ export default function HowToUseTab({ user, jobs, stats }) {
       </div>
 
       <section aria-labelledby="next-action" className="rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-900/20 p-5 flex gap-3">
-        <Lightbulb className="w-6 h-6 text-indigo-600 shrink-0" aria-hidden="true" />
+        <Lightbulb className="w-6 h-6 text-indigo-600 shrink-0 dark:text-indigo-400" aria-hidden="true" />
         <div className="space-y-1">
           <p className="text-xs font-bold uppercase tracking-wide text-indigo-700 dark:text-indigo-300">Your next best action</p>
           <h3 id="next-action" className="font-black text-slate-900 dark:text-slate-100">{action.title}</h3>

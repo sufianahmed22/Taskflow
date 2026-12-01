@@ -593,29 +593,29 @@ export default function TasksPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+            <h1 className="text-2xl font-black text-slate-900 tracking-tight dark:text-slate-100">
               Tasks & Workflow Board
             </h1>
-            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
+            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-800">
               {pagination.total || tasks.length}{' '}
               {(pagination.total || tasks.length) === 1 ? 'task' : 'tasks'}
             </span>
           </div>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1 dark:text-slate-400">
             Search, filter, prioritize, and drag deliverables in{' '}
-            <strong className="text-slate-700">{currentWorkspace?.name}</strong>
+            <strong className="text-slate-700 dark:text-slate-300">{currentWorkspace?.name}</strong>
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
           {/* View Mode Switcher (Board vs List vs Calendar) */}
-          <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+          <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 dark:bg-slate-800 dark:border-slate-800">
             <button
               onClick={() => setViewMode('board')}
               className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-bold transition-all ${
                 viewMode === 'board'
-                  ? 'bg-white text-indigo-600 shadow-2xs'
-                  : 'text-slate-500 hover:text-slate-700'
+                  ? 'bg-white text-indigo-600 shadow-2xs dark:bg-slate-900 dark:text-indigo-400'
+                  : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300'
               }`}
               title="Visual Task Board View"
             >
@@ -626,8 +626,8 @@ export default function TasksPage() {
               onClick={() => setViewMode('list')}
               className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-bold transition-all ${
                 viewMode === 'list'
-                  ? 'bg-white text-indigo-600 shadow-2xs'
-                  : 'text-slate-500 hover:text-slate-700'
+                  ? 'bg-white text-indigo-600 shadow-2xs dark:bg-slate-900 dark:text-indigo-400'
+                  : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300'
               }`}
               title="List & Table View"
             >
@@ -638,8 +638,8 @@ export default function TasksPage() {
               onClick={() => setViewMode('calendar')}
               className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-bold transition-all ${
                 viewMode === 'calendar'
-                  ? 'bg-white text-indigo-600 shadow-2xs'
-                  : 'text-slate-500 hover:text-slate-700'
+                  ? 'bg-white text-indigo-600 shadow-2xs dark:bg-slate-900 dark:text-indigo-400'
+                  : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300'
               }`}
               title="Monthly Calendar View"
             >
@@ -676,7 +676,7 @@ export default function TasksPage() {
       </div>
 
       {/* Advanced Filter, Search, and Sorting Bar (Milestone 9) */}
-      <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-2xs space-y-3 sm:space-y-0 sm:flex sm:items-center sm:gap-3">
+      <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-2xs space-y-3 sm:space-y-0 sm:flex sm:items-center sm:gap-3 dark:bg-slate-900 dark:border-slate-800/80">
         {/* Search input with debouncing */}
         <div className="relative flex-1">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -685,7 +685,7 @@ export default function TasksPage() {
             placeholder="Search tasks, descriptions, or #labels..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full min-h-[44px] text-xs font-medium pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all"
+            className="w-full min-h-[44px] text-xs font-medium pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all dark:bg-slate-800/60 dark:border-slate-800 dark:focus:bg-slate-900"
           />
         </div>
 
@@ -697,7 +697,7 @@ export default function TasksPage() {
               setSelectedProject(e.target.value);
               setPage(1);
             }}
-            className="min-h-[44px] text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all max-w-[160px] truncate"
+            className="min-h-[44px] text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all max-w-[160px] truncate dark:bg-slate-800/60 dark:border-slate-800 dark:focus:bg-slate-900"
           >
             <option value="all">All Projects</option>
             {projects.map((p) => (
@@ -714,7 +714,7 @@ export default function TasksPage() {
               setSelectedPriority(e.target.value);
               setPage(1);
             }}
-            className="min-h-[44px] text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all"
+            className="min-h-[44px] text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all dark:bg-slate-800/60 dark:border-slate-800 dark:focus:bg-slate-900"
           >
             <option value="all">All Priorities</option>
             <option value="low">Low</option>
@@ -731,7 +731,7 @@ export default function TasksPage() {
                 setSelectedStatus(e.target.value);
                 setPage(1);
               }}
-              className="min-h-[44px] text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all"
+              className="min-h-[44px] text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all dark:bg-slate-800/60 dark:border-slate-800 dark:focus:bg-slate-900"
             >
               <option value="all">All Statuses</option>
               <option value="todo">To Do</option>
@@ -750,7 +750,7 @@ export default function TasksPage() {
             className={`px-3 py-2 min-h-[44px] rounded-xl text-xs font-bold transition-all border cursor-pointer ${
               onlyMyTasks
                 ? 'bg-indigo-600 border-indigo-600 text-white shadow-xs'
-                : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+                : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:bg-slate-800/60 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100'
             }`}
             title="Filter deliverables assigned to you"
           >
@@ -760,13 +760,13 @@ export default function TasksPage() {
           <ViewsMenu workspaceId={currentWorkspace?._id} currentFilters={currentFilters} hasFilters={hasActiveFilters} onApply={applyView} readOnly={Boolean(user?.isSuperAdmin)} />
 
           {(overdueOnly || dueThisWeek || waitingForMyReview) && (
-            <span className="text-[11px] font-bold text-indigo-700 px-2" aria-live="polite">
+            <span className="text-[11px] font-bold text-indigo-700 px-2 dark:text-indigo-300" aria-live="polite">
               {[overdueOnly && 'Overdue', dueThisWeek && 'Due this week', waitingForMyReview && 'Waiting for my review'].filter(Boolean).join(' · ')}
             </span>
           )}
 
-          <label className="inline-flex items-center gap-2 min-h-[44px] text-xs font-semibold text-slate-700 cursor-pointer">
-            <input type="checkbox" checked={showArchived} onChange={(e) => setShowArchived(e.target.checked)} className="w-4 h-4 rounded text-indigo-600" />
+          <label className="inline-flex items-center gap-2 min-h-[44px] text-xs font-semibold text-slate-700 cursor-pointer dark:text-slate-300">
+            <input type="checkbox" checked={showArchived} onChange={(e) => setShowArchived(e.target.checked)} className="w-4 h-4 rounded text-indigo-600 dark:text-indigo-400" />
             {WORK_TEXT.showArchived}
           </label>
 
@@ -775,7 +775,7 @@ export default function TasksPage() {
               variant="ghost"
               size="sm"
               onClick={handleResetFilters}
-              className="text-xs text-indigo-600 font-semibold"
+              className="text-xs text-indigo-600 font-semibold dark:text-indigo-400"
             >
               Reset Filters
             </Button>
@@ -797,7 +797,7 @@ export default function TasksPage() {
 
       {/* Error Alert */}
       {error && (
-        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2">
+        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-300">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -809,7 +809,7 @@ export default function TasksPage() {
           {[1, 2, 3, 4].map((i) => (
             <div
               key={i}
-              className="bg-slate-50/70 rounded-3xl border border-slate-200/70 p-4 space-y-4"
+              className="bg-slate-50/70 rounded-3xl border border-slate-200/70 p-4 space-y-4 dark:bg-slate-800/60 dark:border-slate-800/70"
             >
               <Skeleton className="h-6 w-24 rounded-lg" />
               <Skeleton className="h-28 rounded-2xl" />
@@ -867,22 +867,22 @@ export default function TasksPage() {
         </>
       ) : viewMode === 'list' ? (
         /* LIST & TABLE VIEW (Milestone 9) */
-        <div className="bg-white border border-slate-200/80 rounded-3xl overflow-hidden shadow-2xs">
+        <div className="bg-white border border-slate-200/80 rounded-3xl overflow-hidden shadow-2xs dark:bg-slate-900 dark:border-slate-800/80">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider">
+                <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider dark:bg-slate-800/60 dark:border-slate-800 dark:text-slate-400">
                   <th
-                    className="p-4 cursor-pointer hover:text-slate-800 transition-colors"
+                    className="p-4 cursor-pointer hover:text-slate-800 transition-colors dark:hover:text-slate-100"
                     onClick={() => handleSort('title')}
                   >
                     <div className="flex items-center gap-1.5">
                       <span>Task Title</span>
                       {sortBy === 'title' ? (
                         sortOrder === 'asc' ? (
-                          <ArrowUp className="w-3.5 h-3.5 text-indigo-600" />
+                          <ArrowUp className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                         ) : (
-                          <ArrowDown className="w-3.5 h-3.5 text-indigo-600" />
+                          <ArrowDown className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                         )
                       ) : (
                         <ArrowUpDown className="w-3.5 h-3.5 text-slate-300" />
@@ -891,22 +891,22 @@ export default function TasksPage() {
                   </th>
                   <th className="p-4">Project</th>
                   <th
-                    className="p-4 cursor-pointer hover:text-slate-800 transition-colors"
+                    className="p-4 cursor-pointer hover:text-slate-800 transition-colors dark:hover:text-slate-100"
                     onClick={() => handleSort('status')}
                   >
                     Status
                   </th>
                   <th
-                    className="p-4 cursor-pointer hover:text-slate-800 transition-colors"
+                    className="p-4 cursor-pointer hover:text-slate-800 transition-colors dark:hover:text-slate-100"
                     onClick={() => handleSort('priority')}
                   >
                     <div className="flex items-center gap-1.5">
                       <span>Priority</span>
                       {sortBy === 'priority' ? (
                         sortOrder === 'asc' ? (
-                          <ArrowUp className="w-3.5 h-3.5 text-indigo-600" />
+                          <ArrowUp className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                         ) : (
-                          <ArrowDown className="w-3.5 h-3.5 text-indigo-600" />
+                          <ArrowDown className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                         )
                       ) : (
                         <ArrowUpDown className="w-3.5 h-3.5 text-slate-300" />
@@ -914,16 +914,16 @@ export default function TasksPage() {
                     </div>
                   </th>
                   <th
-                    className="p-4 cursor-pointer hover:text-slate-800 transition-colors"
+                    className="p-4 cursor-pointer hover:text-slate-800 transition-colors dark:hover:text-slate-100"
                     onClick={() => handleSort('dueDate')}
                   >
                     <div className="flex items-center gap-1.5">
                       <span>Due Date</span>
                       {sortBy === 'dueDate' ? (
                         sortOrder === 'asc' ? (
-                          <ArrowUp className="w-3.5 h-3.5 text-indigo-600" />
+                          <ArrowUp className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                         ) : (
-                          <ArrowDown className="w-3.5 h-3.5 text-indigo-600" />
+                          <ArrowDown className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                         )
                       ) : (
                         <ArrowUpDown className="w-3.5 h-3.5 text-slate-300" />
@@ -934,17 +934,17 @@ export default function TasksPage() {
                   <th className="p-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {tasks.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="p-12 text-center text-slate-400">
                       <CheckSquare className="w-8 h-8 mx-auto mb-2 text-slate-300" />
-                      <p className="font-semibold text-slate-600">
+                      <p className="font-semibold text-slate-600 dark:text-slate-300">
                         {debouncedSearch || selectedPriority !== 'all' || selectedStatus !== 'all' || onlyMyTasks
                           ? 'No tasks match your search or filters.'
                           : 'No tasks here yet.'}
                       </p>
-                      <p className="text-[11px] text-slate-500 mt-0.5">
+                      <p className="text-[11px] text-slate-500 mt-0.5 dark:text-slate-400">
                         {debouncedSearch || selectedPriority !== 'all' || selectedStatus !== 'all' || onlyMyTasks
                           ? 'Clear the search or the filters to see everything again.'
                           : 'A task is one piece of work. Add the first one.'}
@@ -968,12 +968,12 @@ export default function TasksPage() {
                     return (
                       <tr
                         key={task._id}
-                        className="hover:bg-slate-50/70 transition-colors cursor-pointer group"
+                        className="hover:bg-slate-50/70 transition-colors cursor-pointer group dark:hover:bg-slate-800/60"
                         onClick={() => handleTaskClick(task)}
                       >
                         {/* Title & Description */}
                         <td className="p-4 max-w-xs">
-                          <p className="font-bold text-slate-800 group-hover:text-indigo-600 transition-colors truncate">
+                          <p className="font-bold text-slate-800 group-hover:text-indigo-600 transition-colors truncate dark:text-slate-100 dark:group-hover:text-indigo-400">
                             {task.title}
                           </p>
                           {task.description && (
@@ -986,7 +986,7 @@ export default function TasksPage() {
                               {task.labels.map((l, idx) => (
                                 <span
                                   key={idx}
-                                  className="text-[9px] font-semibold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded"
+                                  className="text-[9px] font-semibold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded dark:text-indigo-400 dark:bg-indigo-950/40"
                                 >
                                   #{l}
                                 </span>
@@ -998,7 +998,7 @@ export default function TasksPage() {
                         {/* Project */}
                         <td className="p-4">
                           {task.projectId?.name ? (
-                            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-slate-50 border border-slate-200/60 rounded-md px-2 py-0.5">
+                            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-slate-50 border border-slate-200/60 rounded-md px-2 py-0.5 dark:text-slate-300 dark:bg-slate-800/60 dark:border-slate-800/60">
                               <span
                                 className="w-2 h-2 rounded-full"
                                 style={{
@@ -1035,8 +1035,8 @@ export default function TasksPage() {
                             <span
                               className={`inline-flex items-center gap-1 font-medium ${
                                 isOverdue
-                                  ? 'text-rose-600 font-bold'
-                                  : 'text-slate-600'
+                                  ? 'text-rose-600 font-bold dark:text-rose-400'
+                                  : 'text-slate-600 dark:text-slate-300'
                               }`}
                             >
                               <Calendar className="w-3.5 h-3.5 text-slate-400" />
@@ -1057,7 +1057,7 @@ export default function TasksPage() {
                                   name={a.name || 'Member'}
                                   src={a.avatar}
                                   size="xs"
-                                  className="ring-2 ring-white"
+                                  className="ring-2 ring-white dark:ring-slate-800"
                                 />
                               ))
                             ) : (
@@ -1073,7 +1073,7 @@ export default function TasksPage() {
                               e.stopPropagation();
                               handleTaskClick(task);
                             }}
-                            className="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-slate-100 rounded-lg transition-colors"
+                            className="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-slate-100 rounded-lg transition-colors dark:hover:text-indigo-400 dark:hover:bg-slate-800"
                             title="Edit task"
                           >
                             <Edit2 className="w-4 h-4" />
@@ -1088,19 +1088,19 @@ export default function TasksPage() {
           </div>
 
           {/* Pagination Controls Bar (Milestone 9) */}
-          <div className="bg-slate-50 border-t border-slate-200 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-medium">
+          <div className="bg-slate-50 border-t border-slate-200 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-medium dark:bg-slate-800/60 dark:border-slate-800 dark:text-slate-400">
             <div className="flex items-center gap-3">
               <span>
                 Showing{' '}
-                <strong className="text-slate-800">
+                <strong className="text-slate-800 dark:text-slate-100">
                   {tasks.length > 0 ? (page - 1) * limit + 1 : 0}
                 </strong>{' '}
                 to{' '}
-                <strong className="text-slate-800">
+                <strong className="text-slate-800 dark:text-slate-100">
                   {Math.min(page * limit, pagination.total || tasks.length)}
                 </strong>{' '}
                 of{' '}
-                <strong className="text-slate-800">
+                <strong className="text-slate-800 dark:text-slate-100">
                   {pagination.total || tasks.length}
                 </strong>{' '}
                 tasks
@@ -1113,7 +1113,7 @@ export default function TasksPage() {
                   setLimit(Number(e.target.value));
                   setPage(1);
                 }}
-                className="bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs focus:outline-hidden"
+                className="bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs focus:outline-hidden dark:bg-slate-900 dark:border-slate-800"
               >
                 <option value={10}>10 per page</option>
                 <option value={20}>20 per page</option>
@@ -1133,7 +1133,7 @@ export default function TasksPage() {
                 Previous
               </Button>
 
-              <span className="px-3 py-1 text-xs font-bold text-slate-700 bg-white border border-slate-200 rounded-lg">
+              <span className="px-3 py-1 text-xs font-bold text-slate-700 bg-white border border-slate-200 rounded-lg dark:text-slate-300 dark:bg-slate-900 dark:border-slate-800">
                 Page {page} of {pagination.totalPages || 1}
               </span>
 

@@ -69,7 +69,7 @@ export default function ProjectProgress({ project, user, workspaceRole, onChange
           {blocker && <span className="text-[11px] text-slate-500 dark:text-slate-400">{blocker}</span>}
         </div>
       )}
-      {error && <p role="alert" className="w-full text-xs text-rose-600">{error}</p>}
+      {error && <p role="alert" className="w-full text-xs text-rose-600 dark:text-rose-400">{error}</p>}
     </div>
   );
 }

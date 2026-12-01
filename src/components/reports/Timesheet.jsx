@@ -51,23 +51,23 @@ export default function Timesheet({ workspaceId, canApprove = false, members = [
       <div className="flex flex-wrap items-end gap-3">
         <div>
           <label htmlFor={`${id}-d`} className="block text-xs font-bold mb-1.5">{T.week}</label>
-          <input id={`${id}-d`} type="date" value={day} onChange={(e) => e.target.value && setDay(e.target.value)} className="min-h-[44px] text-xs border border-slate-300 rounded-xl px-3" />
+          <input id={`${id}-d`} type="date" value={day} onChange={(e) => e.target.value && setDay(e.target.value)} className="min-h-[44px] text-xs border border-slate-300 rounded-xl px-3 dark:border-slate-700" />
         </div>
         {canApprove && (
           <div>
             <label htmlFor={`${id}-p`} className="block text-xs font-bold mb-1.5">{T.person}</label>
-            <select id={`${id}-p`} value={who} onChange={(e) => setWho(e.target.value)} className="min-h-[44px] text-xs border border-slate-300 rounded-xl px-3">
+            <select id={`${id}-p`} value={who} onChange={(e) => setWho(e.target.value)} className="min-h-[44px] text-xs border border-slate-300 rounded-xl px-3 dark:border-slate-700">
               <option value="">{T.me}</option>
               {members.filter((m) => m.user?._id !== user?._id).map((m) => <option key={m.user?._id} value={m.user?._id}>{m.user?.name}</option>)}
             </select>
           </div>
         )}
-        <a href={csv} className={`${btn} inline-flex items-center gap-2 border border-slate-300`}><Download className="w-4 h-4" aria-hidden="true" /> {T.csv}</a>
+        <a href={csv} className={`${btn} inline-flex items-center gap-2 border border-slate-300 dark:border-slate-700`}><Download className="w-4 h-4" aria-hidden="true" /> {T.csv}</a>
       </div>
 
       <div aria-live="polite">
-        {msg && <p className="text-xs font-medium text-emerald-700">{msg}</p>}
-        {error && <p role="alert" className="text-xs font-medium text-rose-700">{error}</p>}
+        {msg && <p className="text-xs font-medium text-emerald-700 dark:text-emerald-300">{msg}</p>}
+        {error && <p role="alert" className="text-xs font-medium text-rose-700 dark:text-rose-300">{error}</p>}
       </div>
 
       {sheet && (
@@ -77,8 +77,8 @@ export default function Timesheet({ workspaceId, canApprove = false, members = [
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left border-collapse">
                 <caption className="sr-only">{T.caption}</caption>
-                <thead><tr className="border-b border-slate-200">{[T.colDay, T.colProject, T.colTask, T.colHours].map((h) => <th key={h} scope="col" className="py-2 pr-4 font-bold text-slate-600">{h}</th>)}</tr></thead>
-                <tbody>{sheet.rows.map((r) => <tr key={`${r.date}${r.taskId}`} className="border-b border-slate-100"><th scope="row" className="py-2 pr-4 font-semibold">{r.date}</th><td className="py-2 pr-4">{r.project}</td><td className="py-2 pr-4">{r.title}</td><td className="py-2 pr-4">{r.hours}</td></tr>)}</tbody>
+                <thead><tr className="border-b border-slate-200 dark:border-slate-800">{[T.colDay, T.colProject, T.colTask, T.colHours].map((h) => <th key={h} scope="col" className="py-2 pr-4 font-bold text-slate-600 dark:text-slate-300">{h}</th>)}</tr></thead>
+                <tbody>{sheet.rows.map((r) => <tr key={`${r.date}${r.taskId}`} className="border-b border-slate-100 dark:border-slate-800"><th scope="row" className="py-2 pr-4 font-semibold">{r.date}</th><td className="py-2 pr-4">{r.project}</td><td className="py-2 pr-4">{r.title}</td><td className="py-2 pr-4">{r.hours}</td></tr>)}</tbody>
               </table>
             </div>
           )}
@@ -91,7 +91,7 @@ export default function Timesheet({ workspaceId, canApprove = false, members = [
       )}
 
       {canApprove && (
-        <div className="pt-2 border-t border-slate-200 space-y-2">
+        <div className="pt-2 border-t border-slate-200 space-y-2 dark:border-slate-800">
           <h3 className="text-xs font-extrabold">{T.tocheck}</h3>
           {pending.length === 0 ? <p className="text-xs">{T.tocheckNone}</p> : (
             <ul className="space-y-3">
@@ -99,10 +99,10 @@ export default function Timesheet({ workspaceId, canApprove = false, members = [
                 <li key={s.id} className="text-xs space-y-1">
                   <p><strong>{s.name}</strong> · {T.colWeek}: {s.weekStart} · {s.hours} h</p>
                   <label htmlFor={`${id}-n-${s.id}`} className="block font-bold">{T.noteLabel}</label>
-                  <input id={`${id}-n-${s.id}`} value={notes[s.id] || ''} maxLength={500} onChange={(e) => setNotes({ ...notes, [s.id]: e.target.value })} className="w-full min-h-[44px] border border-slate-300 rounded-xl px-3" />
+                  <input id={`${id}-n-${s.id}`} value={notes[s.id] || ''} maxLength={500} onChange={(e) => setNotes({ ...notes, [s.id]: e.target.value })} className="w-full min-h-[44px] border border-slate-300 rounded-xl px-3 dark:border-slate-700" />
                   <div className="flex gap-2">
                     <button type="button" disabled={busy} onClick={() => run(() => api.post(`${base}/${s.id}/approve`, {}), T.answered)} className={`${btn} bg-emerald-600 text-white`}>{T.approve}</button>
-                    <button type="button" disabled={busy || !(notes[s.id] || '').trim()} onClick={() => run(() => api.post(`${base}/${s.id}/reject`, { note: notes[s.id].trim() }), T.answered)} className={`${btn} border border-rose-300 text-rose-700`}>{T.sendBack}</button>
+                    <button type="button" disabled={busy || !(notes[s.id] || '').trim()} onClick={() => run(() => api.post(`${base}/${s.id}/reject`, { note: notes[s.id].trim() }), T.answered)} className={`${btn} border border-rose-300 text-rose-700 dark:border-rose-700 dark:text-rose-300`}>{T.sendBack}</button>
                   </div>
                 </li>
               ))}

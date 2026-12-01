@@ -129,7 +129,7 @@ export const ProjectDiscussionSection = ({ projectId, isOwner }) => {
           </p>
         </div>
 
-        <span className="text-xs font-bold text-slate-400 dark:text-slate-500">
+        <span className="text-xs font-bold text-slate-400 dark:text-slate-400">
           {discussions.length} Messages
         </span>
       </div>
@@ -141,7 +141,7 @@ export const ProjectDiscussionSection = ({ projectId, isOwner }) => {
             Loading discussions...
           </div>
         ) : discussions.length === 0 ? (
-          <div className="py-16 text-center text-slate-400 dark:text-slate-500 space-y-2">
+          <div className="py-16 text-center text-slate-400 dark:text-slate-400 space-y-2">
             <MessageSquare className="w-8 h-8 mx-auto opacity-40 text-indigo-500" />
             <p className="text-xs font-bold text-slate-700 dark:text-slate-300">
               No discussions yet
@@ -194,7 +194,7 @@ export const ProjectDiscussionSection = ({ projectId, isOwner }) => {
                     <div className="flex items-center gap-2 shrink-0">
                       <span
                         className={`text-[10px] ${
-                          isSelf ? 'text-indigo-200' : 'text-slate-400 dark:text-slate-500'
+                          isSelf ? 'text-indigo-200' : 'text-slate-400 dark:text-slate-400'
                         }`}
                       >
                         {new Date(msg.createdAt).toLocaleTimeString([], {

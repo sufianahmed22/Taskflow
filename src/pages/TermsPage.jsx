@@ -11,23 +11,23 @@ export default function TermsPage() {
       />
       {/* Header */}
       <div className="space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold text-blue-700">
-          <FileText className="w-3.5 h-3.5 text-blue-600" />
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold text-blue-700 dark:bg-blue-950/40 dark:border-blue-800 dark:text-blue-300">
+          <FileText className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
           <span>Legal Agreement</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight dark:text-slate-100">
           Terms of Use
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500">
+        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
           Last updated: October 2026 • Please review before using TaskFlow
         </p>
       </div>
 
       {/* Main Terms Sections */}
-      <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-10 shadow-2xs space-y-8 text-xs sm:text-sm text-slate-600 leading-relaxed">
+      <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-10 shadow-2xs space-y-8 text-xs sm:text-sm text-slate-600 leading-relaxed dark:bg-slate-900 dark:border-slate-800/80 dark:text-slate-300">
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-indigo-600" />
+          <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2 dark:text-slate-100">
+            <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
             1. Acceptance of Terms
           </h2>
           <p>
@@ -36,8 +36,8 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-indigo-600" />
+          <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2 dark:text-slate-100">
+            <ShieldCheck className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
             2. Account Registration and Security
           </h2>
           <p>
@@ -46,14 +46,14 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-amber-600" />
+          <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2 dark:text-slate-100">
+            <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
             3. Acceptable Use Policy
           </h2>
           <p>
             You agree not to misuse TaskFlow services. Prohibited activities include:
           </p>
-          <ul className="list-disc pl-5 space-y-1 text-slate-500 text-xs">
+          <ul className="list-disc pl-5 space-y-1 text-slate-500 text-xs dark:text-slate-400">
             <li>Attempting to bypass authentication or access workspaces you do not belong to.</li>
             <li>Uploading malicious code, automated bots, or spam into tasks and comments.</li>
             <li>Conducting denial-of-service attempts or overloading the API rate limits.</li>
@@ -62,8 +62,8 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2">
-            <HelpCircle className="w-4 h-4 text-indigo-600" />
+          <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2 dark:text-slate-100">
+            <HelpCircle className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
             4. Free-Tier Availability and Disclaimers
           </h2>
           <p>
@@ -72,7 +72,7 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-slate-800 tracking-tight">
+          <h2 className="text-base font-bold text-slate-800 tracking-tight dark:text-slate-100">
             5. Intellectual Property and Content Ownership
           </h2>
           <p>

@@ -83,20 +83,20 @@ export default function JoinWorkspacePage() {
         description="Accept your workspace invitation to collaborate with your team."
       />
 
-      <div className="max-w-md w-full bg-white rounded-3xl border border-slate-200/80 p-8 shadow-xl text-center space-y-6">
+      <div className="max-w-md w-full bg-white rounded-3xl border border-slate-200/80 p-8 shadow-xl text-center space-y-6 dark:bg-slate-900 dark:border-slate-800/80">
         {loading ? (
           <div className="py-12 space-y-3">
             <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="text-sm font-semibold text-slate-600">Verifying invitation link...</p>
+            <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">Verifying invitation link...</p>
           </div>
         ) : error ? (
           <div className="space-y-5 py-4">
-            <div className="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto dark:bg-rose-950/40 dark:text-rose-400">
               <AlertCircle className="w-8 h-8" />
             </div>
             <div>
-              <h2 className="text-xl font-extrabold text-slate-800">Invitation Invalid</h2>
-              <p className="text-xs text-slate-500 mt-2">{error}</p>
+              <h2 className="text-xl font-extrabold text-slate-800 dark:text-slate-100">Invitation Invalid</h2>
+              <p className="text-xs text-slate-500 mt-2 dark:text-slate-400">{error}</p>
             </div>
             <div className="pt-2">
               <Link to="/dashboard">
@@ -108,30 +108,30 @@ export default function JoinWorkspacePage() {
           </div>
         ) : (
           <div className="space-y-6">
-            <div className="w-16 h-16 rounded-3xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto shadow-inner">
+            <div className="w-16 h-16 rounded-3xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto shadow-inner dark:bg-indigo-950/40 dark:text-indigo-400">
               <Building2 className="w-8 h-8" />
             </div>
 
             <div>
-              <p className="text-xs font-bold text-indigo-600 uppercase tracking-widest mb-1">
+              <p className="text-xs font-bold text-indigo-600 uppercase tracking-widest mb-1 dark:text-indigo-400">
                 Workspace Invitation
               </p>
-              <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+              <h1 className="text-2xl font-black text-slate-900 tracking-tight dark:text-slate-100">
                 {inviteData?.workspace?.name || 'TaskFlow Workspace'}
               </h1>
               {inviteData?.workspace?.description && (
-                <p className="text-xs text-slate-500 mt-2 line-clamp-2">
+                <p className="text-xs text-slate-500 mt-2 line-clamp-2 dark:text-slate-400">
                   {inviteData.workspace.description}
                 </p>
               )}
             </div>
 
             {/* Invited By Info */}
-            <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100 flex items-center justify-between text-left">
+            <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100 flex items-center justify-between text-left dark:bg-slate-800/60 dark:border-slate-800">
               <div className="flex items-center gap-3">
                 <Avatar name={inviteData?.invitedBy?.name} size="sm" />
                 <div>
-                  <p className="text-xs font-bold text-slate-800">
+                  <p className="text-xs font-bold text-slate-800 dark:text-slate-100">
                     {inviteData?.invitedBy?.name || 'Workspace Owner'}
                   </p>
                   <p className="text-[11px] text-slate-400">Invited you to join</p>
@@ -143,8 +143,8 @@ export default function JoinWorkspacePage() {
             </div>
 
             {successMsg && (
-              <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs flex items-center gap-2 text-left">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs flex items-center gap-2 text-left dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 dark:text-emerald-400" />
                 <span>{successMsg}</span>
               </div>
             )}

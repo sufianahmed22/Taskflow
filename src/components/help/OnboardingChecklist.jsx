@@ -74,7 +74,7 @@ export default function OnboardingChecklist({ user, role, stats, myTasks }) {
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
-          <Rocket className="w-6 h-6 text-indigo-600 shrink-0 mt-0.5" aria-hidden="true" />
+          <Rocket className="w-6 h-6 text-indigo-600 shrink-0 mt-0.5 dark:text-indigo-400" aria-hidden="true" />
           <div>
             <h2 id="onboarding-title" className="text-base font-black text-slate-900 dark:text-slate-100">
               {allDone ? 'You did every first step. Well done!' : 'Get started in a few easy steps'}
@@ -88,7 +88,7 @@ export default function OnboardingChecklist({ user, role, stats, myTasks }) {
           type="button"
           onClick={dismiss}
           aria-label="Hide the getting started steps"
-          className="min-w-[44px] min-h-[44px] -mt-2 -mr-2 flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          className="min-w-[44px] min-h-[44px] -mt-2 -mr-2 flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-slate-400"
         >
           <X className="w-5 h-5" aria-hidden="true" />
         </button>
@@ -110,12 +110,12 @@ export default function OnboardingChecklist({ user, role, stats, myTasks }) {
                 className="min-w-[44px] min-h-[44px] -m-2 flex items-center justify-center rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-default"
               >
                 {done ? (
-                  <CheckCircle2 className="w-6 h-6 text-green-600" aria-hidden="true" />
+                  <CheckCircle2 className="w-6 h-6 text-green-600 dark:text-green-400" aria-hidden="true" />
                 ) : (
                   <Circle className="w-6 h-6 text-slate-400" aria-hidden="true" />
                 )}
               </button>
-              <span className={`flex-1 min-w-[180px] text-sm font-semibold ${done ? 'text-slate-500 line-through' : 'text-slate-900 dark:text-slate-100'}`}>{s.text}</span>
+              <span className={`flex-1 min-w-[180px] text-sm font-semibold ${done ? 'text-slate-500 line-through dark:text-slate-400' : 'text-slate-900 dark:text-slate-100'}`}>{s.text}</span>
               {!done && (
                 <Link
                   to={s.link}

@@ -123,7 +123,7 @@ export default function ProjectTeam({ project, workspaceMembers = [], canManage 
                   onClick={() => remove(m)}
                   aria-label={T.removeFor(m.name)}
                   title={T.remove}
-                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-rose-950/40"
                 >
                   <Trash2 className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -165,10 +165,10 @@ export default function ProjectTeam({ project, workspaceMembers = [], canManage 
                   {candidates.map((m) => (
                     <li key={m.user._id}>
                       <label className="flex items-center gap-3 min-h-[44px] px-3 cursor-pointer focus-within:ring-2 focus-within:ring-indigo-500">
-                        <input type="checkbox" className="w-5 h-5 rounded text-indigo-600" checked={chosen.includes(String(m.user._id))} onChange={() => toggle(String(m.user._id))} />
+                        <input type="checkbox" className="w-5 h-5 rounded text-indigo-600 dark:text-indigo-400" checked={chosen.includes(String(m.user._id))} onChange={() => toggle(String(m.user._id))} />
                         <Avatar name={m.user.name} size="sm" />
                         <span className="text-sm font-medium flex-1 min-w-0 truncate">{m.user.name}</span>
-                        <span className="text-[11px] text-slate-500">{T.roles[m.role] || m.role}</span>
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400">{T.roles[m.role] || m.role}</span>
                       </label>
                     </li>
                   ))}

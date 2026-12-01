@@ -49,9 +49,9 @@ export const AnchorHeading = ({ id, level = 2, children, className = '' }) => {
         type="button"
         onClick={copy}
         aria-label={`Copy link to section: ${typeof children === 'string' ? children : id}`}
-        className="print:hidden opacity-60 hover:opacity-100 focus:opacity-100 p-1.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md text-slate-500 hover:text-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+        className="print:hidden opacity-60 hover:opacity-100 focus:opacity-100 p-1.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md text-slate-500 hover:text-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-slate-400 dark:hover:text-indigo-400"
       >
-        {copied ? <Check className="w-4 h-4 text-green-600" aria-hidden="true" /> : <Link2 className="w-4 h-4" aria-hidden="true" />}
+        {copied ? <Check className="w-4 h-4 text-green-600 dark:text-green-400" aria-hidden="true" /> : <Link2 className="w-4 h-4" aria-hidden="true" />}
         <span className="sr-only" aria-live="polite">{copied ? 'Link copied' : ''}</span>
       </button>
     </Tag>
@@ -99,7 +99,7 @@ export const HowTasks = ({ tasks, openId, onOpenChange }) => (
         open={openId === undefined ? undefined : openId === t.id}
         onToggle={onOpenChange ? (o) => onOpenChange(o ? t.id : null) : undefined}
       >
-        <ol className="list-decimal pl-5 space-y-1.5 marker:font-bold marker:text-indigo-600">
+        <ol className="list-decimal pl-5 space-y-1.5 marker:font-bold marker:text-indigo-600 dark:marker:text-indigo-400">
           {t.steps.map((s) => <li key={s}>{s}</li>)}
         </ol>
       </Disclosure>
@@ -113,7 +113,7 @@ export const CanCannot = ({ can, cannot }) => (
       <p className="font-bold text-sm text-green-800 dark:text-green-300 mb-2">What you can do</p>
       <ul className="space-y-1.5 text-sm text-slate-700 dark:text-slate-200">
         {can.map((c) => (
-          <li key={c} className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-green-600 shrink-0 mt-0.5" aria-hidden="true" /><span>{c}</span></li>
+          <li key={c} className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-green-600 shrink-0 mt-0.5 dark:text-green-400" aria-hidden="true" /><span>{c}</span></li>
         ))}
       </ul>
     </div>
@@ -121,7 +121,7 @@ export const CanCannot = ({ can, cannot }) => (
       <p className="font-bold text-sm text-rose-800 dark:text-rose-300 mb-2">What you cannot do</p>
       <ul className="space-y-1.5 text-sm text-slate-700 dark:text-slate-200">
         {cannot.map((c) => (
-          <li key={c} className="flex gap-2"><XCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" aria-hidden="true" /><span>{c}</span></li>
+          <li key={c} className="flex gap-2"><XCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5 dark:text-rose-400" aria-hidden="true" /><span>{c}</span></li>
         ))}
       </ul>
     </div>

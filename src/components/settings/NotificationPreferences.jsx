@@ -52,7 +52,7 @@ export default function NotificationPreferences() {
       className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 shadow-2xs"
     >
       <div className="flex items-start gap-3">
-        <Mail className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" aria-hidden="true" />
+        <Mail className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5 dark:text-indigo-400" aria-hidden="true" />
         <div className="flex-1 min-w-0">
           <h2 id="email-prefs-title" className="text-sm font-black text-slate-900 dark:text-slate-100">Emails</h2>
           <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">

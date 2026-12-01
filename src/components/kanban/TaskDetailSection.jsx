@@ -653,7 +653,7 @@ export const TaskDetailSection = ({
 
           <div className="space-y-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+              <span className="text-[11px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider">
                 Task Details
               </span>
               {projectData?.name && (
@@ -706,7 +706,7 @@ export const TaskDetailSection = ({
         <div className="p-4 rounded-2xl bg-rose-50/90 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 space-y-3">
           <div className="flex items-center justify-between">
             <label className="text-xs font-bold text-rose-800 dark:text-rose-200 flex items-center gap-1.5">
-              <AlertTriangle className="w-4 h-4 text-rose-600" />
+              <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400" />
               Report Task Blocker / Problem to Supervisor
             </label>
             <button
@@ -805,11 +805,11 @@ export const TaskDetailSection = ({
             <div className="p-3.5 rounded-xl bg-purple-50/80 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800 text-xs space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-purple-900 dark:text-purple-200 flex items-center gap-1.5">
-                  <Shield className="w-3.5 h-3.5 text-purple-600" />
+                  <Shield className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
                   Supervisor Guidance ({activeFlag.supervisorAnsweredBy?.name || 'Project Supervisor'})
                 </span>
                 {activeFlag.isSupervisorVerified && (
-                  <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
+                  <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1 dark:bg-emerald-900/40 dark:text-emerald-300 dark:border-emerald-700">
                     ✓ Verified Solution
                   </span>
                 )}
@@ -822,7 +822,7 @@ export const TaskDetailSection = ({
             isSupervisor && (
               <div className="p-4 rounded-xl bg-purple-50/70 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800 space-y-3">
                 <label className="text-xs font-bold text-purple-900 dark:text-purple-200 flex items-center gap-1.5">
-                  <Shield className="w-3.5 h-3.5 text-purple-600" />
+                  <Shield className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
                   Supervisor Guidance & Solution
                 </label>
                 <textarea
@@ -838,7 +838,7 @@ export const TaskDetailSection = ({
                       type="checkbox"
                       checked={isCorrectSolution}
                       onChange={(e) => setIsCorrectSolution(e.target.checked)}
-                      className="rounded text-purple-600 focus:ring-purple-500 cursor-pointer w-4 h-4"
+                      className="rounded text-purple-600 focus:ring-purple-500 cursor-pointer w-4 h-4 dark:text-purple-400"
                     />
                     <span>Mark that correct answer / verified solution is given</span>
                   </label>
@@ -872,7 +872,7 @@ export const TaskDetailSection = ({
           {showEscalateInput && (
             <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 space-y-2.5 animate-in fade-in duration-150">
               <label className="text-xs font-bold text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
-                <ArrowUpRight className="w-3.5 h-3.5 text-amber-600" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                 Escalate Problem to Workspace Owner
               </label>
               <textarea
@@ -907,7 +907,7 @@ export const TaskDetailSection = ({
           {activeFlag?.escalatedToOwner && (
             <div className="p-4 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs space-y-2">
               <span className="font-bold text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
-                <ArrowUpRight className="w-3.5 h-3.5 text-amber-600" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                 Escalated to Workspace Owner
               </span>
               {activeFlag.escalationNote && (
@@ -964,7 +964,7 @@ export const TaskDetailSection = ({
             <Users className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
             Project Team & Leadership
           </h3>
-          <span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium">
+          <span className="text-[11px] text-slate-400 dark:text-slate-400 font-medium">
             Assigned to project
           </span>
         </div>
@@ -1081,15 +1081,15 @@ export const TaskDetailSection = ({
             </span>
             <p className="text-xs font-bold text-slate-700 dark:text-slate-300 truncate">
               {currentTask.reviewStatus === 'passed' ? (
-                <span className="text-emerald-600 font-black">
+                <span className="text-emerald-600 font-black dark:text-emerald-400">
                   ✓ Approved (+15 Pts)
                 </span>
               ) : currentTask.reviewStatus === 'rejected' ? (
-                <span className="text-rose-600 font-black">
+                <span className="text-rose-600 font-black dark:text-rose-400">
                   ⚠️ {reviewLabel('rejected')}
                 </span>
               ) : currentTask.reviewStatus === 'pending_review' ? (
-                <span className="text-amber-600 font-black">
+                <span className="text-amber-600 font-black dark:text-amber-400">
                   ⏳ {reviewLabel('pending_review')}
                 </span>
               ) : (
@@ -1145,7 +1145,7 @@ export const TaskDetailSection = ({
       {showRejectInput && (
         <div className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 space-y-3">
           <label className="text-xs font-bold text-rose-800 dark:text-rose-200 flex items-center gap-1">
-            <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
+            <AlertTriangle className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
             Mandatory Revision Feedback for Assignees
           </label>
           <textarea
@@ -1180,7 +1180,7 @@ export const TaskDetailSection = ({
       {currentTask.supervisorNote && currentTask.reviewStatus === 'rejected' && (
         <div className="p-3.5 rounded-2xl bg-rose-50/80 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-xs space-y-1">
           <p className="font-bold text-rose-800 dark:text-rose-200 flex items-center gap-1.5">
-            <AlertTriangle className="w-4 h-4 text-rose-600" />
+            <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400" />
             Supervisor Feedback Note:
           </p>
           <p className="text-rose-700 dark:text-rose-300 leading-relaxed pl-5">
@@ -1323,7 +1323,7 @@ export const TaskDetailSection = ({
                       type="checkbox"
                       checked={st.completed}
                       onChange={() => toggleSubtask(idx)}
-                      className="rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                      className="rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer dark:text-indigo-400"
                     />
                     <span
                       className={`truncate ${
@@ -1471,7 +1471,7 @@ export const TaskDetailSection = ({
         <div>
           {confirmDelete ? (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs text-rose-600 font-bold">
+              <span className="text-xs text-rose-600 font-bold dark:text-rose-400">
                 Permanently delete?
               </span>
               <Button
@@ -1496,7 +1496,7 @@ export const TaskDetailSection = ({
               variant="ghost"
               size="sm"
               onClick={() => setConfirmDelete(true)}
-              className="text-rose-600 hover:text-rose-700 hover:bg-rose-50 dark:hover:bg-rose-950/40 w-full sm:w-auto"
+              className="text-rose-600 hover:text-rose-700 hover:bg-rose-50 dark:hover:bg-rose-950/40 w-full sm:w-auto dark:text-rose-400 dark:hover:text-rose-300"
               leftIcon={Trash2}
             >
               Delete Task

@@ -140,15 +140,15 @@ export default function MembersPage() {
       </div>
 
       {isSuperAdmin && (
-        <div className="flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-900 p-3 rounded-2xl text-xs">
-          <Shield className="w-4 h-4 text-amber-600 shrink-0" aria-hidden="true" />
+        <div className="flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-900 p-3 rounded-2xl text-xs dark:bg-amber-950/40 dark:border-amber-800 dark:text-amber-200">
+          <Shield className="w-4 h-4 text-amber-600 shrink-0 dark:text-amber-400" aria-hidden="true" />
           <span>{T.readOnly}</span>
         </div>
       )}
 
       <div aria-live="polite">
         {notice.text && (
-          <p role={notice.kind === 'error' ? 'alert' : 'status'} className={`text-xs font-medium p-3 rounded-xl border ${notice.kind === 'error' ? 'text-rose-800 bg-rose-50 border-rose-200' : 'text-emerald-800 bg-emerald-50 border-emerald-200'}`}>
+          <p role={notice.kind === 'error' ? 'alert' : 'status'} className={`text-xs font-medium p-3 rounded-xl border ${notice.kind === 'error' ? 'text-rose-800 bg-rose-50 border-rose-200 dark:text-rose-300 dark:bg-rose-950/40 dark:border-rose-800' : 'text-emerald-800 bg-emerald-50 border-emerald-200 dark:text-emerald-300 dark:bg-emerald-950/40 dark:border-emerald-800'}`}>
             {notice.text}
           </p>
         )}
@@ -157,7 +157,7 @@ export default function MembersPage() {
       {isAdmin && (
         <section aria-labelledby="members-link-h" className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 sm:p-6 space-y-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><LinkIcon className="w-5 h-5" aria-hidden="true" /></div>
+            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center dark:bg-indigo-950/40 dark:text-indigo-400"><LinkIcon className="w-5 h-5" aria-hidden="true" /></div>
             <div>
               <h2 id="members-link-h" className="text-base font-bold text-slate-800 dark:text-white">{T.linkTitle}</h2>
               <p className="text-xs text-slate-600 dark:text-slate-300">{T.linkIntro}</p>
@@ -177,7 +177,7 @@ export default function MembersPage() {
       <section aria-labelledby="members-list-h" className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><Users className="w-5 h-5" aria-hidden="true" /></div>
+            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center dark:bg-indigo-950/40 dark:text-indigo-400"><Users className="w-5 h-5" aria-hidden="true" /></div>
             <h2 id="members-list-h" className="text-base font-bold text-slate-800 dark:text-white">{T.listTitle((members || []).filter((m) => m.user && !m.user.isSuperAdmin).length)}</h2>
           </div>
           {isAdmin && (
@@ -201,7 +201,7 @@ export default function MembersPage() {
           <table className="w-full text-left text-xs">
             <caption className="sr-only">{T.listTitle(visible.length)}</caption>
             <thead>
-              <tr className="border-b border-slate-100 dark:border-slate-800 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              <tr className="border-b border-slate-100 dark:border-slate-800 text-[11px] font-bold text-slate-500 uppercase tracking-wider dark:text-slate-400">
                 <th scope="col" className="pb-3 px-2">{T.colMember}</th>
                 <th scope="col" className="pb-3 px-2">{T.colRole}</th>
                 <th scope="col" className="pb-3 px-2 hidden sm:table-cell">{T.colJoined}</th>
@@ -226,10 +226,10 @@ export default function MembersPage() {
                         <div>
                           <div className="flex items-center gap-1.5">
                             <span className="font-bold text-slate-800 dark:text-white text-xs">{m.user.name}</span>
-                            {isMe && <span className="text-[10px] bg-indigo-50 text-indigo-600 font-bold px-1.5 rounded">{T.you}</span>}
-                            {isWsOwner && <span className="text-[10px] bg-amber-50 text-amber-800 border border-amber-200 font-bold px-1.5 rounded">{T.owner}</span>}
+                            {isMe && <span className="text-[10px] bg-indigo-50 text-indigo-600 font-bold px-1.5 rounded dark:bg-indigo-950/40 dark:text-indigo-400">{T.you}</span>}
+                            {isWsOwner && <span className="text-[10px] bg-amber-50 text-amber-800 border border-amber-200 font-bold px-1.5 rounded dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800">{T.owner}</span>}
                           </div>
-                          <span className="text-[11px] text-slate-500">{m.user.email}</span>
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400">{m.user.email}</span>
                         </div>
                       </div>
                     </td>
@@ -249,7 +249,7 @@ export default function MembersPage() {
                         <Badge variant={m.role} size="sm">{T.roles[m.role] || m.role}</Badge>
                       )}
                     </td>
-                    <td className="py-3 px-2 text-slate-500 text-[11px] hidden sm:table-cell">
+                    <td className="py-3 px-2 text-slate-500 text-[11px] hidden sm:table-cell dark:text-slate-400">
                       {m.joinedAt ? new Date(m.joinedAt).toLocaleDateString() : 'N/A'}
                     </td>
                     <td className="py-3 px-2 text-right">
@@ -258,7 +258,7 @@ export default function MembersPage() {
                           type="button"
                           onClick={() => remove(m.user)}
                           aria-label={isMe ? 'Leave the workspace' : `Remove ${m.user.name} from the workspace`}
-                          className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg focus-visible:ring-2 focus-visible:ring-indigo-500"
+                          className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-rose-950/40"
                         >
                           <Trash2 className="w-4 h-4" aria-hidden="true" />
                         </button>
@@ -281,7 +281,7 @@ export default function MembersPage() {
               <table className="w-full text-left text-xs">
                 <caption className="sr-only">{T.pendingTitle(invitations.length)}</caption>
                 <thead>
-                  <tr className="border-b border-slate-100 dark:border-slate-800 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                  <tr className="border-b border-slate-100 dark:border-slate-800 text-[11px] font-bold text-slate-500 uppercase tracking-wider dark:text-slate-400">
                     <th scope="col" className="pb-2.5 px-2">Email</th>
                     <th scope="col" className="pb-2.5 px-2">{T.colRole}</th>
                     <th scope="col" className="pb-2.5 px-2 hidden sm:table-cell">Expires</th>
@@ -293,13 +293,13 @@ export default function MembersPage() {
                     <tr key={inv._id}>
                       <td className="py-2.5 px-2 font-semibold"><span className="inline-flex items-center gap-2"><Mail className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />{inv.email}</span></td>
                       <td className="py-2.5 px-2"><Badge variant={inv.role} size="sm">{T.roles[inv.role] || inv.role}</Badge></td>
-                      <td className="py-2.5 px-2 text-slate-500 text-[11px] hidden sm:table-cell">{inv.expiresAt ? new Date(inv.expiresAt).toLocaleDateString() : '30 days'}</td>
+                      <td className="py-2.5 px-2 text-slate-500 text-[11px] hidden sm:table-cell dark:text-slate-400">{inv.expiresAt ? new Date(inv.expiresAt).toLocaleDateString() : '30 days'}</td>
                       <td className="py-2.5 px-2 text-right">
                         <button
                           type="button"
                           onClick={() => revoke(inv)}
                           aria-label={`Cancel the invitation for ${inv.email}`}
-                          className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg focus-visible:ring-2 focus-visible:ring-indigo-500"
+                          className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-rose-950/40"
                         >
                           <XCircle className="w-4 h-4" aria-hidden="true" />
                         </button>
@@ -313,7 +313,7 @@ export default function MembersPage() {
         )}
       </section>
 
-      <p className="text-xs text-slate-500">{T.note}</p>
+      <p className="text-xs text-slate-500 dark:text-slate-400">{T.note}</p>
 
       <Modal
         isOpen={inviteOpen}
@@ -329,11 +329,11 @@ export default function MembersPage() {
       >
         <form onSubmit={sendInvite} className="space-y-4">
           {inviteOk && (
-            <p role="status" className="text-xs text-emerald-800 bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" /><span>{inviteOk}</span>
+            <p role="status" className="text-xs text-emerald-800 bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 flex items-center gap-2 dark:text-emerald-300 dark:bg-emerald-950/40 dark:border-emerald-800">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 dark:text-emerald-400" aria-hidden="true" /><span>{inviteOk}</span>
             </p>
           )}
-          {inviteError && <p role="alert" className="text-xs text-rose-700 bg-rose-50 p-2.5 rounded-xl border border-rose-200">{inviteError}</p>}
+          {inviteError && <p role="alert" className="text-xs text-rose-700 bg-rose-50 p-2.5 rounded-xl border border-rose-200 dark:text-rose-300 dark:bg-rose-950/40 dark:border-rose-800">{inviteError}</p>}
           <Input label="Email address" type="email" placeholder="colleague@example.com" value={inviteEmail} onChange={(e) => setInviteEmail(e.target.value)} leftIcon={Mail} required />
           {inviteRoles.length > 1 ? (
             <div>

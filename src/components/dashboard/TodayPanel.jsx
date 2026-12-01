@@ -33,7 +33,7 @@ export default function TodayPanel({ name, greeting, tasks, stats, isLead, now }
               <li key={task._id}>
                 <Link
                   to={`/tasks?taskId=${task._id}`}
-                  className="flex items-center justify-between gap-3 min-h-[52px] px-4 py-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  className="flex items-center justify-between gap-3 min-h-[52px] px-4 py-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:hover:border-indigo-700"
                 >
                   <span className="min-w-0">
                     <span className="block font-bold text-sm text-slate-900 dark:text-slate-100 truncate">{task.title}</span>

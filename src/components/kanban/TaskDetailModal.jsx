@@ -527,8 +527,8 @@ export const TaskDetailModal = ({
       size="xl"
       footer={
         user?.isSuperAdmin ? (
-          <div className="flex items-center justify-between w-full text-xs font-semibold text-slate-500">
-            <span className="flex items-center gap-2 text-amber-800 bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200">
+          <div className="flex items-center justify-between w-full text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <span className="flex items-center gap-2 text-amber-800 bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200 dark:text-amber-300 dark:bg-amber-950/40 dark:border-amber-800">
               <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
               Super Admin Observation Mode (Read-Only)
             </span>
@@ -541,7 +541,7 @@ export const TaskDetailModal = ({
             <div>
               {confirmDelete ? (
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-rose-600">
+                  <span className="text-xs font-semibold text-rose-600 dark:text-rose-400">
                     Are you sure?
                   </span>
                   <Button
@@ -565,7 +565,7 @@ export const TaskDetailModal = ({
                   variant="ghost"
                   size="sm"
                   onClick={() => setConfirmDelete(true)}
-                  className="text-rose-600 hover:text-rose-700 hover:bg-rose-50"
+                  className="text-rose-600 hover:text-rose-700 hover:bg-rose-50 dark:text-rose-400 dark:hover:text-rose-300 dark:hover:bg-rose-950/40"
                   leftIcon={Trash2}
                 >
                   Delete Task
@@ -595,7 +595,7 @@ export const TaskDetailModal = ({
           <Celebration onComplete={() => setShowCelebration(false)} />
         )}
         {error && (
-          <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
+          <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-300">
             {error}
           </div>
         )}
@@ -605,16 +605,16 @@ export const TaskDetailModal = ({
           <div
             className={`p-3.5 rounded-2xl border flex items-center justify-between gap-3 text-xs ${
               currentTask.penalizedAt
-                ? 'bg-rose-50 border-rose-200 text-rose-900'
-                : 'bg-amber-50 border-amber-200 text-amber-900'
+                ? 'bg-rose-50 border-rose-200 text-rose-900 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-200'
+                : 'bg-amber-50 border-amber-200 text-amber-900 dark:bg-amber-950/40 dark:border-amber-800 dark:text-amber-200'
             }`}
           >
             <div className="flex items-center gap-2.5">
               <div
                 className={`p-2 rounded-xl shrink-0 ${
                   currentTask.penalizedAt
-                    ? 'bg-rose-100 text-rose-600'
-                    : 'bg-amber-100 text-amber-600 animate-pulse'
+                    ? 'bg-rose-100 text-rose-600 dark:bg-rose-900/40 dark:text-rose-400'
+                    : 'bg-amber-100 text-amber-600 animate-pulse dark:bg-amber-900/40 dark:text-amber-400'
                 }`}
               >
                 <Zap className="w-4 h-4" />
@@ -667,24 +667,24 @@ export const TaskDetailModal = ({
         {/* Supervisor Rejection Feedback Banner */}
         {currentTask?.reviewStatus === 'rejected' &&
           currentTask?.supervisorNote && (
-            <div className="p-3.5 rounded-2xl bg-rose-50/90 border border-rose-200 text-rose-900 space-y-1.5 text-xs">
-              <div className="flex items-center gap-2 font-bold text-rose-700">
-                <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
+            <div className="p-3.5 rounded-2xl bg-rose-50/90 dark:bg-rose-950/30 border border-rose-200 text-rose-900 space-y-1.5 text-xs dark:border-rose-800 dark:text-rose-200">
+              <div className="flex items-center gap-2 font-bold text-rose-700 dark:text-rose-300">
+                <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 dark:text-rose-400" />
                 <span>Supervisor Revision Requested</span>
               </div>
-              <div className="pl-6 bg-white/70 p-2.5 rounded-xl border border-rose-200/60 font-medium text-slate-800 italic">
+              <div className="pl-6 bg-white/70 p-2.5 rounded-xl border border-rose-200/60 font-medium text-slate-800 italic dark:bg-slate-900/70 dark:text-slate-100">
                 "{currentTask.supervisorNote}"
               </div>
-              <p className="text-[11px] text-rose-600 font-medium pl-6">
+              <p className="text-[11px] text-rose-600 font-medium pl-6 dark:text-rose-400">
                 Please make the requested corrections and resubmit the task for review.
               </p>
             </div>
           )}
 
         {/* Project Tag & Status / Priority Selectors Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
           {project && (
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-50 border border-slate-200/80 px-2.5 py-1 rounded-xl">
+            <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-50 border border-slate-200/80 px-2.5 py-1 rounded-xl dark:text-slate-300 dark:bg-slate-800/60 dark:border-slate-800/80">
               <span
                 className="w-2.5 h-2.5 rounded-full"
                 style={{ backgroundColor: project.color || '#6366f1' }}
@@ -697,7 +697,7 @@ export const TaskDetailModal = ({
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="text-xs font-bold uppercase tracking-wider bg-slate-100/90 border border-slate-200 rounded-xl px-3 py-1.5 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20"
+              className="text-xs font-bold uppercase tracking-wider bg-slate-100/90 border border-slate-200 rounded-xl px-3 py-1.5 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 dark:bg-slate-800/90 dark:border-slate-800"
             >
               <option value="todo">To Do</option>
               <option value="in-progress">In Progress</option>
@@ -708,7 +708,7 @@ export const TaskDetailModal = ({
             <select
               value={priority}
               onChange={(e) => setPriority(e.target.value)}
-              className="text-xs font-bold uppercase tracking-wider bg-slate-100/90 border border-slate-200 rounded-xl px-3 py-1.5 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20"
+              className="text-xs font-bold uppercase tracking-wider bg-slate-100/90 border border-slate-200 rounded-xl px-3 py-1.5 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 dark:bg-slate-800/90 dark:border-slate-800"
             >
               <option value="low">Low Priority</option>
               <option value="medium">Medium Priority</option>
@@ -719,27 +719,27 @@ export const TaskDetailModal = ({
         </div>
 
         {/* Work Controls: Time Tracker & Supervisor Review Action Card */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 bg-slate-50/80 border border-slate-200/80 rounded-2xl">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 bg-slate-50/80 border border-slate-200/80 rounded-2xl dark:bg-slate-800/60 dark:border-slate-800/80">
           {/* Time Tracker Section */}
-          <div className="flex flex-col justify-between space-y-2 pr-0 md:pr-3 md:border-r md:border-slate-200">
+          <div className="flex flex-col justify-between space-y-2 pr-0 md:pr-3 md:border-r md:border-slate-200 dark:md:border-slate-800">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
-                <Clock className="w-4 h-4 text-indigo-600" />
+              <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
+                <Clock className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 <span>Time Tracking</span>
               </div>
-              <span className="text-xs font-bold text-slate-600 bg-white border border-slate-200 px-2 py-0.5 rounded-lg shadow-2xs">
+              <span className="text-xs font-bold text-slate-600 bg-white border border-slate-200 px-2 py-0.5 rounded-lg shadow-2xs dark:text-slate-300 dark:bg-slate-900 dark:border-slate-800">
                 Total: {formatDuration(currentTask?.totalDurationSeconds || 0)}
               </span>
             </div>
 
             <div className="flex items-center justify-between gap-2 pt-1">
               {user?.isSuperAdmin ? (
-                <span className="text-[11px] text-slate-500 font-medium italic">
+                <span className="text-[11px] text-slate-500 font-medium italic dark:text-slate-400">
                   Read-only view (timer controls disabled)
                 </span>
               ) : activeTimer ? (
                 <>
-                  <div className="flex items-center gap-2 text-xs font-bold text-emerald-600">
+                  <div className="flex items-center gap-2 text-xs font-bold text-emerald-600 dark:text-emerald-400">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping" />
                     <span>Running: {formatDuration(elapsedSeconds)}</span>
                   </div>
@@ -755,7 +755,7 @@ export const TaskDetailModal = ({
                 </>
               ) : (
                 <>
-                  <span className="text-[11px] text-slate-500 font-medium">
+                  <span className="text-[11px] text-slate-500 font-medium dark:text-slate-400">
                     Timer inactive
                   </span>
                   <Button
@@ -764,7 +764,7 @@ export const TaskDetailModal = ({
                     onClick={handleStartTimer}
                     isLoading={timerLoading}
                     leftIcon={Play}
-                    className="text-indigo-600 border-indigo-200 hover:bg-indigo-50"
+                    className="text-indigo-600 border-indigo-200 hover:bg-indigo-50 dark:text-indigo-400 dark:border-indigo-800 dark:hover:bg-indigo-950/40"
                   >
                     Start Timer
                   </Button>
@@ -776,20 +776,20 @@ export const TaskDetailModal = ({
           {/* Supervisor Review Workflow Section */}
           <div className="flex flex-col justify-between space-y-2 pl-0 md:pl-2">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
-                <UserCheck className="w-4 h-4 text-violet-600" />
+              <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
+                <UserCheck className="w-4 h-4 text-violet-600 dark:text-violet-400" />
                 <span>Deliverable Review</span>
                 <InfoTip text={HELP_TIPS.reviewStatus} label="What is a review?" />
               </div>
               <span
                 className={`text-[11px] font-bold px-2 py-0.5 rounded-lg border uppercase tracking-wider ${
                   currentTask?.reviewStatus === 'passed'
-                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
                     : currentTask?.reviewStatus === 'rejected'
-                    ? 'bg-rose-50 text-rose-700 border-rose-200'
+                    ? 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800'
                     : currentTask?.reviewStatus === 'pending_review'
-                    ? 'bg-amber-50 text-amber-700 border-amber-200'
-                    : 'bg-slate-100 text-slate-600 border-slate-200'
+                    ? 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800'
+                    : 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-800'
                 }`}
               >
                 {currentTask?.reviewStatus === 'passed'
@@ -830,13 +830,13 @@ export const TaskDetailModal = ({
                     </div>
 
                     {showRejectInput && (
-                      <div className="space-y-2 pt-1 border-t border-slate-200 animate-in fade-in">
+                      <div className="space-y-2 pt-1 border-t border-slate-200 animate-in fade-in dark:border-slate-800">
                         <textarea
                           rows={2}
                           placeholder="Mandatory feedback note: what is wrong and needs to be fixed..."
                           value={rejectionNote}
                           onChange={(e) => setRejectionNote(e.target.value)}
-                          className="w-full text-xs font-medium bg-white border border-rose-300 rounded-xl p-2.5 focus:outline-hidden focus:ring-2 focus:ring-rose-500/20"
+                          className="w-full text-xs font-medium bg-white border border-rose-300 rounded-xl p-2.5 focus:outline-hidden focus:ring-2 focus:ring-rose-500/20 dark:bg-slate-900 dark:border-rose-700"
                         />
                         <div className="flex justify-end gap-1.5">
                           <Button
@@ -862,18 +862,18 @@ export const TaskDetailModal = ({
                     )}
                   </div>
                 ) : (
-                  <p className="text-[11px] text-amber-700 font-semibold flex items-center gap-1.5">
+                  <p className="text-[11px] text-amber-700 font-semibold flex items-center gap-1.5 dark:text-amber-300">
                     <span>Awaiting review by project supervisor</span>
                   </p>
                 )
               ) : currentTask?.status === 'done' ||
                 currentTask?.reviewStatus === 'passed' ? (
-                <p className="text-[11px] text-emerald-700 font-bold flex items-center gap-1">
+                <p className="text-[11px] text-emerald-700 font-bold flex items-center gap-1 dark:text-emerald-300">
                   <Check className="w-3.5 h-3.5" />
                   <span>Deliverable verified and approved</span>
                 </p>
               ) : user?.isSuperAdmin ? (
-                <p className="text-[11px] text-slate-500 font-medium italic">
+                <p className="text-[11px] text-slate-500 font-medium italic dark:text-slate-400">
                   Deliverable in progress
                 </p>
               ) : (
@@ -883,7 +883,7 @@ export const TaskDetailModal = ({
                   onClick={handleSubmitReview}
                   isLoading={reviewLoading}
                   leftIcon={UserCheck}
-                  className="w-full text-violet-700 border-violet-200 hover:bg-violet-50"
+                  className="w-full text-violet-700 border-violet-200 hover:bg-violet-50 dark:text-violet-300 dark:border-violet-800 dark:hover:bg-violet-950/40"
                 >
                   Submit Deliverable for Review
                 </Button>
@@ -901,19 +901,19 @@ export const TaskDetailModal = ({
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full text-lg sm:text-xl font-bold text-slate-800 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-indigo-600 focus:outline-hidden py-1 transition-all"
+            className="w-full text-lg sm:text-xl font-bold text-slate-800 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-indigo-600 focus:outline-hidden py-1 transition-all dark:text-slate-100 dark:hover:border-slate-700"
             placeholder="Task title..."
           />
         </div>
 
         {/* Navigation Tabs (Milestones 10 & 12) */}
-        <div className="flex items-center border-b border-slate-200 gap-6 text-xs font-bold">
+        <div className="flex items-center border-b border-slate-200 gap-6 text-xs font-bold dark:border-slate-800">
           <button
             onClick={() => setActiveTab('details')}
             className={`pb-2.5 border-b-2 transition-all flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'details'
-                ? 'border-indigo-600 text-indigo-600'
-                : 'border-transparent text-slate-500 hover:text-slate-700'
+                ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
+                : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300'
             }`}
           >
             <span>Details & Checklist</span>
@@ -922,8 +922,8 @@ export const TaskDetailModal = ({
             onClick={() => setActiveTab('comments')}
             className={`pb-2.5 border-b-2 transition-all flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'comments'
-                ? 'border-indigo-600 text-indigo-600'
-                : 'border-transparent text-slate-500 hover:text-slate-700'
+                ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
+                : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300'
             }`}
           >
             <MessageSquare className="w-3.5 h-3.5" />
@@ -933,8 +933,8 @@ export const TaskDetailModal = ({
             onClick={() => setActiveTab('files')}
             className={`pb-2.5 min-h-[44px] sm:min-h-0 border-b-2 transition-all flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'files'
-                ? 'border-indigo-600 text-indigo-600'
-                : 'border-transparent text-slate-500 hover:text-slate-700'
+                ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
+                : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300'
             }`}
           >
             <Paperclip className="w-3.5 h-3.5" />
@@ -944,8 +944,8 @@ export const TaskDetailModal = ({
             onClick={() => setActiveTab('activities')}
             className={`pb-2.5 border-b-2 transition-all flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'activities'
-                ? 'border-indigo-600 text-indigo-600'
-                : 'border-transparent text-slate-500 hover:text-slate-700'
+                ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
+                : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300'
             }`}
           >
             <History className="w-3.5 h-3.5" />
@@ -966,21 +966,21 @@ export const TaskDetailModal = ({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Add detailed task notes or acceptance criteria..."
-                className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl p-3 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all resize-none"
+                className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl p-3 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all resize-none dark:bg-slate-800/60 dark:border-slate-800 dark:focus:bg-slate-900"
               />
             </div>
 
             {/* Subtasks Interactive Checklist */}
-            <div className="space-y-3 bg-slate-50/70 p-4 rounded-2xl border border-slate-200/70">
+            <div className="space-y-3 bg-slate-50/70 p-4 rounded-2xl border border-slate-200/70 dark:bg-slate-800/60 dark:border-slate-800/70">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <CheckSquare className="w-4 h-4 text-indigo-600" />
-                  <h4 className="text-xs font-black uppercase tracking-wider text-slate-800">
+                  <CheckSquare className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                  <h4 className="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-100">
                     Checklist Subtasks
                   </h4>
                 </div>
                 {totalSubtasks > 0 && (
-                  <span className="text-xs font-bold text-slate-500">
+                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                     {completedSubtasks} of {totalSubtasks} completed (
                     {Math.round((completedSubtasks / totalSubtasks) * 100)}%)
                   </span>
@@ -992,7 +992,7 @@ export const TaskDetailModal = ({
                 {subtasks.map((st, idx) => (
                   <div
                     key={idx}
-                    className="group flex items-center justify-between p-2 rounded-xl bg-white border border-slate-200/80 shadow-2xs hover:border-slate-300 transition-all"
+                    className="group flex items-center justify-between p-2 rounded-xl bg-white border border-slate-200/80 shadow-2xs hover:border-slate-300 transition-all dark:bg-slate-900 dark:border-slate-800/80 dark:hover:border-slate-700"
                   >
                     <button
                       type="button"
@@ -1000,7 +1000,7 @@ export const TaskDetailModal = ({
                       className="flex items-center gap-2.5 text-left flex-1"
                     >
                       {st.completed ? (
-                        <CheckSquare className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <CheckSquare className="w-4 h-4 text-emerald-600 shrink-0 dark:text-emerald-400" />
                       ) : (
                         <Square className="w-4 h-4 text-slate-300 group-hover:text-slate-400 shrink-0" />
                       )}
@@ -1008,7 +1008,7 @@ export const TaskDetailModal = ({
                         className={`text-xs font-medium transition-all ${
                           st.completed
                             ? 'line-through text-slate-400'
-                            : 'text-slate-700'
+                            : 'text-slate-700 dark:text-slate-300'
                         }`}
                       >
                         {st.title}
@@ -1018,7 +1018,7 @@ export const TaskDetailModal = ({
                     <button
                       type="button"
                       onClick={() => handleDeleteSubtask(idx)}
-                      className="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-rose-600 transition-opacity p-1"
+                      className="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-rose-600 transition-opacity p-1 dark:hover:text-rose-400"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -1038,7 +1038,7 @@ export const TaskDetailModal = ({
                         handleAddSubtask();
                       }
                     }}
-                    className="flex-1 text-xs font-medium bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all"
+                    className="flex-1 text-xs font-medium bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all dark:bg-slate-900 dark:border-slate-800"
                   />
                   <Button
                     type="button"
@@ -1062,7 +1062,7 @@ export const TaskDetailModal = ({
                   type="date"
                   value={dueDate}
                   onChange={(e) => setDueDate(e.target.value)}
-                  className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all"
+                  className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all dark:bg-slate-800/60 dark:border-slate-800 dark:focus:bg-slate-900"
                 />
               </div>
 
@@ -1070,7 +1070,7 @@ export const TaskDetailModal = ({
                 <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">
                   Assignees
                 </label>
-                <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto p-2 bg-slate-50/70 border border-slate-200/70 rounded-xl">
+                <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto p-2 bg-slate-50/70 border border-slate-200/70 rounded-xl dark:bg-slate-800/60 dark:border-slate-800/70">
                   {workspaceMembers
                     .filter((member) => (member.user || member.userId) && !(member.user || member.userId).isSuperAdmin)
                     .map((member) => {
@@ -1085,7 +1085,7 @@ export const TaskDetailModal = ({
                         className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-xs font-medium transition-all ${
                           isSelected
                             ? 'bg-indigo-600 text-white shadow-2xs'
-                            : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300'
+                            : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:border-slate-700'
                         }`}
                       >
                         <span>{memberUser.name}</span>
@@ -1101,17 +1101,17 @@ export const TaskDetailModal = ({
               <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">
                 Labels
               </label>
-              <div className="flex flex-wrap items-center gap-1.5 p-2 bg-slate-50/70 border border-slate-200/70 rounded-xl focus-within:bg-white focus-within:ring-2 focus-within:ring-indigo-500/20 focus-within:border-indigo-600 transition-all">
+              <div className="flex flex-wrap items-center gap-1.5 p-2 bg-slate-50/70 border border-slate-200/70 rounded-xl focus-within:bg-white focus-within:ring-2 focus-within:ring-indigo-500/20 focus-within:border-indigo-600 transition-all dark:bg-slate-800/60 dark:border-slate-800/70 dark:focus-within:bg-slate-900">
                 {labels.map((l, i) => (
                   <span
                     key={i}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-md px-2 py-0.5"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-md px-2 py-0.5 dark:text-indigo-300 dark:bg-indigo-950/40 dark:border-indigo-800"
                   >
                     #{l}
                     <button
                       type="button"
                       onClick={() => handleRemoveLabel(l)}
-                      className="hover:text-rose-600 ml-0.5"
+                      className="hover:text-rose-600 ml-0.5 dark:hover:text-rose-400"
                     >
                       &times;
                     </button>
@@ -1148,7 +1148,7 @@ export const TaskDetailModal = ({
                     onChange={setNewComment}
                     onPick={(p) => setPickedNew((prev) => [...prev, p])}
                     people={mentionPeople}
-                    className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl p-3 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all resize-none"
+                    className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl p-3 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all resize-none dark:bg-slate-800/60 dark:border-slate-800 dark:focus:bg-slate-900"
                   />
                   <div className="flex justify-end">
                     <Button
@@ -1167,7 +1167,7 @@ export const TaskDetailModal = ({
             </form>
 
             {/* Comment Thread List */}
-            <div className="space-y-3 pt-3 border-t border-slate-100 max-h-80 overflow-y-auto">
+            <div className="space-y-3 pt-3 border-t border-slate-100 max-h-80 overflow-y-auto dark:border-slate-800">
               {loadingComments ? (
                 <div className="py-6 text-center text-xs text-slate-400">
                   Loading discussion...
@@ -1175,7 +1175,7 @@ export const TaskDetailModal = ({
               ) : comments.length === 0 ? (
                 <div className="py-8 text-center text-slate-400 space-y-1">
                   <MessageSquare className="w-6 h-6 mx-auto text-slate-300" />
-                  <p className="text-xs font-semibold text-slate-600">
+                  <p className="text-xs font-semibold text-slate-600 dark:text-slate-300">
                     No comments on this task yet
                   </p>
                   <p className="text-[11px]">
@@ -1191,7 +1191,7 @@ export const TaskDetailModal = ({
                   return (
                     <div
                       key={c._id}
-                      className="p-3 rounded-2xl bg-slate-50/70 border border-slate-200/60 space-y-2 text-xs"
+                      className="p-3 rounded-2xl bg-slate-50/70 border border-slate-200/60 space-y-2 text-xs dark:bg-slate-800/60 dark:border-slate-800/60"
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
@@ -1200,7 +1200,7 @@ export const TaskDetailModal = ({
                             src={c.authorId?.avatar}
                             size="xs"
                           />
-                          <span className="font-bold text-slate-800">
+                          <span className="font-bold text-slate-800 dark:text-slate-100">
                             {c.authorId?.name || 'Member'}
                           </span>
                           <span className="text-[10px] text-slate-400">
@@ -1220,14 +1220,14 @@ export const TaskDetailModal = ({
                                 // people already mentioned stay mentioned unless their name is removed
                                 setPickedEdit(mentionPeople.filter((p) => (c.mentions || []).map(String).includes(p._id)));
                               }}
-                              className="p-1 text-slate-400 hover:text-indigo-600 transition-colors"
+                              className="p-1 text-slate-400 hover:text-indigo-600 transition-colors dark:hover:text-indigo-400"
                               title="Edit comment"
                             >
                               <Edit2 className="w-3.5 h-3.5" />
                             </button>
                             <button
                               onClick={() => handleDeleteComment(c._id)}
-                              className="p-1 text-slate-400 hover:text-rose-600 transition-colors"
+                              className="p-1 text-slate-400 hover:text-rose-600 transition-colors dark:hover:text-rose-400"
                               title="Delete comment"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -1245,7 +1245,7 @@ export const TaskDetailModal = ({
                             onChange={setEditingContent}
                             onPick={(p) => setPickedEdit((prev) => [...prev, p])}
                             people={mentionPeople}
-                            className="w-full text-xs font-medium bg-white border border-slate-300 rounded-xl p-2.5 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20"
+                            className="w-full text-xs font-medium bg-white border border-slate-300 rounded-xl p-2.5 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 dark:bg-slate-900 dark:border-slate-700"
                           />
                           <div className="flex justify-end gap-1.5">
                             <Button
@@ -1265,7 +1265,7 @@ export const TaskDetailModal = ({
                           </div>
                         </div>
                       ) : (
-                        <p className="text-slate-700 leading-relaxed pl-7 whitespace-pre-wrap">
+                        <p className="text-slate-700 leading-relaxed pl-7 whitespace-pre-wrap dark:text-slate-300">
                           <MentionText text={c.content} people={mentionPeople} />
                         </p>
                       )}
@@ -1301,24 +1301,24 @@ export const TaskDetailModal = ({
             ) : activities.length === 0 ? (
               <div className="py-8 text-center text-slate-400 space-y-1">
                 <History className="w-6 h-6 mx-auto text-slate-300" />
-                <p className="text-xs font-semibold text-slate-600">
+                <p className="text-xs font-semibold text-slate-600 dark:text-slate-300">
                   No activity recorded yet
                 </p>
               </div>
             ) : (
-              <div className="relative pl-6 space-y-4 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
+              <div className="relative pl-6 space-y-4 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200 dark:before:bg-slate-700">
                 {activities.map((act) => (
                   <div key={act._id} className="relative text-xs">
-                    <span className="absolute -left-6 top-1 w-2.5 h-2.5 rounded-full bg-indigo-500 ring-4 ring-white" />
+                    <span className="absolute -left-6 top-1 w-2.5 h-2.5 rounded-full bg-indigo-500 ring-4 ring-white dark:ring-slate-800" />
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-slate-800">
+                      <span className="font-bold text-slate-800 dark:text-slate-100">
                         {act.actorId?.name || 'Someone'}
                       </span>
                       <span className="text-[10px] text-slate-400">
                         {new Date(act.createdAt).toLocaleString()}
                       </span>
                     </div>
-                    <p className="text-slate-500 capitalize mt-0.5">
+                    <p className="text-slate-500 capitalize mt-0.5 dark:text-slate-400">
                       {act.action.replace(/_/g, ' ')}
                       {act.metadata?.newStatus && (
                         <span> to "{act.metadata.newStatus}"</span>
@@ -1333,10 +1333,10 @@ export const TaskDetailModal = ({
 
         {/* Author / Metadata Footer */}
         {task.createdBy && (
-          <div className="flex items-center justify-between pt-4 border-t border-slate-100 text-xs text-slate-400">
+          <div className="flex items-center justify-between pt-4 border-t border-slate-100 text-xs text-slate-400 dark:border-slate-800">
             <span>
               Created by{' '}
-              <strong className="text-slate-600">
+              <strong className="text-slate-600 dark:text-slate-300">
                 {task.createdBy.name || 'Member'}
               </strong>
             </span>

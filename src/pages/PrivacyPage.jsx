@@ -11,23 +11,23 @@ export default function PrivacyPage() {
       />
       {/* Header */}
       <div className="space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700">
-          <Shield className="w-3.5 h-3.5 text-emerald-600" />
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300">
+          <Shield className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
           <span>Privacy & Security</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight dark:text-slate-100">
           Privacy Policy
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500">
+        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
           Last updated: October 2026 • Effective immediately
         </p>
       </div>
 
       {/* Main Privacy Sections */}
-      <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-10 shadow-2xs space-y-8 text-xs sm:text-sm text-slate-600 leading-relaxed">
+      <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-10 shadow-2xs space-y-8 text-xs sm:text-sm text-slate-600 leading-relaxed dark:bg-slate-900 dark:border-slate-800/80 dark:text-slate-300">
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2">
-            <Eye className="w-4 h-4 text-indigo-600" />
+          <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2 dark:text-slate-100">
+            <Eye className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
             1. Information We Collect
           </h2>
           <p>
@@ -36,21 +36,21 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2">
-            <Lock className="w-4 h-4 text-indigo-600" />
+          <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2 dark:text-slate-100">
+            <Lock className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
             2. Cookies and Session Authentication
           </h2>
           <p>
             TaskFlow uses <strong>HTTP-only, SameSite cookies</strong> strictly for authentication session tokens (JSON Web Tokens). Because these cookies are flagged as HTTP-only, they cannot be accessed by client-side JavaScript or third-party scripts, mitigating cross-site scripting (XSS) risks.
           </p>
-          <p className="text-slate-500 text-xs">
+          <p className="text-slate-500 text-xs dark:text-slate-400">
             We do not use advertising cookies, tracking pixels, or third-party behavioral profiling trackers.
           </p>
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2">
-            <Database className="w-4 h-4 text-indigo-600" />
+          <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2 dark:text-slate-100">
+            <Database className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
             3. Multi-Tenant Data Isolation
           </h2>
           <p>
@@ -59,8 +59,8 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2">
-            <FileCheck className="w-4 h-4 text-indigo-600" />
+          <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2 dark:text-slate-100">
+            <FileCheck className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
             4. User Rights and Data Deletion
           </h2>
           <p>
@@ -69,7 +69,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-slate-800 tracking-tight">
+          <h2 className="text-base font-bold text-slate-800 tracking-tight dark:text-slate-100">
             5. Contact and Inquiries
           </h2>
           <p>

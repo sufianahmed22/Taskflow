@@ -214,7 +214,7 @@ export default function ProjectDetailsPage() {
   if (error || !project) {
     return (
       <div className="p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl text-center space-y-4 max-w-lg mx-auto">
-        <div className="w-12 h-12 bg-rose-50 dark:bg-rose-950/40 text-rose-600 rounded-2xl flex items-center justify-center mx-auto">
+        <div className="w-12 h-12 bg-rose-50 dark:bg-rose-950/40 text-rose-600 rounded-2xl flex items-center justify-center mx-auto dark:text-rose-400">
           <AlertCircle className="w-6 h-6" />
         </div>
         <h2 className="text-lg font-bold text-slate-800 dark:text-slate-100">Project Not Found</h2>
@@ -238,7 +238,7 @@ export default function ProjectDetailsPage() {
       />
 
       {/* Breadcrumb Navigation */}
-      <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 dark:text-slate-500">
+      <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 dark:text-slate-400">
         <Link to="/projects" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors flex items-center gap-1">
           <ArrowLeft className="w-3.5 h-3.5" />
           Projects
@@ -302,7 +302,7 @@ export default function ProjectDetailsPage() {
         {project.isArchived && (
           <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-start gap-2.5">
-              <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+              <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5 dark:text-amber-400" />
               <div>
                 <p className="font-bold">
                   Archived Project (90-Day Retention Policy)
@@ -437,7 +437,7 @@ export default function ProjectDetailsPage() {
                 key={idx}
                 className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-2xs text-center space-y-1 transition-colors"
               >
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400">
                   {item.label}
                 </span>
                 <p className={`text-2xl font-black ${item.color}`}>{item.count}</p>
@@ -576,7 +576,7 @@ export default function ProjectDetailsPage() {
                               {task.priority}
                             </Badge>
                             {task.isFlagged && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-300 animate-pulse">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-300 animate-pulse dark:bg-rose-900/40 dark:text-rose-300 dark:border-rose-700">
                                 🚨 Blocker Flagged
                               </span>
                             )}

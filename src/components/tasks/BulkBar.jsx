@@ -4,7 +4,7 @@ import { useConfirm } from '../ui/ConfirmDialog';
 import { friendlyMessage } from '../../utils/friendlyError';
 import { WORK_TEXT as T } from '../../content/labels';
 
-const field = 'min-h-[44px] text-xs font-medium bg-white border border-slate-300 rounded-xl px-3';
+const field = 'min-h-[44px] text-xs font-medium bg-white border border-slate-300 rounded-xl px-3 dark:bg-slate-900 dark:border-slate-700';
 const COLUMNS = [['todo', 'To Do'], ['in-progress', 'In Progress'], ['in-review', 'Waiting for review'], ['done', 'Done']];
 const PRIORITIES = ['low', 'medium', 'high', 'urgent'];
 const NEEDS_VALUE = ['move', 'assign', 'unassign', 'priority'];
@@ -50,10 +50,10 @@ export default function BulkBar({ selected, members = [], onDone, onCancel }) {
 
   const disabled = busy || selected.length === 0 || (NEEDS_VALUE.includes(action) && !value);
   return (
-    <div role="region" aria-label="Change several tasks" className="fixed inset-x-0 bottom-0 z-40 bg-white border-t border-slate-200 shadow-2xl p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+    <div role="region" aria-label="Change several tasks" className="fixed inset-x-0 bottom-0 z-40 bg-white border-t border-slate-200 shadow-2xl p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] dark:bg-slate-900 dark:border-slate-800">
       <div className="max-w-5xl mx-auto space-y-2">
         <div className="flex flex-wrap items-end gap-2">
-          <p className="text-xs font-bold text-slate-800 self-center" aria-live="polite">{T.selectedCount(selected.length)}</p>
+          <p className="text-xs font-bold text-slate-800 self-center dark:text-slate-100" aria-live="polite">{T.selectedCount(selected.length)}</p>
           <div>
             <label htmlFor={`${id}-a`} className="block text-[11px] font-bold mb-1">{T.action}</label>
             <select id={`${id}-a`} value={action} onChange={(e) => choose(e.target.value)} className={field}>
@@ -76,14 +76,14 @@ export default function BulkBar({ selected, members = [], onDone, onCancel }) {
               </select></div>
           )}
           <button type="button" onClick={run} disabled={disabled} className="min-h-[44px] px-4 rounded-xl text-xs font-bold bg-indigo-600 text-white disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-indigo-500">{busy ? T.working : T.apply}</button>
-          <button type="button" onClick={onCancel} className="min-h-[44px] px-4 rounded-xl text-xs font-bold border border-slate-300 focus-visible:ring-2 focus-visible:ring-indigo-500">{T.doneSelecting}</button>
+          <button type="button" onClick={onCancel} className="min-h-[44px] px-4 rounded-xl text-xs font-bold border border-slate-300 focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-slate-700">{T.doneSelecting}</button>
         </div>
         <div aria-live="polite" className="text-xs">
-          {error && <p role="alert" className="font-medium text-rose-700">{error}</p>}
-          {summary && <p className="font-semibold text-slate-800">{T.result(summary.ok, summary.failed.length)}</p>}
+          {error && <p role="alert" className="font-medium text-rose-700 dark:text-rose-300">{error}</p>}
+          {summary && <p className="font-semibold text-slate-800 dark:text-slate-100">{T.result(summary.ok, summary.failed.length)}</p>}
           {summary?.failed.length > 0 && (
             <div>
-              <p className="font-bold text-rose-700">{T.failedList}</p>
+              <p className="font-bold text-rose-700 dark:text-rose-300">{T.failedList}</p>
               <ul className="list-disc pl-5 max-h-24 overflow-y-auto">{summary.failed.map((f) => <li key={f.taskId}>{f.title ? `"${f.title}": ` : ''}{f.message}</li>)}</ul>
             </div>
           )}

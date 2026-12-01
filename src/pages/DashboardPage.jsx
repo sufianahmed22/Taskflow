@@ -309,7 +309,7 @@ export default function DashboardPage() {
     prevTierBase = 300;
   } else if (points >= 150) {
     tierName = 'Silver Contributor';
-    tierBadge = 'bg-slate-200/20 text-slate-100 border-slate-300/30';
+    tierBadge = 'bg-slate-200/20 text-slate-100 border-slate-300/30 dark:bg-slate-700/20 dark:border-slate-700/30';
     nextTierGoal = 300;
     prevTierBase = 150;
   }
@@ -352,7 +352,7 @@ export default function DashboardPage() {
             {/* On a phone the big button in "What needs you now" is the next step, so this row waits for wider screens */}
             <div className="hidden sm:flex flex-wrap items-center gap-2.5 pt-2">
               <Link to="/tasks">
-                <button className="px-3.5 py-1.5 min-h-[44px] rounded-xl bg-white text-indigo-700 text-xs font-bold hover:bg-indigo-50 transition-colors shadow-xs flex items-center gap-1.5 cursor-pointer">
+                <button className="px-3.5 py-1.5 min-h-[44px] rounded-xl bg-white text-indigo-700 text-xs font-bold hover:bg-indigo-50 transition-colors shadow-xs flex items-center gap-1.5 cursor-pointer dark:bg-slate-900 dark:text-indigo-300 dark:hover:bg-indigo-950/40">
                   <Kanban className="w-3.5 h-3.5" />
                   {DT.openTasks}
                 </button>
@@ -602,7 +602,7 @@ export default function DashboardPage() {
         description="Changes saved here will immediately appear in the Developer sections of the Homepage and About page."
         footer={
           <div className="flex items-center justify-between w-full">
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-slate-500 dark:text-slate-400">
               Only visible to SuperAdmin
             </span>
             <div className="flex items-center gap-2">
@@ -628,7 +628,7 @@ export default function DashboardPage() {
       >
         <form onSubmit={handleSaveDevProfile} className="space-y-4">
           {devSuccessMsg && (
-            <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+            <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300">
               {devSuccessMsg}
             </div>
           )}
@@ -818,7 +818,7 @@ export default function DashboardPage() {
             className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-2xs hover:shadow-xs transition-all flex items-start justify-between"
           >
             <div>
-              <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+              <p className="text-[11px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider">
                 {stat.title}
               </p>
               <h3 className="text-xl font-black text-slate-900 dark:text-slate-100 mt-1 tracking-tight">
@@ -909,14 +909,14 @@ export default function DashboardPage() {
                 {DT.comingUp}
               </h3>
             </div>
-            <span className="text-xs font-bold text-slate-400 dark:text-slate-500">
+            <span className="text-xs font-bold text-slate-400 dark:text-slate-400">
               {DT.comingUpCount(upcomingDeadlines.length)}
             </span>
           </div>
 
           <div className="space-y-2.5">
             {upcomingDeadlines.length === 0 ? (
-              <div className="py-8 text-center text-slate-400 dark:text-slate-500 text-xs">
+              <div className="py-8 text-center text-slate-400 dark:text-slate-400 text-xs">
                 {DT.comingUpEmpty}
               </div>
             ) : (
@@ -929,7 +929,7 @@ export default function DashboardPage() {
                     <p className="font-bold text-slate-800 dark:text-slate-200 truncate">
                       {task.title}
                     </p>
-                    <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">
+                    <p className="text-[11px] text-slate-400 dark:text-slate-400 mt-0.5">
                       {DT.due}:{' '}
                       <strong className="text-slate-700 dark:text-slate-300">
                         {dueText(task.dueDate)}
@@ -971,7 +971,7 @@ export default function DashboardPage() {
               <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">
                 How the tasks are going
               </h3>
-              <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-400 dark:text-slate-400 mt-0.5">
                 Workload allocation across 4 pipeline columns
               </p>
             </div>
@@ -982,7 +982,7 @@ export default function DashboardPage() {
 
           <div className="h-64 flex items-center justify-center">
             {statusChartData.length === 0 ? (
-              <div className="text-center text-slate-400 dark:text-slate-500 text-xs">
+              <div className="text-center text-slate-400 dark:text-slate-400 text-xs">
                 No tasks available to chart yet
               </div>
             ) : (
@@ -1032,7 +1032,7 @@ export default function DashboardPage() {
               <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">
                 How urgent the tasks are
               </h3>
-              <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-400 dark:text-slate-400 mt-0.5">
                 How urgent the open tasks are
               </p>
             </div>
@@ -1083,7 +1083,7 @@ export default function DashboardPage() {
               <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">
                 How far each project has got
               </h3>
-              <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-400 dark:text-slate-400 mt-0.5">
                 Real-time progress calculated from completed vs total tasks
               </p>
             </div>

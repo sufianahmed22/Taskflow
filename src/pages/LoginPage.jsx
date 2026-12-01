@@ -65,10 +65,10 @@ export default function LoginPage() {
     //   email: 'superadmin@taskflow.dev',
     //   password: 'Password123!',
     //   badge: '👑 Invisible Observer',
-    //   badgeColor: 'bg-amber-50 text-amber-700 border-amber-200',
+    //   badgeColor: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800',
     //   desc: 'Centralized Platform Oversight: inspects all workspaces & owners in invisible read-only audit mode',
     //   icon: ShieldCheck,
-    //   iconColor: 'text-amber-600 bg-amber-50',
+    //   iconColor: 'text-amber-600 bg-amber-50 dark:text-amber-400 dark:bg-amber-950/40',
     // },
     {
       roleId: 'owner',
@@ -77,10 +77,10 @@ export default function LoginPage() {
       email: 'owner@taskflow.dev',
       password: 'Password123!',
       badge: '🏢 Owner (1 WS)',
-      badgeColor: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+      badgeColor: 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-800',
       desc: 'Owns "Acme Innovations" (1 WS quota), 2 active projects, invites members',
       icon: Building,
-      iconColor: 'text-indigo-600 bg-indigo-50',
+      iconColor: 'text-indigo-600 bg-indigo-50 dark:text-indigo-400 dark:bg-indigo-950/40',
     },
     {
       roleId: 'supervisor',
@@ -89,10 +89,10 @@ export default function LoginPage() {
       email: 'supervisor@taskflow.dev',
       password: 'Password123!',
       badge: '👔 Supervisor',
-      badgeColor: 'bg-purple-50 text-purple-700 border-purple-200',
+      badgeColor: 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800',
       desc: 'Inspects deliverables, approves (+15 pts) or rejects with mandatory notes',
       icon: UserCheck,
-      iconColor: 'text-purple-600 bg-purple-50',
+      iconColor: 'text-purple-600 bg-purple-50 dark:text-purple-400 dark:bg-purple-950/40',
     },
     {
       roleId: 'member',
@@ -101,10 +101,10 @@ export default function LoginPage() {
       email: 'member@taskflow.dev',
       password: 'Password123!',
       badge: '💻 Contributor',
-      badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800',
       desc: 'Runs live project timers, completes 24h tasks & submits for review',
       icon: Users,
-      iconColor: 'text-emerald-600 bg-emerald-50',
+      iconColor: 'text-emerald-600 bg-emerald-50 dark:text-emerald-400 dark:bg-emerald-950/40',
     },
   ];
 
@@ -191,10 +191,10 @@ export default function LoginPage() {
           <Layers className="w-6 h-6" />
         </div>
 
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight dark:text-slate-100">
           Sign in to your account
         </h1>
-        <p className="mt-2 text-xs sm:text-sm text-slate-500">
+        <p className="mt-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
           Select an enterprise role below or enter your credentials
         </p>
       </div>
@@ -208,7 +208,7 @@ export default function LoginPage() {
           )}
           {serverError && (
             <div className="p-3.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 rounded-xl flex items-start gap-2.5 text-rose-800 dark:text-rose-300 text-xs">
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5 dark:text-rose-400" />
               <span>{serverError}</span>
             </div>
           )}
@@ -286,10 +286,10 @@ export default function LoginPage() {
 
 
              {/* Demonstration Accounts Quick-Fill Picker */}
-          <div className="space-y-2.5 pb-2 border-b border-slate-100">
+          <div className="space-y-2.5 pb-2 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
-                <Sparkles className="w-4 h-4 text-indigo-600" />
+              <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-100">
+                <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 <span>Pre-Seeded Demo Accounts</span>
               </div>
               <span className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">
@@ -308,8 +308,8 @@ export default function LoginPage() {
                     onClick={() => fillAccount(account)}
                     className={`p-3 rounded-2xl text-left border transition-all cursor-pointer flex flex-col justify-between gap-1.5 ${
                       isSelected
-                        ? 'border-indigo-600 bg-indigo-50/50 ring-2 ring-indigo-500/20'
-                        : 'border-slate-200 hover:border-slate-300 bg-slate-50/60 hover:bg-white'
+                        ? 'border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30 ring-2 ring-indigo-500/20'
+                        : 'border-slate-200 hover:border-slate-300 bg-slate-50/60 hover:bg-white dark:border-slate-800 dark:hover:border-slate-700 dark:bg-slate-800/60 dark:hover:bg-slate-900'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1">
@@ -317,7 +317,7 @@ export default function LoginPage() {
                         <div className={`p-1 rounded-lg ${account.iconColor}`}>
                           <IconComponent className="w-3.5 h-3.5" />
                         </div>
-                        <span className="text-xs font-black text-slate-800">
+                        <span className="text-xs font-black text-slate-800 dark:text-slate-100">
                           {account.role}
                         </span>
                       </div>
@@ -333,7 +333,7 @@ export default function LoginPage() {
                         </span>
                       )}
                     </div>
-                    <p className="text-[10px] text-slate-500 line-clamp-2 leading-relaxed">
+                    <p className="text-[10px] text-slate-500 line-clamp-2 leading-relaxed dark:text-slate-400">
                       {account.desc}
                     </p>
                     <div className="text-[10px] font-semibold text-slate-400 truncate">
@@ -345,17 +345,17 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <div className="border-t border-slate-100 pt-4 text-center text-xs text-slate-500">
+          <div className="border-t border-slate-100 pt-4 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
             Don't have an account?{' '}
             <Link
               to="/register"
-              className="text-indigo-600 font-semibold hover:text-indigo-500 transition-colors"
+              className="text-indigo-600 font-semibold hover:text-indigo-500 transition-colors dark:text-indigo-400"
             >
               Create free account
             </Link>
             <span className="block mt-2">
               New here?{' '}
-              <Link to="/how-to-use" className="text-indigo-600 font-semibold hover:text-indigo-500 transition-colors">
+              <Link to="/how-to-use" className="text-indigo-600 font-semibold hover:text-indigo-500 transition-colors dark:text-indigo-400">
                 See how TaskFlow works
               </Link>
             </span>

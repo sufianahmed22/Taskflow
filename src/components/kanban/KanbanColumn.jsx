@@ -29,8 +29,8 @@ export const KanbanColumn = ({
   return (
     <div
       ref={setNodeRef}
-      className={`flex flex-col bg-slate-50/70 rounded-3xl border border-slate-200/70 p-3.5 transition-colors ${
-        isOver ? 'bg-indigo-50/40 border-indigo-200 ring-2 ring-indigo-500/20' : ''
+      className={`flex flex-col bg-slate-50/70 rounded-3xl border border-slate-200/70 p-3.5 transition-colors dark:bg-slate-800/60 dark:border-slate-800/70 ${
+        isOver ? 'bg-indigo-50/40 dark:bg-indigo-950/30 border-indigo-200 ring-2 ring-indigo-500/20 dark:border-indigo-800' : ''
       }`}
     >
       {/* Column Header */}
@@ -40,10 +40,10 @@ export const KanbanColumn = ({
             className="w-2.5 h-2.5 rounded-full"
             style={{ backgroundColor: column.color }}
           />
-          <h3 className="text-xs font-black uppercase tracking-wider text-slate-700">
+          <h3 className="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300">
             {column.title}
           </h3>
-          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-700">
+          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-700 dark:bg-slate-700/80 dark:text-slate-300">
             {tasks.length}
           </span>
         </div>
@@ -51,7 +51,7 @@ export const KanbanColumn = ({
         {onAddTask && (
           <button
             onClick={() => onAddTask(column.id)}
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-slate-400 dark:hover:text-indigo-400 dark:hover:bg-slate-900"
             title={`Add task to ${column.title}`}
             aria-label={`Add task to ${column.title}`}
           >
@@ -80,8 +80,8 @@ export const KanbanColumn = ({
           ))}
 
           {tasks.length === 0 && (
-            <div className="h-32 rounded-2xl border-2 border-dashed border-slate-200/80 flex flex-col items-center justify-center text-slate-400 text-xs gap-1">
-              <span className="font-medium text-slate-500">No tasks</span>
+            <div className="h-32 rounded-2xl border-2 border-dashed border-slate-200/80 flex flex-col items-center justify-center text-slate-400 text-xs gap-1 dark:border-slate-800/80">
+              <span className="font-medium text-slate-500 dark:text-slate-400">No tasks</span>
               <span className="text-[11px] text-slate-400">
                 Drag a card or click + to add
               </span>

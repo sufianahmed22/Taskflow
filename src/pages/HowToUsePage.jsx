@@ -189,10 +189,10 @@ export default function HowToUsePage() {
                   className={`text-left rounded-2xl border p-4 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 transition-colors ${
                     active
                       ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/30'
-                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 hover:border-indigo-300'
+                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 hover:border-indigo-300 dark:hover:border-indigo-700'
                   }`}
                 >
-                  <Icon className="w-5 h-5 text-indigo-600 mb-2" aria-hidden="true" />
+                  <Icon className="w-5 h-5 text-indigo-600 mb-2 dark:text-indigo-400" aria-hidden="true" />
                   <span className="block font-bold text-sm text-slate-900 dark:text-slate-100">{JOB_LABELS[id]}</span>
                   <span className="block text-xs text-slate-600 dark:text-slate-300 mt-1">{JOB_BLURB[id]}</span>
                 </button>
@@ -203,10 +203,10 @@ export default function HowToUsePage() {
               onClick={() => pickJob('looking')}
               aria-pressed={selectedJob === 'looking'}
               className={`text-left rounded-2xl border p-4 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
-                selectedJob === 'looking' ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/30' : 'border-dashed border-slate-300 dark:border-slate-600 hover:border-indigo-300'
+                selectedJob === 'looking' ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/30' : 'border-dashed border-slate-300 dark:border-slate-600 hover:border-indigo-300 dark:hover:border-indigo-700'
               }`}
             >
-              <Search className="w-5 h-5 text-indigo-600 mb-2" aria-hidden="true" />
+              <Search className="w-5 h-5 text-indigo-600 mb-2 dark:text-indigo-400" aria-hidden="true" />
               <span className="block font-bold text-sm text-slate-900 dark:text-slate-100">I am just looking</span>
               <span className="block text-xs text-slate-600 dark:text-slate-300 mt-1">Show me what TaskFlow is.</span>
             </button>
@@ -263,7 +263,7 @@ export default function HowToUsePage() {
                   <ul className="space-y-2">
                     {results.map((r, i) => (
                       <li key={`${r.sectionId}-${i}`}>
-                        <button type="button" onClick={() => goTo(r.sectionId)} className="w-full text-left rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 p-4 hover:border-indigo-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+                        <button type="button" onClick={() => goTo(r.sectionId)} className="w-full text-left rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 p-4 hover:border-indigo-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:hover:border-indigo-700">
                           <span className="text-xs font-bold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">{r.group}</span>
                           <span className="block font-bold text-sm text-slate-900 dark:text-slate-100 mt-0.5">{r.title}</span>
                           <span className="block text-sm text-slate-600 dark:text-slate-300 mt-0.5">{r.snippet}</span>
@@ -288,7 +288,7 @@ export default function HowToUsePage() {
                   <H2 id="big-picture">The big picture</H2>
                   <Card className="space-y-4">
                     <BigPictureDiagram />
-                    <ol className="list-decimal pl-5 text-sm text-slate-700 dark:text-slate-200 space-y-1 marker:font-bold marker:text-indigo-600">
+                    <ol className="list-decimal pl-5 text-sm text-slate-700 dark:text-slate-200 space-y-1 marker:font-bold marker:text-indigo-600 dark:marker:text-indigo-400">
                       <li>A <strong>workspace</strong> is your team's space.</li>
                       <li>Inside it, <strong>projects</strong> are the bigger goals.</li>
                       <li>Inside a project, <strong>tasks</strong> are the pieces of work.</li>
@@ -397,7 +397,7 @@ export default function HowToUsePage() {
                   <H2 id="problems">Asking for help</H2>
                   <Card className="space-y-3 text-sm text-slate-700 dark:text-slate-200">
                     <p>Stuck? Do not wait. Open the task and click <strong>Flag a Problem</strong>. This is what happens next:</p>
-                    <ol className="list-decimal pl-5 space-y-1.5 marker:font-bold marker:text-indigo-600">
+                    <ol className="list-decimal pl-5 space-y-1.5 marker:font-bold marker:text-indigo-600 dark:marker:text-indigo-400">
                       <li>You write what blocks you and click "Send Problem to Supervisor".</li>
                       <li>The project supervisor (or an Admin) answers with help.</li>
                       <li>If they cannot solve it, the supervisor escalates it to the Workspace Owner, who gives the final answer.</li>

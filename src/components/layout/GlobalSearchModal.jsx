@@ -113,31 +113,31 @@ export const GlobalSearchModal = ({ isOpen, onClose }) => {
 
       <div className="flex min-h-full items-start justify-center p-4 pt-16 sm:pt-24 text-center">
         <div
-          className="relative transform overflow-hidden rounded-3xl bg-white text-left shadow-2xl transition-all w-full max-w-2xl border border-slate-200/90"
+          className="relative transform overflow-hidden rounded-3xl bg-white text-left shadow-2xl transition-all w-full max-w-2xl border border-slate-200/90 dark:bg-slate-900 dark:border-slate-800/90"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Search Header Bar */}
-          <div className="flex items-center px-4 py-3.5 border-b border-slate-100 gap-3">
-            <Search className="w-5 h-5 text-indigo-600 shrink-0" />
+          <div className="flex items-center px-4 py-3.5 border-b border-slate-100 gap-3 dark:border-slate-800">
+            <Search className="w-5 h-5 text-indigo-600 shrink-0 dark:text-indigo-400" />
             <input
               ref={inputRef}
               type="text"
               placeholder={`Search in ${currentWorkspace?.name || 'workspace'}...`}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-full text-sm font-medium bg-transparent focus:outline-hidden placeholder-slate-400 text-slate-800"
+              className="w-full text-sm font-medium bg-transparent focus:outline-hidden placeholder-slate-400 text-slate-800 dark:text-slate-100"
             />
             {loading ? (
               <Loader2 className="w-4 h-4 text-indigo-500 animate-spin shrink-0" />
             ) : query ? (
               <button
                 onClick={() => setQuery('')}
-                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg"
+                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg dark:hover:text-slate-300"
               >
                 <X className="w-4 h-4" />
               </button>
             ) : (
-              <span className="text-[10px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200 shrink-0">
+              <span className="text-[10px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200 shrink-0 dark:bg-slate-800 dark:border-slate-800">
                 ESC
               </span>
             )}
@@ -159,7 +159,7 @@ export const GlobalSearchModal = ({ isOpen, onClose }) => {
 
             {query.trim() && !loading && totalResults === 0 && (
               <div className="py-12 text-center text-slate-400 space-y-2">
-                <p className="text-sm font-semibold text-slate-600">
+                <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">
                   No matches found for "{query}"
                 </p>
                 <p className="text-xs">Try different keywords or check spelling</p>
@@ -178,7 +178,7 @@ export const GlobalSearchModal = ({ isOpen, onClose }) => {
                     <div
                       key={proj._id}
                       onClick={() => handleSelectProject(proj._id)}
-                      className="group flex items-center justify-between p-3 rounded-2xl hover:bg-indigo-50/60 cursor-pointer border border-transparent hover:border-indigo-100 transition-all"
+                      className="group flex items-center justify-between p-3 rounded-2xl hover:bg-indigo-50/60 dark:hover:bg-indigo-950/30 cursor-pointer border border-transparent hover:border-indigo-100 transition-all dark:hover:border-indigo-800"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <span
@@ -186,7 +186,7 @@ export const GlobalSearchModal = ({ isOpen, onClose }) => {
                           style={{ backgroundColor: proj.color || '#6366f1' }}
                         />
                         <div className="truncate">
-                          <h4 className="text-xs font-bold text-slate-800 group-hover:text-indigo-600 transition-colors">
+                          <h4 className="text-xs font-bold text-slate-800 group-hover:text-indigo-600 transition-colors dark:text-slate-100 dark:group-hover:text-indigo-400">
                             {proj.name}
                           </h4>
                           {proj.description && (
@@ -217,11 +217,11 @@ export const GlobalSearchModal = ({ isOpen, onClose }) => {
                     <div
                       key={task._id}
                       onClick={() => handleSelectTask(task)}
-                      className="group flex items-center justify-between p-3 rounded-2xl hover:bg-indigo-50/60 cursor-pointer border border-transparent hover:border-indigo-100 transition-all"
+                      className="group flex items-center justify-between p-3 rounded-2xl hover:bg-indigo-50/60 dark:hover:bg-indigo-950/30 cursor-pointer border border-transparent hover:border-indigo-100 transition-all dark:hover:border-indigo-800"
                     >
                       <div className="space-y-1 min-w-0 flex-1 mr-3">
                         <div className="flex items-center gap-2">
-                          <h4 className="text-xs font-bold text-slate-800 group-hover:text-indigo-600 truncate transition-colors">
+                          <h4 className="text-xs font-bold text-slate-800 group-hover:text-indigo-600 truncate transition-colors dark:text-slate-100 dark:group-hover:text-indigo-400">
                             {task.title}
                           </h4>
                           <Badge variant={task.priority} size="sm">
@@ -244,7 +244,7 @@ export const GlobalSearchModal = ({ isOpen, onClose }) => {
                           </p>
                         )}
                       </div>
-                      <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-indigo-600 opacity-0 group-hover:opacity-100 transition-all shrink-0" />
+                      <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-indigo-600 opacity-0 group-hover:opacity-100 transition-all shrink-0 dark:group-hover:text-indigo-400" />
                     </div>
                   ))}
                 </div>
@@ -263,7 +263,7 @@ export const GlobalSearchModal = ({ isOpen, onClose }) => {
                     <div
                       key={member._id}
                       onClick={handleSelectMember}
-                      className="flex items-center gap-3 p-2.5 rounded-2xl hover:bg-indigo-50/60 cursor-pointer border border-transparent hover:border-indigo-100 transition-all"
+                      className="flex items-center gap-3 p-2.5 rounded-2xl hover:bg-indigo-50/60 dark:hover:bg-indigo-950/30 cursor-pointer border border-transparent hover:border-indigo-100 transition-all dark:hover:border-indigo-800"
                     >
                       <Avatar
                         name={member.name}
@@ -271,7 +271,7 @@ export const GlobalSearchModal = ({ isOpen, onClose }) => {
                         size="sm"
                       />
                       <div className="truncate min-w-0">
-                        <p className="text-xs font-bold text-slate-800 truncate">
+                        <p className="text-xs font-bold text-slate-800 truncate dark:text-slate-100">
                           {member.name}
                         </p>
                         <p className="text-[10px] text-slate-400 truncate">
@@ -289,9 +289,9 @@ export const GlobalSearchModal = ({ isOpen, onClose }) => {
           </div>
 
           {/* Quick Footer Navigation Hint */}
-          <div className="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+          <div className="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 dark:bg-slate-800/60 dark:border-slate-800">
             <span>Press ESC to close</span>
-            <span className="font-medium text-indigo-600">
+            <span className="font-medium text-indigo-600 dark:text-indigo-400">
               TaskFlow Instant Search
             </span>
           </div>

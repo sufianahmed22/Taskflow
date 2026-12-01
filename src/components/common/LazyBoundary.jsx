@@ -6,7 +6,7 @@ import { LOADING_TEXT as T } from '../../content/labels';
 export function PageLoading() {
   return (
     <div role="status" aria-live="polite" className="flex items-center justify-center gap-3 py-24 text-sm font-semibold text-slate-600 dark:text-slate-300">
-      <span aria-hidden="true" className="w-5 h-5 rounded-full border-2 border-indigo-200 border-t-indigo-600 animate-spin motion-reduce:animate-none" />
+      <span aria-hidden="true" className="w-5 h-5 rounded-full border-2 border-indigo-200 border-t-indigo-600 animate-spin motion-reduce:animate-none dark:border-indigo-800" />
       {T.page}
     </div>
   );

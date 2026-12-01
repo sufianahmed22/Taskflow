@@ -42,3 +42,11 @@ describe('layout: one bell', () => {
     expect(container.querySelectorAll('[data-tour="bell"]')).toHaveLength(1);
   });
 });
+
+describe('layout: theme switch', () => {
+  it('has a theme switch in the top bar', () => {
+    setWidth(true);
+    renderLayout();
+    expect(screen.getAllByRole('button', { name: 'Switch to dark mode' }).length).toBeGreaterThanOrEqual(1);
+  });
+});

@@ -83,11 +83,11 @@ export default function TutorialButton() {
               >
                 <span>
                   <span className="block font-semibold text-slate-900 dark:text-slate-100">{page.label}</span>
-                  {!available(page) && <span className="block text-xs text-slate-500">{T.needProject}</span>}
+                  {!available(page) && <span className="block text-xs text-slate-500 dark:text-slate-400">{T.needProject}</span>}
                 </span>
                 <span className="flex items-center gap-2 shrink-0">
-                  {here?.id === page.id && <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">{T.hereNow}</span>}
-                  {done.includes(page.id) && <span className="text-[11px] font-semibold text-emerald-700 inline-flex items-center gap-1"><Check className="w-3.5 h-3.5" aria-hidden="true" />{T.seen}</span>}
+                  {here?.id === page.id && <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">{T.hereNow}</span>}
+                  {done.includes(page.id) && <span className="text-[11px] font-semibold text-emerald-700 inline-flex items-center gap-1 dark:text-emerald-300"><Check className="w-3.5 h-3.5" aria-hidden="true" />{T.seen}</span>}
                 </span>
               </button>
             </li>

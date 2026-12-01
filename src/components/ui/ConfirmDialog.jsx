@@ -68,7 +68,7 @@ export function ConfirmProvider({ children }) {
         }
       >
         <div className="flex gap-3">
-          {danger && <AlertTriangle className="w-6 h-6 text-rose-600 shrink-0" aria-hidden="true" />}
+          {danger && <AlertTriangle className="w-6 h-6 text-rose-600 shrink-0 dark:text-rose-400" aria-hidden="true" />}
           <div id="confirm-body" className="space-y-2 text-sm text-slate-700 dark:text-slate-200">
             {request?.message && <p>{request.message}</p>}
             {Array.isArray(request?.lose) && request.lose.length > 0 && (

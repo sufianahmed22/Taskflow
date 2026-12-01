@@ -109,15 +109,15 @@ export const TaskCalendarView = ({
     y === today.getFullYear();
 
   return (
-    <div className="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-2xs space-y-4">
+    <div className="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-2xs space-y-4 dark:bg-slate-900 dark:border-slate-800/80">
       {/* Month Navigation Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-100">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-100 dark:border-slate-800">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-indigo-50 text-indigo-600 rounded-xl">
+          <div className="p-2 bg-indigo-50 text-indigo-600 rounded-xl dark:bg-indigo-950/40 dark:text-indigo-400">
             <CalendarIcon className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-base font-black text-slate-800 tracking-tight">
+            <h3 className="text-base font-black text-slate-800 tracking-tight dark:text-slate-100">
               {monthNames[month]} {year}
             </h3>
             <p className="text-xs text-slate-400">
@@ -129,14 +129,14 @@ export const TaskCalendarView = ({
         <div className="flex items-center gap-2">
           <button
             onClick={handleToday}
-            className="px-3 py-1.5 text-xs font-bold text-slate-600 hover:text-indigo-600 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 transition-colors"
+            className="px-3 py-1.5 text-xs font-bold text-slate-600 hover:text-indigo-600 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 transition-colors dark:text-slate-300 dark:hover:text-indigo-400 dark:bg-slate-800/60 dark:hover:bg-slate-800 dark:border-slate-800"
           >
             Today
           </button>
-          <div className="flex items-center bg-slate-50 border border-slate-200 rounded-xl p-0.5">
+          <div className="flex items-center bg-slate-50 border border-slate-200 rounded-xl p-0.5 dark:bg-slate-800/60 dark:border-slate-800">
             <button
               onClick={handlePrevMonth}
-              className="p-1 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-white transition-colors cursor-pointer"
+              className="p-1 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-white transition-colors cursor-pointer dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-900"
               title="Previous Month"
               aria-label="Previous Month"
             >
@@ -144,7 +144,7 @@ export const TaskCalendarView = ({
             </button>
             <button
               onClick={handleNextMonth}
-              className="p-1 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-white transition-colors cursor-pointer"
+              className="p-1 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-white transition-colors cursor-pointer dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-900"
               title="Next Month"
               aria-label="Next Month"
             >
@@ -181,9 +181,9 @@ export const TaskCalendarView = ({
               onClick={() => onDayClick && onDayClick(dateKey)}
               className={`min-h-[110px] sm:min-h-[125px] rounded-2xl border p-2 flex flex-col justify-between transition-all group cursor-pointer ${
                 item.isCurrentMonth
-                  ? 'bg-slate-50/60 border-slate-200/80 hover:bg-indigo-50/20 hover:border-indigo-200'
-                  : 'bg-slate-50/20 border-slate-100 text-slate-300'
-              } ${currentDay ? 'ring-2 ring-indigo-500/30 bg-indigo-50/40 border-indigo-300' : ''}`}
+                  ? 'bg-slate-50/60 border-slate-200/80 hover:bg-indigo-50/20 dark:hover:bg-indigo-950/30 hover:border-indigo-200 dark:bg-slate-800/60 dark:border-slate-800/80 dark:hover:border-indigo-800'
+                  : 'bg-slate-50/20 border-slate-100 text-slate-300 dark:bg-slate-800/60 dark:border-slate-800'
+              } ${currentDay ? 'ring-2 ring-indigo-500/30 bg-indigo-50/40 dark:bg-indigo-950/30 border-indigo-300 dark:border-indigo-700' : ''}`}
             >
               <div className="flex items-center justify-between">
                 <span
@@ -191,7 +191,7 @@ export const TaskCalendarView = ({
                     currentDay
                       ? 'bg-indigo-600 text-white shadow-2xs'
                       : item.isCurrentMonth
-                      ? 'text-slate-700'
+                      ? 'text-slate-700 dark:text-slate-300'
                       : 'text-slate-300'
                   }`}
                 >
@@ -205,7 +205,7 @@ export const TaskCalendarView = ({
                       e.stopPropagation();
                       onDayClick(dateKey);
                     }}
-                    className="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-indigo-600 p-0.5 rounded transition-opacity"
+                    className="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-indigo-600 p-0.5 rounded transition-opacity dark:hover:text-indigo-400"
                     title="Add task on this date"
                   >
                     <Plus className="w-3.5 h-3.5" />
@@ -222,7 +222,7 @@ export const TaskCalendarView = ({
                       e.stopPropagation();
                       if (onTaskClick) onTaskClick(t);
                     }}
-                    className="p-1 rounded-md bg-white border border-slate-200 shadow-2xs hover:border-indigo-300 hover:text-indigo-600 transition-all text-[10px] font-semibold text-slate-700 truncate flex items-center gap-1"
+                    className="p-1 rounded-md bg-white border border-slate-200 shadow-2xs hover:border-indigo-300 hover:text-indigo-600 transition-all text-[10px] font-semibold text-slate-700 truncate flex items-center gap-1 dark:bg-slate-900 dark:border-slate-800 dark:hover:border-indigo-700 dark:hover:text-indigo-400 dark:text-slate-300"
                   >
                     <span
                       className="w-1.5 h-1.5 rounded-full shrink-0"
@@ -236,7 +236,7 @@ export const TaskCalendarView = ({
                   </div>
                 ))}
                 {dayTasks.length > 3 && (
-                  <span className="text-[10px] font-bold text-indigo-600 pl-1 block">
+                  <span className="text-[10px] font-bold text-indigo-600 pl-1 block dark:text-indigo-400">
                     +{dayTasks.length - 3} more
                   </span>
                 )}

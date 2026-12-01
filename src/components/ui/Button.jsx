@@ -24,11 +24,11 @@ export const Button = React.forwardRef(
       primary:
         'bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs focus:ring-indigo-500 shadow-indigo-100/50',
       secondary:
-        'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 focus:ring-slate-300',
+        'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 focus:ring-slate-300 dark:focus:ring-slate-700',
       outline:
         'border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 focus:ring-indigo-500 bg-white dark:bg-slate-900',
       ghost:
-        'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 focus:ring-slate-200',
+        'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 focus:ring-slate-200 dark:focus:ring-slate-800',
       danger:
         'bg-rose-600 hover:bg-rose-700 text-white shadow-xs focus:ring-rose-500',
     };

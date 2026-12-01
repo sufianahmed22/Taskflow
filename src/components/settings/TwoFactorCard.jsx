@@ -98,7 +98,7 @@ export default function TwoFactorCard() {
       ) : setup ? (
         <form onSubmit={confirm} noValidate className="space-y-3">
           <p className="text-sm">{T.step1}</p>
-          <div role="img" aria-label={T.qrLabel} className="inline-block bg-white p-3 rounded-xl border border-slate-200"><QRCodeSVG value={setup.otpauthUrl} size={160} /></div>
+          <div role="img" aria-label={T.qrLabel} className="inline-block bg-white p-3 rounded-xl border border-slate-200 dark:bg-slate-900 dark:border-slate-800"><QRCodeSVG value={setup.otpauthUrl} size={160} /></div>
           <p className="text-xs font-bold">{T.keyLabel}</p>
           <p className="font-mono text-sm break-all select-all">{setup.secret}</p>
           <p className="text-sm">{T.step2}</p>

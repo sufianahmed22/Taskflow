@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { NavLink, Outlet, useLocation, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useWorkspace } from '../../context/WorkspaceContext';
-import { useTheme } from '../../context/ThemeContext';
+import ThemeToggle from '../ui/ThemeToggle';
 import { Avatar, Button, Modal, Input } from '../ui';
 import { GlobalSearchModal } from './GlobalSearchModal';
 import { NotificationBell } from '../notifications/NotificationBell';
@@ -36,8 +36,6 @@ import {
   Check,
   Building2,
   Shield,
-  Sun,
-  Moon,
 } from 'lucide-react';
 
 export default function AppLayout() {
@@ -48,7 +46,6 @@ export default function AppLayout() {
     switchWorkspace,
     createWorkspace,
   } = useWorkspace();
-  const { theme, toggleTheme, isDark } = useTheme();
 
   // The bell and the help button are mounted once, in the bar that is on screen (not once in each bar)
   const isDesktop = useMediaQuery('(min-width: 768px)');
@@ -156,14 +153,7 @@ export default function AppLayout() {
           {!isDesktop && <HelpButton />}
           {!isDesktop && <TutorialButton />}
           {user && !isDesktop && <NotificationBell />}
-          <button
-            onClick={toggleTheme}
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-            title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            aria-label="Toggle theme"
-          >
-            {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
-          </button>
+          <ThemeToggle />
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
@@ -221,7 +211,7 @@ export default function AppLayout() {
 
             {workspaceDropdownOpen && (
               <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl p-1.5 z-50 text-xs animate-in fade-in slide-in-from-top-1 duration-100 max-h-64 overflow-y-auto">
-                <div className="px-2 py-1 font-bold text-slate-400 dark:text-slate-500 uppercase text-[10px]">
+                <div className="px-2 py-1 font-bold text-slate-400 dark:text-slate-400 uppercase text-[10px]">
                   Your Workspaces
                 </div>
 
@@ -253,7 +243,7 @@ export default function AppLayout() {
                         <div className="truncate">
                           <span className="truncate block font-semibold">{ws.name}</span>
                           {ws.ownerId?.name && (
-                            <span className="text-[10px] text-slate-400 dark:text-slate-500 block truncate">
+                            <span className="text-[10px] text-slate-400 dark:text-slate-400 block truncate">
                               Owner: {ws.ownerId.name}
                             </span>
                           )}
@@ -278,7 +268,7 @@ export default function AppLayout() {
                     </button>
                   )}
                   {user?.accountType === 'member' && (
-                    <div className="px-2 py-1.5 text-[10px] text-slate-400 dark:text-slate-500 leading-tight">
+                    <div className="px-2 py-1.5 text-[10px] text-slate-400 dark:text-slate-400 leading-tight">
                       Team Member accounts join workspaces via owner invitations.
                     </div>
                   )}
@@ -298,7 +288,7 @@ export default function AppLayout() {
 
         {/* Navigation Items */}
         <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
-          <div className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-3 py-1">
+          <div className="text-[10px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider px-3 py-1">
             Main Navigation
           </div>
           {navigation.map((item) => {
@@ -315,7 +305,7 @@ export default function AppLayout() {
                 }`}
               >
                 <item.icon
-                  className={`w-4 h-4 ${isActive ? 'text-white' : 'text-slate-400 dark:text-slate-500'}`}
+                  className={`w-4 h-4 ${isActive ? 'text-white' : 'text-slate-400 dark:text-slate-400'}`}
                 />
                 {item.name}
               </NavLink>
@@ -349,7 +339,7 @@ export default function AppLayout() {
                 onClick={handleLogout}
                 title="Sign Out"
                 aria-label="Sign out"
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors cursor-pointer"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors cursor-pointer dark:text-slate-400 dark:hover:text-rose-400"
               >
                 <LogOut className="w-4 h-4" />
               </button>
@@ -397,14 +387,7 @@ export default function AppLayout() {
 
           <div className="flex items-center gap-3">
             {/* Theme Toggle Button */}
-            <button
-              onClick={toggleTheme}
-              title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              className="p-2 rounded-xl text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-              aria-label="Toggle theme"
-            >
-              {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600 dark:text-slate-300" />}
-            </button>
+            <ThemeToggle />
 
             {isDesktop && <HelpButton />}
 
@@ -462,7 +445,7 @@ export default function AppLayout() {
                     <div className="border-t border-slate-100 dark:border-slate-800 pt-1">
                       <button
                         onClick={handleLogout}
-                        className="w-full flex items-center gap-2.5 px-4 py-2 text-xs text-rose-600 hover:bg-rose-50 transition-colors text-left font-medium cursor-pointer"
+                        className="w-full flex items-center gap-2.5 px-4 py-2 text-xs text-rose-600 hover:bg-rose-50 transition-colors text-left font-medium cursor-pointer dark:text-rose-400 dark:hover:bg-rose-950/40"
                       >
                         <LogOut className="w-3.5 h-3.5" />
                         Sign Out
@@ -485,7 +468,7 @@ export default function AppLayout() {
                 {currentWorkspace.ownerId?.name ? ` (Owner: ${currentWorkspace.ownerId.name})` : ''}. All modifications disabled.
               </span>
             </div>
-            <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-200/60 text-amber-900 border border-amber-300">
+            <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-200/60 text-amber-900 border border-amber-300 dark:border-amber-700">
               Invisible Observer
             </span>
           </div>
@@ -536,12 +519,12 @@ export default function AppLayout() {
       >
         <form onSubmit={handleCreateWorkspace} className="space-y-4">
           {!canCreateWorkspace && (
-            <div className="text-xs text-amber-800 bg-amber-50 p-3 rounded-xl border border-amber-200">
+            <div className="text-xs text-amber-800 bg-amber-50 p-3 rounded-xl border border-amber-200 dark:text-amber-300 dark:bg-amber-950/40 dark:border-amber-800">
               ⚡ <strong>Plan Limit:</strong> Each user can create at most 1 workspace. You are currently the owner of an existing workspace.
             </div>
           )}
           {wsError && (
-            <p className="text-xs text-rose-600 bg-rose-50 p-2.5 rounded-xl border border-rose-200">
+            <p className="text-xs text-rose-600 bg-rose-50 p-2.5 rounded-xl border border-rose-200 dark:text-rose-400 dark:bg-rose-950/40 dark:border-rose-800">
               {wsError}
             </p>
           )}
@@ -553,7 +536,7 @@ export default function AppLayout() {
             required
           />
           <div>
-            <label className="block text-xs font-semibold text-slate-700 tracking-wide mb-1.5">
+            <label className="block text-xs font-semibold text-slate-700 tracking-wide mb-1.5 dark:text-slate-300">
               Description (Optional)
             </label>
             <textarea
@@ -561,7 +544,7 @@ export default function AppLayout() {
               placeholder="Briefly describe what this workspace is dedicated to..."
               value={wsDescription}
               onChange={(e) => setWsDescription(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 placeholder-slate-400"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 placeholder-slate-400 dark:border-slate-700"
             />
           </div>
         </form>

@@ -673,3 +673,13 @@ export const DASH_TEXT = {
   moreHide: 'Hide charts and project progress',
   moreHelp: 'Extra numbers for when you want the bigger picture.',
 };
+
+// Light / dark theme switch
+export const THEME_TEXT = {
+  toDark: 'Switch to dark mode',
+  toLight: 'Switch to light mode',
+  title: 'Colour theme',
+  intro: 'Light is easiest in a bright room. Dark is gentler in a dim one. It is saved on this device only.',
+  light: 'Light',
+  dark: 'Dark',
+};

@@ -84,9 +84,9 @@ export default function SettingsPage() {
 
   if (!currentWorkspace) {
     return (
-      <div className="py-12 text-center text-slate-500">
+      <div className="py-12 text-center text-slate-500 dark:text-slate-400">
         <Building2 className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-        <p className="font-semibold text-slate-700">No active workspace selected</p>
+        <p className="font-semibold text-slate-700 dark:text-slate-300">No active workspace selected</p>
         <p className="text-xs text-slate-400 mt-1">Please create or switch to a workspace from the sidebar</p>
       </div>
     );
@@ -108,9 +108,9 @@ export default function SettingsPage() {
       {isOwner && <WeeklySummaryCard />}
       {/* SuperAdmin Read-Only Audit Mode Banner */}
       {user?.isSuperAdmin && (
-        <div className="bg-amber-50 border border-amber-200 text-amber-900 p-4 rounded-2xl text-xs flex items-center justify-between gap-3 shadow-2xs">
+        <div className="bg-amber-50 border border-amber-200 text-amber-900 p-4 rounded-2xl text-xs flex items-center justify-between gap-3 shadow-2xs dark:bg-amber-950/40 dark:border-amber-800 dark:text-amber-200">
           <div className="flex items-center gap-2">
-            <Shield className="w-4 h-4 text-amber-600 shrink-0" />
+            <Shield className="w-4 h-4 text-amber-600 shrink-0 dark:text-amber-400" />
             <span>
               <strong>Super Admin Observation Mode:</strong> Reviewing workspace configuration and members in invisible audit mode. Workspace modifications and deletions are disabled.
             </span>
@@ -123,39 +123,39 @@ export default function SettingsPage() {
 
       {/* Page Header */}
       <div>
-        <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight dark:text-slate-100">
           Workspace Settings
         </h1>
-        <p className="text-xs text-slate-500 mt-1">
+        <p className="text-xs text-slate-500 mt-1 dark:text-slate-400">
           Manage your preferences and the workspace details of{' '}
-          <span className="font-bold text-slate-700">{currentWorkspace.name}</span>
+          <span className="font-bold text-slate-700 dark:text-slate-300">{currentWorkspace.name}</span>
         </p>
       </div>
 
       {/* Workspace General Details Card */}
-      <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-2xs">
-        <div className="flex items-center gap-3 pb-5 border-b border-slate-100">
-          <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+      <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-2xs dark:bg-slate-900 dark:border-slate-800/80">
+        <div className="flex items-center gap-3 pb-5 border-b border-slate-100 dark:border-slate-800">
+          <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold dark:bg-indigo-950/40 dark:text-indigo-400">
             <Building2 className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-slate-800">General Workspace Info</h2>
+            <h2 className="text-base font-bold text-slate-800 dark:text-slate-100">General Workspace Info</h2>
             <p className="text-xs text-slate-400">
-              Workspace Slug: <code className="text-indigo-600 bg-indigo-50 px-1 py-0.5 rounded">{currentWorkspace.slug}</code>
+              Workspace Slug: <code className="text-indigo-600 bg-indigo-50 px-1 py-0.5 rounded dark:text-indigo-400 dark:bg-indigo-950/40">{currentWorkspace.slug}</code>
             </p>
           </div>
         </div>
 
         {wsSuccessMsg && (
-          <div className="mt-4 p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+          <div className="mt-4 p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs flex items-center gap-2 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 dark:text-emerald-400" />
             <span>{wsSuccessMsg}</span>
           </div>
         )}
 
         {wsErrorMsg && (
-          <div className="mt-4 p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-xs flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+          <div className="mt-4 p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-xs flex items-center gap-2 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-300">
+            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 dark:text-rose-400" />
             <span>{wsErrorMsg}</span>
           </div>
         )}
@@ -170,7 +170,7 @@ export default function SettingsPage() {
           />
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 tracking-wide mb-1.5">
+            <label className="block text-xs font-semibold text-slate-700 tracking-wide mb-1.5 dark:text-slate-300">
               Description
             </label>
             <textarea
@@ -179,7 +179,7 @@ export default function SettingsPage() {
               onChange={(e) => setDescription(e.target.value)}
               disabled={!isAdmin}
               placeholder="Workspace objectives and goals..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 placeholder-slate-400 disabled:bg-slate-50 disabled:cursor-not-allowed"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 placeholder-slate-400 disabled:bg-slate-50 disabled:cursor-not-allowed dark:border-slate-700 dark:disabled:bg-slate-800/60"
             />
           </div>
 
@@ -206,23 +206,23 @@ export default function SettingsPage() {
 
       {/* Danger Zone (Disabled for SuperAdmin Observer) */}
       {isOwner && !user?.isSuperAdmin && (
-        <div className="bg-rose-50/50 border border-rose-200/80 rounded-3xl p-6 sm:p-8 shadow-2xs space-y-4">
+        <div className="bg-rose-50/50 dark:bg-rose-950/30 border border-rose-200/80 rounded-3xl p-6 sm:p-8 shadow-2xs space-y-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold dark:bg-rose-900/40 dark:text-rose-400">
               <AlertTriangle className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-rose-900">Danger Zone</h2>
-              <p className="text-xs text-rose-600">
+              <h2 className="text-base font-bold text-rose-900 dark:text-rose-200">Danger Zone</h2>
+              <p className="text-xs text-rose-600 dark:text-rose-400">
                 Permanently delete this workspace and all associated projects, tasks, and history
               </p>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-rose-100">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-rose-100 dark:border-rose-800">
             <div>
-              <p className="text-xs font-bold text-slate-800">Delete this workspace</p>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs font-bold text-slate-800 dark:text-slate-100">Delete this workspace</p>
+              <p className="text-xs text-slate-500 mt-0.5 dark:text-slate-400">
                 Once deleted, all data is gone forever. This cannot be undone.
               </p>
             </div>
@@ -264,9 +264,9 @@ export default function SettingsPage() {
           </>
         }
       >
-        <div className="space-y-4 text-xs text-slate-600">
+        <div className="space-y-4 text-xs text-slate-600 dark:text-slate-300">
           <p>
-            Please type <span className="font-bold text-slate-900 font-mono">"{currentWorkspace.name}"</span> to confirm:
+            Please type <span className="font-bold text-slate-900 font-mono dark:text-slate-100">"{currentWorkspace.name}"</span> to confirm:
           </p>
           <Input
             placeholder={currentWorkspace.name}

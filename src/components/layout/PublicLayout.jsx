@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import LazyBoundary from '../common/LazyBoundary';
 import { useAuth } from '../../context/AuthContext';
-import { useTheme } from '../../context/ThemeContext';
+import ThemeToggle from '../ui/ThemeToggle';
 import { Button, Avatar } from '../ui';
 import {
   Layers,
@@ -17,13 +17,10 @@ import {
   Heart,
   Code2,
   ArrowRight,
-  Sun,
-  Moon,
 } from 'lucide-react';
 
 export default function PublicLayout() {
   const { user } = useAuth();
-  const { theme, toggleTheme, isDark } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
@@ -74,14 +71,7 @@ export default function PublicLayout() {
           {/* Right Action Buttons */}
           <div className="hidden md:flex items-center gap-3">
             {/* Theme Toggle Button */}
-            {/* <button
-              onClick={toggleTheme}
-              title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              className="p-2 rounded-xl text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-              aria-label="Toggle theme"
-            >
-              {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600 dark:text-slate-300" />}
-            </button> */}
+            <ThemeToggle />
             {user ? (
               <Link to="/dashboard">
                 <Button variant="primary" size="sm" rightIcon={ArrowRight}>
@@ -106,14 +96,7 @@ export default function PublicLayout() {
 
           {/* Mobile Menu Button & Theme Toggle */}
           <div className="flex md:hidden items-center gap-1.5">
-            {/* <button
-              onClick={toggleTheme}
-              className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-              title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              aria-label="Toggle theme"
-            >
-              {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600 dark:text-slate-300" />}
-            </button> */}
+            <ThemeToggle />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
@@ -126,21 +109,21 @@ export default function PublicLayout() {
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-b border-slate-200 bg-white px-4 py-4 space-y-3 animate-in fade-in slide-in-from-top-2 duration-150">
+          <div className="md:hidden border-b border-slate-200 bg-white px-4 py-4 space-y-3 animate-in fade-in slide-in-from-top-2 duration-150 dark:border-slate-800 dark:bg-slate-900">
             <nav className="space-y-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   to={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-indigo-600"
+                  className="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800/60 dark:hover:text-indigo-400"
                 >
                   {link.name}
                 </Link>
               ))}
             </nav>
 
-            <div className="pt-3 border-t border-slate-100 space-y-2">
+            <div className="pt-3 border-t border-slate-100 space-y-2 dark:border-slate-800">
               {user ? (
                 <Link to="/dashboard" onClick={() => setMobileMenuOpen(false)}>
                   <Button variant="primary" size="sm" className="w-full" rightIcon={ArrowRight}>
@@ -221,12 +204,12 @@ export default function PublicLayout() {
 
             {/* Col 3: Company & Story */}
             <div>
-              <p className="font-bold text-slate-800 uppercase tracking-wider text-[11px] mb-3">
+              <p className="font-bold text-slate-800 uppercase tracking-wider text-[11px] mb-3 dark:text-slate-100">
                 Platform
               </p>
               <ul className="space-y-2">
                 <li>
-                  <Link to="/about" className="inline-flex items-center min-h-[44px] hover:text-indigo-600 transition-colors">
+                  <Link to="/about" className="inline-flex items-center min-h-[44px] hover:text-indigo-600 transition-colors dark:hover:text-indigo-400">
                     About TaskFlow
                   </Link>
                 </li>
@@ -235,7 +218,7 @@ export default function PublicLayout() {
                     href="https://github.com"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center min-h-[44px] hover:text-indigo-600 transition-colors inline-flex items-center gap-1"
+                    className="inline-flex items-center min-h-[44px] hover:text-indigo-600 transition-colors inline-flex items-center gap-1 dark:hover:text-indigo-400"
                   >
                     GitHub Repository
                   </a>
@@ -245,17 +228,17 @@ export default function PublicLayout() {
 
             {/* Col 4: Legal */}
             <div>
-              <p className="font-bold text-slate-800 uppercase tracking-wider text-[11px] mb-3">
+              <p className="font-bold text-slate-800 uppercase tracking-wider text-[11px] mb-3 dark:text-slate-100">
                 Legal & Security
               </p>
               <ul className="space-y-2">
                 <li>
-                  <Link to="/privacy" className="inline-flex items-center min-h-[44px] hover:text-indigo-600 transition-colors">
+                  <Link to="/privacy" className="inline-flex items-center min-h-[44px] hover:text-indigo-600 transition-colors dark:hover:text-indigo-400">
                     Privacy Policy
                   </Link>
                 </li>
                 <li>
-                  <Link to="/terms" className="inline-flex items-center min-h-[44px] hover:text-indigo-600 transition-colors">
+                  <Link to="/terms" className="inline-flex items-center min-h-[44px] hover:text-indigo-600 transition-colors dark:hover:text-indigo-400">
                     Terms of Use
                   </Link>
                 </li>
@@ -263,7 +246,7 @@ export default function PublicLayout() {
             </div>
           </div>
 
-          <div className="pt-8 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-400 text-[11px]">
+          <div className="pt-8 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-400 text-[11px] dark:border-slate-800">
             <p>© {new Date().getFullYear()} TaskFlow Inc. Built with React, Express & MongoDB.</p>
             <p className="flex items-center gap-1">
               Crafted with <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" /> for portfolio demonstration

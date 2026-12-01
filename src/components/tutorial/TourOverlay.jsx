@@ -136,7 +136,7 @@ export default function TourOverlay({ steps, kind, onClose, onCta }) {
     <div data-testid="tour" className="fixed inset-0 z-[80]">
       {/* Catches clicks so the page behind cannot be used during the tour */}
       {kind === 'page' && (
-        <div data-testid="tour-banner" className="absolute top-0 inset-x-0 z-10 flex items-center justify-center gap-3 bg-amber-100 text-amber-900 text-xs sm:text-sm font-semibold px-3 py-1.5 border-b border-amber-300">
+        <div data-testid="tour-banner" className="absolute top-0 inset-x-0 z-10 flex items-center justify-center gap-3 bg-amber-100 text-amber-900 text-xs sm:text-sm font-semibold px-3 py-1.5 border-b border-amber-300 dark:bg-amber-900/40 dark:text-amber-200 dark:border-amber-700">
           <span>{T.pageBanner}</span>
           <button type="button" onClick={() => onClose('skipped')} className="underline font-bold whitespace-nowrap min-h-[28px]">{T.stop}</button>
         </div>
@@ -157,28 +157,28 @@ export default function TourOverlay({ steps, kind, onClose, onCta }) {
         aria-labelledby={titleId}
         tabIndex={-1}
         style={{ position: 'fixed', ...cardStyle }}
-        className="bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-200 p-4 sm:p-5 outline-none"
+        className="bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-200 p-4 sm:p-5 outline-none dark:bg-slate-900 dark:text-slate-100 dark:border-slate-800"
       >
         <div className="flex items-start justify-between gap-3">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-indigo-600">{T.stepOf(index + 1, steps.length)}</p>
-          <button type="button" onClick={() => onClose('skipped')} aria-label={kind === 'page' ? T.stop : T.skip} className="-mt-1 -mr-1 p-2 rounded-lg text-slate-500 hover:bg-slate-100 min-w-[36px] min-h-[36px] flex items-center justify-center">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">{T.stepOf(index + 1, steps.length)}</p>
+          <button type="button" onClick={() => onClose('skipped')} aria-label={kind === 'page' ? T.stop : T.skip} className="-mt-1 -mr-1 p-2 rounded-lg text-slate-500 hover:bg-slate-100 min-w-[36px] min-h-[36px] flex items-center justify-center dark:text-slate-400 dark:hover:bg-slate-800">
             <X className="w-4 h-4" />
           </button>
         </div>
         <h2 id={titleId} className="mt-1 text-base sm:text-lg font-extrabold">{step.title}</h2>
-        <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{step.text}</p>
+        <p className="mt-1.5 text-sm text-slate-600 leading-relaxed dark:text-slate-300">{step.text}</p>
         {step.cta && (
           <button type="button" onClick={() => onCta(step.cta.to)} className="mt-3 w-full min-h-[44px] rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700">
             {step.cta.label}
           </button>
         )}
         <div className="mt-4 flex items-center justify-between gap-2">
-          <button type="button" onClick={() => onClose('skipped')} className="text-xs font-semibold text-slate-500 hover:text-slate-800 underline min-h-[36px]">
+          <button type="button" onClick={() => onClose('skipped')} className="text-xs font-semibold text-slate-500 hover:text-slate-800 underline min-h-[36px] dark:text-slate-400 dark:hover:text-slate-100">
             {kind === 'page' ? T.stop : T.skip}
           </button>
           <div className="flex items-center gap-2">
             {index > 0 && (
-              <button type="button" onClick={back} className="min-h-[40px] px-3 rounded-xl border border-slate-300 text-sm font-semibold hover:bg-slate-50">{T.back}</button>
+              <button type="button" onClick={back} className="min-h-[40px] px-3 rounded-xl border border-slate-300 text-sm font-semibold hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800/60">{T.back}</button>
             )}
             <button type="button" onClick={next} data-autofocus className="min-h-[40px] px-4 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700">
               {last ? T.finish : T.next}

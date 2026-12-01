@@ -33,8 +33,8 @@ export const repeatPayload = (v) => {
   return out;
 };
 
-const field = 'text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 min-h-[44px] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600';
-const label = 'block text-xs font-bold text-slate-700 mb-1.5';
+const field = 'text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 min-h-[44px] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 dark:bg-slate-800/60 dark:border-slate-800 dark:focus:bg-slate-900';
+const label = 'block text-xs font-bold text-slate-700 mb-1.5 dark:text-slate-300';
 
 export default function RepeatEditor({ value, onChange, disabled = false }) {
   const id = useId();
@@ -84,7 +84,7 @@ export default function RepeatEditor({ value, onChange, disabled = false }) {
           <legend className={label}>{T.onDays}</legend>
           <div className="flex flex-wrap gap-2">
             {T.days.map((name, d) => (
-              <label key={name} className={`min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl border text-xs font-bold cursor-pointer focus-within:ring-2 focus-within:ring-indigo-500 ${value.weekdays.includes(d) ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-200'}`}>
+              <label key={name} className={`min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl border text-xs font-bold cursor-pointer focus-within:ring-2 focus-within:ring-indigo-500 ${value.weekdays.includes(d) ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-200 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800'}`}>
                 <input type="checkbox" className="sr-only" checked={value.weekdays.includes(d)} disabled={disabled} onChange={() => toggleDay(d)} />
                 {name}
               </label>
@@ -98,7 +98,7 @@ export default function RepeatEditor({ value, onChange, disabled = false }) {
           <label htmlFor={`${id}-dom`} className={label}>{T.dayOfMonth}</label>
           <input id={`${id}-dom`} type="number" min={1} max={31} value={value.dayOfMonth} disabled={disabled} aria-describedby={`${id}-domh`}
             onChange={(e) => set({ dayOfMonth: e.target.value })} className={`${field} w-24`} />
-          <p id={`${id}-domh`} className="text-[11px] text-slate-500 mt-1">{T.dayOfMonthHelp}</p>
+          <p id={`${id}-domh`} className="text-[11px] text-slate-500 mt-1 dark:text-slate-400">{T.dayOfMonthHelp}</p>
         </div>
       )}
 
@@ -120,18 +120,18 @@ export default function RepeatEditor({ value, onChange, disabled = false }) {
           <input id={`${id}-d`} type="number" min={0} max={60} value={value.dueInDays} disabled={disabled} onChange={(e) => set({ dueInDays: e.target.value })} className={`${field} w-full`} />
         </div>
       </div>
-      <p className="text-[11px] text-slate-500">{T.sameTimeZone}</p>
+      <p className="text-[11px] text-slate-500 dark:text-slate-400">{T.sameTimeZone}</p>
 
       <div aria-live="polite" id={errId}>
         {error ? (
-          <p role="alert" className="text-xs font-medium text-rose-700">{error}</p>
+          <p role="alert" className="text-xs font-medium text-rose-700 dark:text-rose-300">{error}</p>
         ) : (
-          <div className="text-xs text-slate-700">
+          <div className="text-xs text-slate-700 dark:text-slate-300">
             <p className="font-bold">{T.next}</p>
             {dates.length ? (
               <ul className="list-disc pl-5">{dates.map((d) => <li key={d}>{new Date(`${d}T12:00:00`).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</li>)}</ul>
             ) : (
-              <p className="text-slate-500">{T.nextNone}</p>
+              <p className="text-slate-500 dark:text-slate-400">{T.nextNone}</p>
             )}
           </div>
         )}
@@ -145,13 +145,13 @@ export function NewTaskRepeat({ value, onChange, blocked }) {
   const id = useId();
   const on = Boolean(value);
   return (
-    <div className="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-3">
+    <div className="p-3.5 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200 space-y-3 dark:border-indigo-800">
       <label className="flex items-center gap-2 min-h-[44px] cursor-pointer select-none">
         <input type="checkbox" checked={on} disabled={blocked} aria-describedby={blocked ? `${id}-b` : undefined}
-          onChange={(e) => onChange(e.target.checked ? emptyRepeat() : null)} className="w-5 h-5 rounded text-indigo-600" />
-        <span className="text-xs font-extrabold text-indigo-900 flex items-center gap-1.5"><Repeat className="w-4 h-4" aria-hidden="true" /> {T.turnOn}</span>
+          onChange={(e) => onChange(e.target.checked ? emptyRepeat() : null)} className="w-5 h-5 rounded text-indigo-600 dark:text-indigo-400" />
+        <span className="text-xs font-extrabold text-indigo-900 flex items-center gap-1.5 dark:text-indigo-200"><Repeat className="w-4 h-4" aria-hidden="true" /> {T.turnOn}</span>
       </label>
-      {blocked && <p id={`${id}-b`} className="text-[11px] text-slate-600">{T.noDaily}</p>}
+      {blocked && <p id={`${id}-b`} className="text-[11px] text-slate-600 dark:text-slate-300">{T.noDaily}</p>}
       {on && <RepeatEditor value={value} onChange={onChange} />}
     </div>
   );
@@ -168,7 +168,7 @@ export function TaskRepeat({ task, canEdit, onSaved }) {
 
   useEffect(() => setValue(repeatFromTask(task.recurrence)), [task.recurrence]);
 
-  if (isCopy) return <p className="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3">{T.copyNote}</p>;
+  if (isCopy) return <p className="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3 dark:text-slate-300 dark:bg-slate-800/60 dark:border-slate-800">{T.copyNote}</p>;
   if (!has && !canEdit) return null;
 
   const send = async (recurrence, done) => {
@@ -188,14 +188,14 @@ export function TaskRepeat({ task, canEdit, onSaved }) {
 
   const btn = 'min-h-[44px] px-4 rounded-xl text-xs font-bold focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:opacity-50';
   return (
-    <section aria-labelledby="repeat-h" className="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-3">
-      <h3 id="repeat-h" className="text-xs font-extrabold text-indigo-900 flex items-center gap-1.5"><Repeat className="w-4 h-4" aria-hidden="true" /> {T.heading}</h3>
-      {has && <p className="text-[11px] text-slate-600">{T.firstNote}</p>}
-      {has && !task.recurrence.active && <p className="text-[11px] font-bold text-slate-700">{T.stoppedBadge}</p>}
+    <section aria-labelledby="repeat-h" className="p-3.5 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200 space-y-3 dark:border-indigo-800">
+      <h3 id="repeat-h" className="text-xs font-extrabold text-indigo-900 flex items-center gap-1.5 dark:text-indigo-200"><Repeat className="w-4 h-4" aria-hidden="true" /> {T.heading}</h3>
+      {has && <p className="text-[11px] text-slate-600 dark:text-slate-300">{T.firstNote}</p>}
+      {has && !task.recurrence.active && <p className="text-[11px] font-bold text-slate-700 dark:text-slate-300">{T.stoppedBadge}</p>}
       {canEdit ? (
         <>
           {!has && (
-            <label className="flex items-center gap-2 min-h-[44px] cursor-pointer text-xs font-bold text-indigo-900">
+            <label className="flex items-center gap-2 min-h-[44px] cursor-pointer text-xs font-bold text-indigo-900 dark:text-indigo-200">
               <input type="checkbox" checked={Boolean(value.__on)} onChange={(e) => setValue({ ...value, __on: e.target.checked })} className="w-5 h-5" />
               {T.turnOn}
             </label>
@@ -205,12 +205,12 @@ export function TaskRepeat({ task, canEdit, onSaved }) {
             {(has || value.__on) && (
               <button type="button" disabled={busy} onClick={() => send(repeatPayload(value), T.saved)} className={`${btn} bg-indigo-600 text-white`}>{T.save}</button>
             )}
-            {has && <button type="button" disabled={busy} onClick={() => send(null, T.stopped)} className={`${btn} bg-white border border-slate-300 text-slate-800`}>{T.stop}</button>}
+            {has && <button type="button" disabled={busy} onClick={() => send(null, T.stopped)} className={`${btn} bg-white border border-slate-300 text-slate-800 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100`}>{T.stop}</button>}
           </div>
         </>
       ) : null}
-      <p aria-live="polite" className="text-xs font-medium text-emerald-700">{msg}</p>
-      {error && <p role="alert" className="text-xs font-medium text-rose-700">{error}</p>}
+      <p aria-live="polite" className="text-xs font-medium text-emerald-700 dark:text-emerald-300">{msg}</p>
+      {error && <p role="alert" className="text-xs font-medium text-rose-700 dark:text-rose-300">{error}</p>}
     </section>
   );
 }

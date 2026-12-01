@@ -54,7 +54,7 @@ export default function FeedbackForm({ fromPath = '' }) {
         <div className="flex flex-wrap gap-2">
           {Object.entries(T.kinds).map(([k, label]) => (
             <label key={k} className="inline-flex items-center gap-2 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-600 text-xs font-semibold cursor-pointer has-[:checked]:bg-indigo-50 dark:has-[:checked]:bg-indigo-950 has-[:checked]:border-indigo-500">
-              <input type="radio" name={`${id}-kind`} value={k} checked={kind === k} onChange={() => setKind(k)} className="w-4 h-4 text-indigo-600" /> {label}
+              <input type="radio" name={`${id}-kind`} value={k} checked={kind === k} onChange={() => setKind(k)} className="w-4 h-4 text-indigo-600 dark:text-indigo-400" /> {label}
             </label>
           ))}
         </div>
@@ -74,7 +74,7 @@ export default function FeedbackForm({ fromPath = '' }) {
       </div>
       {fromPath && (
         <label className="flex items-center gap-2 min-h-[44px] text-xs font-semibold cursor-pointer">
-          <input type="checkbox" checked={withPath} onChange={(e) => setWithPath(e.target.checked)} className="w-5 h-5 rounded text-indigo-600" /> {T.includePath(fromPath)}
+          <input type="checkbox" checked={withPath} onChange={(e) => setWithPath(e.target.checked)} className="w-5 h-5 rounded text-indigo-600 dark:text-indigo-400" /> {T.includePath(fromPath)}
         </label>
       )}
       <p className="text-[11px] text-slate-600 dark:text-slate-300">{T.privacy}</p>

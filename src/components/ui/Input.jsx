@@ -25,7 +25,7 @@ export const Input = React.forwardRef(
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-xs font-semibold text-slate-700 tracking-wide"
+            className="block text-xs font-semibold text-slate-700 tracking-wide dark:text-slate-300"
           >
             {label}
             {required && <span className="text-rose-500 ml-1">*</span>}
@@ -44,12 +44,12 @@ export const Input = React.forwardRef(
             aria-invalid={error ? 'true' : undefined}
             aria-required={required ? 'true' : undefined}
             aria-describedby={error || helperText ? messageId : undefined}
-            className={`w-full rounded-xl border text-sm transition-all duration-150 focus:outline-none focus:ring-2 disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed ${
+            className={`w-full rounded-xl border text-sm transition-all duration-150 focus:outline-none focus:ring-2 disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed dark:disabled:bg-slate-800/60 dark:disabled:text-slate-400 ${
               LeftIcon ? 'pl-10' : 'pl-3.5'
             } ${rightElement ? 'pr-10' : 'pr-3.5'} py-2.5 ${
               error
-                ? 'border-rose-300 text-rose-900 placeholder-rose-300 focus:border-rose-500 focus:ring-rose-500/20'
-                : 'border-slate-300 text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:ring-indigo-500/20 bg-white'
+                ? 'border-rose-300 text-rose-900 placeholder-rose-300 focus:border-rose-500 focus:ring-rose-500/20 dark:border-rose-700 dark:text-rose-200'
+                : 'border-slate-300 text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:ring-indigo-500/20 bg-white dark:border-slate-700 dark:text-slate-100 dark:bg-slate-900'
             } ${className}`}
             {...props}
           />
@@ -59,9 +59,9 @@ export const Input = React.forwardRef(
             </div>
           )}
         </div>
-        {error && <p id={messageId} role="alert" className="text-xs text-rose-600 font-medium">{error}</p>}
+        {error && <p id={messageId} role="alert" className="text-xs text-rose-600 font-medium dark:text-rose-400">{error}</p>}
         {!error && helperText && (
-          <p id={messageId} className="text-xs text-slate-500">{helperText}</p>
+          <p id={messageId} className="text-xs text-slate-500 dark:text-slate-400">{helperText}</p>
         )}
       </div>
     );
