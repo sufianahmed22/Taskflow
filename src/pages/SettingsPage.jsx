@@ -13,6 +13,7 @@ import DevicesCard from '../components/settings/DevicesCard';
 import PointsHistory from '../components/points/PointsHistory';
 import PointRules from '../components/settings/PointRules';
 import WeeklySummaryCard from '../components/settings/WeeklySummaryCard';
+import BillingCard from '../components/settings/BillingCard';
 import {
   Building2,
   Shield,
@@ -82,6 +83,18 @@ export default function SettingsPage() {
     }
   };
 
+  // The Site Owner has no workspace: show only the cards that belong to the person's own account
+  if (user?.isSiteOwner) {
+    return (
+      <div className="space-y-8 max-w-3xl mx-auto animate-in fade-in duration-150" data-testid="site-owner-settings">
+        <SEO title="Settings | TaskFlow" description="Your preferences and sign-in security." />
+        <DisplayPreferences />
+        <TwoFactorCard />
+        <DevicesCard />
+      </div>
+    );
+  }
+
   if (!currentWorkspace) {
     return (
       <div className="py-12 text-center text-slate-500 dark:text-slate-400">
@@ -105,6 +118,7 @@ export default function SettingsPage() {
       <CalendarCard readOnly={Boolean(user?.isSuperAdmin)} />
       {!user?.isSuperAdmin && <PointsHistory />}
       {isOwner && currentWorkspace?._id && <PointRules workspaceId={currentWorkspace._id} />}
+      {currentWorkspace?._id && !user?.isSuperAdmin && <BillingCard />}
       {isOwner && <WeeklySummaryCard />}
       {/* SuperAdmin Read-Only Audit Mode Banner */}
       {user?.isSuperAdmin && (

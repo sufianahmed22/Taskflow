@@ -4,7 +4,10 @@ import { useWorkspace } from '../context/WorkspaceContext';
 import { Button, Input, Modal, Badge, Avatar } from '../components/ui';
 import SEO from '../components/common/SEO';
 import { useConfirm } from '../components/ui/ConfirmDialog';
-import { MEMBERS_TEXT as T } from '../content/labels';
+import { MEMBERS_TEXT as T, BILLING_TEXT as BT } from '../content/labels';
+import { useWorkspaceLimits } from '../hooks/useWorkspaceLimits';
+import LimitNote from '../components/billing/LimitNote';
+import { invalidateBilling } from '../hooks/useBilling';
 import { roleChoices, roleOptionsFor } from '../utils/roles';
 import {
   Users, UserPlus, Trash2, CheckCircle2, Mail, Link as LinkIcon, Copy, Check, Clock, XCircle, Shield, Search,
@@ -27,6 +30,8 @@ export default function MembersPage() {
 
   const [search, setSearch] = useState('');
   const [notice, setNotice] = useState({ kind: '', text: '' });
+  const planLimits = useWorkspaceLimits(currentWorkspace?._id);
+  const peopleFull = planLimits.maxPeople !== null && planLimits.people >= planLimits.maxPeople;
   const [inviteOpen, setInviteOpen] = useState(false);
   const [inviteEmail, setInviteEmail] = useState('');
   const [inviteRole, setInviteRole] = useState('member');
@@ -80,6 +85,7 @@ export default function MembersPage() {
     setInviting(false);
     if (res.success) {
       setInviteOk(res.message);
+      invalidateBilling();
       setInviteEmail('');
       setInviteRole('member');
       setTimeout(closeInvite, 1500);
@@ -181,9 +187,11 @@ export default function MembersPage() {
             <h2 id="members-list-h" className="text-base font-bold text-slate-800 dark:text-white">{T.listTitle((members || []).filter((m) => m.user && !m.user.isSuperAdmin).length)}</h2>
           </div>
           {isAdmin && (
-            <Button variant="primary" size="sm" leftIcon={UserPlus} onClick={() => setInviteOpen(true)}>{T.inviteButton}</Button>
+            <Button variant="primary" size="sm" leftIcon={UserPlus} onClick={() => setInviteOpen(true)} disabled={peopleFull} title={peopleFull ? BT.peopleFullReason(planLimits.maxPeople) : undefined}>{T.inviteButton}</Button>
           )}
         </div>
+
+        {isAdmin && planLimits.maxPeople !== null && <LimitNote text={BT.peopleUsed(planLimits.people, planLimits.maxPeople)} full={peopleFull} />}
 
         <div className="relative max-w-sm">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />

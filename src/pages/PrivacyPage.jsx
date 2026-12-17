@@ -76,6 +76,14 @@ export default function PrivacyPage() {
             For questions or inquiries regarding privacy practices or data handling in TaskFlow, please open an issue on our official project repository or reach out through the project administrator console.
           </p>
         </section>
+        <section className="space-y-2">
+          <h2 className="text-base font-bold text-slate-800 tracking-tight dark:text-slate-100">
+            6. Payments and Stripe
+          </h2>
+          <p>
+            Paid plans are processed by Stripe (currently in test mode). Card details are typed into Stripe's own secure form and never reach or get stored on TaskFlow's servers. TaskFlow keeps only the plan, the payment status and Stripe's reference numbers for your workspace. <em>This section needs review by a lawyer before real payments are turned on.</em>
+          </p>
+        </section>
       </div>
     </div>
   );

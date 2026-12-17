@@ -6,6 +6,7 @@ import { Button, Input } from '../components/ui';
 import SEO from '../components/common/SEO';
 import AuthCard from '../components/common/AuthCard';
 import TwoStepLogin from '../components/common/TwoStepLogin';
+import { demoAccountsEnabled, siteOwnerEmailHint } from '../config/demoAccounts';
 import {
   LogIn,
   Mail,
@@ -18,6 +19,7 @@ import {
   Users,
   Sparkles,
   Check,
+  Globe,
 } from 'lucide-react';
 
 export default function LoginPage() {
@@ -58,18 +60,18 @@ export default function LoginPage() {
   };
 
   const demoAccounts = [
-    // {
-    //   roleId: 'superadmin',
-    //   role: 'Super Admin',
-    //   name: 'Super Admin',
-    //   email: 'superadmin@taskflow.dev',
-    //   password: 'Password123!',
-    //   badge: '👑 Invisible Observer',
-    //   badgeColor: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800',
-    //   desc: 'Centralized Platform Oversight: inspects all workspaces & owners in invisible read-only audit mode',
-    //   icon: ShieldCheck,
-    //   iconColor: 'text-amber-600 bg-amber-50 dark:text-amber-400 dark:bg-amber-950/40',
-    // },
+    {
+      roleId: 'superadmin',
+      role: 'Super Admin',
+      name: 'Super Admin',
+      email: 'superadmin@taskflow.dev',
+      password: 'Password123!',
+      badge: '👑 Invisible Observer',
+      badgeColor: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800',
+      desc: 'Centralized Platform Oversight: inspects all workspaces & owners in invisible read-only audit mode',
+      icon: ShieldCheck,
+      iconColor: 'text-amber-600 bg-amber-50 dark:text-amber-400 dark:bg-amber-950/40',
+    },
     {
       roleId: 'owner',
       role: 'Workspace Owner',
@@ -105,6 +107,18 @@ export default function LoginPage() {
       desc: 'Runs live project timers, completes 24h tasks & submits for review',
       icon: Users,
       iconColor: 'text-emerald-600 bg-emerald-50 dark:text-emerald-400 dark:bg-emerald-950/40',
+    },
+    {
+      roleId: 'siteowner',
+      role: 'Site Owner',
+      name: 'Website owner',
+      email: siteOwnerEmailHint(),
+      password: '', // never kept in the browser code: type the password you set in the server settings
+      badge: '🌐 Website owner',
+      badgeColor: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800',
+      desc: 'Edits the developer details shown on Home and About. Type the password from your server settings.',
+      icon: Globe,
+      iconColor: 'text-sky-600 bg-sky-50 dark:text-sky-400 dark:bg-sky-950/40',
     },
   ];
 
@@ -147,6 +161,8 @@ export default function LoginPage() {
     setSelectedRole(account.roleId);
     setFormErrors({});
     setServerError('');
+    // A card without a password (the Site Owner) only fills the email: the person types the password
+    if (!account.password) setTimeout(() => document.getElementById('password')?.focus(), 0);
   };
 
   const handleSubmit = async (e) => {
@@ -285,7 +301,8 @@ export default function LoginPage() {
 
 
 
-             {/* Demonstration Accounts Quick-Fill Picker */}
+          {/* Demonstration Accounts Quick-Fill Picker (hidden in production unless VITE_SHOW_DEMO_ACCOUNTS=true) */}
+          {demoAccountsEnabled() && (
           <div className="space-y-2.5 pb-2 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-100">
@@ -337,13 +354,14 @@ export default function LoginPage() {
                       {account.desc}
                     </p>
                     <div className="text-[10px] font-semibold text-slate-400 truncate">
-                      {account.email}
+                      {account.email || 'Your Site Owner email'}
                     </div>
                   </button>
                 );
               })}
             </div>
           </div>
+          )}
 
           <div className="border-t border-slate-100 pt-4 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
             Don't have an account?{' '}

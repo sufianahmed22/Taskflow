@@ -132,6 +132,9 @@ Copy `.env.example` to `.env`. Never commit `.env`.
 | `VITE_GOOGLE_CLIENT_ID` | Google sign-in (optional) |
 | `VITE_VAPID_PUBLIC_KEY` | Web push public key (optional) |
 | `VITE_USE_BEARER_FALLBACK` | `true` only if you must support browsers that block third-party cookies (less safe) |
+| `VITE_SHOW_DEMO_ACCOUNTS` | Login page quick-fill cards. Not set: shown in development, hidden in a production build. `true` shows them on a demo site, `false` hides them everywhere |
+| `VITE_SITE_OWNER_EMAIL` | Optional. The Site Owner's email (public, not a secret) so its login card can fill it. The password is never kept here |
+| `VITE_STRIPE_PUBLISHABLE_KEY` | Billing. The Stripe PUBLISHABLE TEST key (`pk_test_...`). Public by design. Never put a secret key (`sk_`) or webhook secret (`whsec_`) in any client file (a test checks this). Without it the checkout page says billing is not set up |
 
 Variables starting with `VITE_` are put into the built files, so never put secrets in them.
 
@@ -263,3 +266,13 @@ Only Home, Login, Register and the 404 page are in the main file. Every other pa
 ## A dashboard for people new to project tools
 
 The dashboard starts with `components/dashboard/TodayPanel.jsx` ("What needs you now"): one plain sentence (for example "You have 1 late task and 1 task due today."), one big button, and up to five tasks. The wording and counting live in `src/utils/todayFocus.js` (everyday dates such as "Today", "Tomorrow", "3 days late"; leads also hear about work waiting for their check). Dashboard words are in `DASH_TEXT` in `content/labels.js`. Charts and project progress sit behind a "Show charts and project progress" button; the choice is remembered per browser in `taskflow_dashboard_more`. Nothing the dashboard calculates, and no permission, changed.
+
+## Plans and billing (Stripe test mode)
+
+- Pages: `/pricing` (public; also a section on the home page), `/billing/checkout?plan=pro|business` (Owner only), `/billing/success`, `/billing/cancelled`. Settings has a "Plan and billing" card.
+- The card form is Stripe's embedded Checkout inside our own page, with an "Example cards you can use" panel next to it (Copy buttons). If Stripe's script cannot load, the page says so and offers a retry and Stripe's own hosted page.
+- Every billing screen shows: "Sandbox: no real money is charged. Use the example cards below. Never type a real card number."
+- The plan belongs to the PERSON and covers all workspaces they own. Plan names, prices and limits come from the server (`server/utils/plans.js`), not from this folder. A "See plans" notice appears on any page when the server answers `PLAN_LIMIT`, `WORKSPACE_LIMIT` or `SUBSCRIPTION_REQUIRED`.
+- "Create workspace" first shows the person's plan and limits and the bigger plans; at the workspace limit it shows "Choose Pro / Choose Business" instead of the form. The Projects and Members pages show "x of y used" and switch the New project / Invite buttons off at the limit. A Free Owner sees a one-time welcome card on the dashboard.
+- The billing data hooks (`hooks/useBilling.js`) keep answers for a minute; call `invalidateBilling()` after a change.
+- The key is checked in the browser too: a key that is not `pk_test_...` turns checkout off.

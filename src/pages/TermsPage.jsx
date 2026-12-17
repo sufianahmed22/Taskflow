@@ -79,6 +79,14 @@ export default function TermsPage() {
             You retain all rights to the project titles, task descriptions, and team comments you create in TaskFlow. TaskFlow's codebase, UI design, and logos are open-source assets governed by their respective repository licenses.
           </p>
         </section>
+        <section className="space-y-2">
+          <h2 className="text-base font-bold text-slate-800 tracking-tight dark:text-slate-100">
+            6. Plans and Payments (Sandbox)
+          </h2>
+          <p>
+            TaskFlow offers a Free plan and two paid plans. Payments are handled by Stripe and currently run in <strong>test mode</strong>: no real money is charged and no real card should ever be entered. Use the example cards shown on the checkout page. Plans can be changed or stopped at any time from Settings, and a stopped plan stays active until the end of the paid period. Going to a smaller plan never deletes your data. <em>These terms about payments need review by a lawyer before real payments are turned on.</em>
+          </p>
+        </section>
       </div>
     </div>
   );

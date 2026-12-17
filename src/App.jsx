@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { GoogleOAuthProvider } from '@react-oauth/google';
@@ -12,10 +12,14 @@ import { TourProvider } from './components/tutorial/TourContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import PublicLayout from './components/layout/PublicLayout';
 import { lazyPage } from './utils/lazyPage';
-import { PageLoading } from './components/common/LazyBoundary';
+import FrameSwitch from './components/layout/FrameSwitch';
 
 // The dashboard shell is only needed after sign-in, so visitors on the public pages do not download it
-const AppLayout = lazyPage(() => import('./components/layout/AppLayout'));
+const SiteDetailsPage = lazyPage(() => import('./pages/SiteDetailsPage'));
+const PricingPage = lazyPage(() => import('./pages/PricingPage'));
+const BillingCheckoutPage = lazyPage(() => import('./pages/BillingCheckoutPage'));
+const BillingSuccessPage = lazyPage(() => import('./pages/BillingSuccessPage'));
+const BillingCancelledPage = lazyPage(() => import('./pages/BillingCancelledPage'));
 
 // Public Marketing & Legal Pages
 import HomePage from './pages/HomePage';
@@ -47,6 +51,7 @@ const ResetPasswordPage = lazyPage(() => import('./pages/ResetPasswordPage'));
 const VerifyEmailPage = lazyPage(() => import('./pages/VerifyEmailPage'));
 const UnsubscribePage = lazyPage(() => import('./pages/UnsubscribePage'));
 import ScrollToTop from './components/common/ScrollToTop';
+import PlanLimitWatcher from './components/billing/PlanLimitWatcher';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -73,6 +78,7 @@ export default function App() {
                 <BrowserRouter>
                   <TourProvider>
                   <ScrollToTop />
+                  <PlanLimitWatcher />
                   <DemoScope>
                   <Routes>
                     {/* Public Informational, Marketing & Auth Pages (with Public Navbar & Footer) */}
@@ -81,6 +87,7 @@ export default function App() {
                       <Route path="/about" element={<AboutPage />} />
                       <Route path="/how-to-use" element={<HowToUsePage />} />
                       <Route path="/howtouse" element={<Navigate to="/how-to-use" replace />} />
+                      <Route path="/pricing" element={<PricingPage />} />
                       <Route path="/privacy" element={<PrivacyPage />} />
                       <Route path="/terms" element={<TermsPage />} />
                       <Route path="/termsofuse" element={<Navigate to="/terms" replace />} />
@@ -95,7 +102,7 @@ export default function App() {
 
                     {/* Protected Routes (Wrapped in ProtectedRoute and AppLayout) */}
                     <Route element={<ProtectedRoute />}>
-                      <Route element={<Suspense fallback={<PageLoading />}><AppLayout /></Suspense>}>
+                      <Route element={<FrameSwitch />}>
                         <Route path="/dashboard" element={<DashboardPage />} />
                         <Route path="/projects" element={<ProjectsPage />} />
                         <Route path="/projects/:projectId" element={<ProjectDetailsPage />} />
@@ -107,6 +114,10 @@ export default function App() {
                         <Route path="/leaderboard" element={<LeaderboardPage />} />
                         <Route path="/settings" element={<SettingsPage />} />
                         <Route path="/admin" element={<AdminOverviewPage />} />
+                        <Route path="/site" element={<SiteDetailsPage />} />
+                        <Route path="/billing/checkout" element={<BillingCheckoutPage />} />
+                        <Route path="/billing/success" element={<BillingSuccessPage />} />
+                        <Route path="/billing/cancelled" element={<BillingCancelledPage />} />
                       </Route>
                     </Route>
 

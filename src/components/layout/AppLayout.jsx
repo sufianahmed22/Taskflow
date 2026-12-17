@@ -1,9 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
+import CreateWorkspaceModal from '../billing/CreateWorkspaceModal';
 import { NavLink, Outlet, useLocation, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useWorkspace } from '../../context/WorkspaceContext';
 import ThemeToggle from '../ui/ThemeToggle';
-import { Avatar, Button, Modal, Input } from '../ui';
+import { Avatar, Button } from '../ui';
 import { GlobalSearchModal } from './GlobalSearchModal';
 import { NotificationBell } from '../notifications/NotificationBell';
 import HelpButton from '../help/HelpPanel';
@@ -50,16 +51,20 @@ export default function AppLayout() {
   // The bell and the help button are mounted once, in the bar that is on screen (not once in each bar)
   const isDesktop = useMediaQuery('(min-width: 768px)');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // While the phone menu is open the page behind it must not scroll
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = prev; };
+  }, [mobileMenuOpen]);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const [workspaceDropdownOpen, setWorkspaceDropdownOpen] = useState(false);
   const [isGlobalSearchOpen, setIsGlobalSearchOpen] = useState(false);
 
   // New Workspace Modal
   const [isNewWsModalOpen, setIsNewWsModalOpen] = useState(false);
-  const [wsName, setWsName] = useState('');
-  const [wsDescription, setWsDescription] = useState('');
-  const [isCreatingWs, setIsCreatingWs] = useState(false);
-  const [wsError, setWsError] = useState('');
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -97,33 +102,8 @@ export default function AppLayout() {
     navigate('/login');
   };
 
-  const handleCreateWorkspace = async (e) => {
-    e.preventDefault();
-    if (!wsName.trim()) {
-      setWsError('Workspace name is required');
-      return;
-    }
-
-    setIsCreatingWs(true);
-    setWsError('');
-
-    const res = await createWorkspace(wsName, wsDescription);
-    setIsCreatingWs(false);
-
-    if (res.success) {
-      setWsName('');
-      setWsDescription('');
-      setIsNewWsModalOpen(false);
-      setWorkspaceDropdownOpen(false);
-    } else {
-      setWsError(res.message);
-    }
-  };
-
-  const isWorkspaceOwner = workspaces.some(
-    (ws) => (ws.ownerId?._id || ws.ownerId) === user?._id
-  );
-  const canCreateWorkspace = !user?.isSuperAdmin && user?.accountType !== 'member' && !isWorkspaceOwner;
+  // Every Workspace Owner account sees the button; the window explains the plan limit when it is reached
+  const canCreateWorkspace = !user?.isSuperAdmin && !user?.isSiteOwner && user?.accountType !== 'member';
 
   const navigation = [
     { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
@@ -166,7 +146,7 @@ export default function AppLayout() {
 
       {/* Desktop & Mobile Sidebar */}
       <aside
-        className={`fixed md:sticky top-0 left-0 z-30 h-screen w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transition-transform duration-200 ease-in-out md:translate-x-0 ${
+        className={`fixed md:sticky top-0 left-0 z-30 max-md:h-dvh md:h-screen w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transition-transform duration-200 ease-in-out md:translate-x-0 ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -287,7 +267,7 @@ export default function AppLayout() {
         </div>
 
         {/* Navigation Items */}
-        <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
+        <nav className="flex-1 min-h-0 p-3 space-y-1 overflow-y-auto overscroll-contain">
           <div className="text-[10px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider px-3 py-1">
             Main Navigation
           </div>
@@ -477,7 +457,7 @@ export default function AppLayout() {
         <VerifyEmailBanner />
 
         {/* Main Content Body */}
-        <main className="flex-1 p-4 sm:p-6 md:p-8 max-w-7xl w-full mx-auto">
+        <main className="flex-1 min-w-0 p-4 sm:p-6 md:p-8 max-w-7xl w-full mx-auto">
           <LazyBoundary><Outlet /></LazyBoundary>
         </main>
       </div>
@@ -490,65 +470,14 @@ export default function AppLayout() {
         />
       )}
 
-      {/* Create New Workspace Modal */}
-      <Modal
-        isOpen={isNewWsModalOpen}
-        onClose={() => setIsNewWsModalOpen(false)}
-        title="Create New Workspace"
-        description="A workspace separates projects, tasks, and team members."
-        footer={
-          <>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setIsNewWsModalOpen(false)}
-            >
-              Cancel
-            </Button>
-            <Button
-              variant="primary"
-              size="sm"
-              isLoading={isCreatingWs}
-              disabled={!canCreateWorkspace}
-              onClick={handleCreateWorkspace}
-            >
-              Create Workspace
-            </Button>
-          </>
-        }
-      >
-        <form onSubmit={handleCreateWorkspace} className="space-y-4">
-          {!canCreateWorkspace && (
-            <div className="text-xs text-amber-800 bg-amber-50 p-3 rounded-xl border border-amber-200 dark:text-amber-300 dark:bg-amber-950/40 dark:border-amber-800">
-              ⚡ <strong>Plan Limit:</strong> Each user can create at most 1 workspace. You are currently the owner of an existing workspace.
-            </div>
-          )}
-          {wsError && (
-            <p className="text-xs text-rose-600 bg-rose-50 p-2.5 rounded-xl border border-rose-200 dark:text-rose-400 dark:bg-rose-950/40 dark:border-rose-800">
-              {wsError}
-            </p>
-          )}
-          <Input
-            label="Workspace Name"
-            placeholder="e.g. Apex Marketing, Engineering Core"
-            value={wsName}
-            onChange={(e) => setWsName(e.target.value)}
-            required
-          />
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 tracking-wide mb-1.5 dark:text-slate-300">
-              Description (Optional)
-            </label>
-            <textarea
-              rows={3}
-              placeholder="Briefly describe what this workspace is dedicated to..."
-              value={wsDescription}
-              onChange={(e) => setWsDescription(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 placeholder-slate-400 dark:border-slate-700"
-            />
-          </div>
-        </form>
-      </Modal>
+      {/* Create New Workspace (shows the plan and its limits first) */}
+      {isNewWsModalOpen && (
+        <CreateWorkspaceModal
+          isOpen
+          onClose={() => { setIsNewWsModalOpen(false); setWorkspaceDropdownOpen(false); }}
+          createWorkspace={createWorkspace}
+        />
+      )}
 
       {/* Global Command Search Modal (Milestone 9) */}
       <GlobalSearchModal

@@ -35,7 +35,13 @@ api.interceptors.request.use((config) => {
 // Turn technical errors into "what happened + what to do next" (original text kept in error.originalMessage)
 api.interceptors.response.use(
   (response) => response,
-  (error) => Promise.reject(rewriteApiError(error))
+  (error) => {
+    const code = error?.response?.data?.code;
+    if ((code === 'PLAN_LIMIT' || code === 'SUBSCRIPTION_REQUIRED' || code === 'WORKSPACE_LIMIT') && typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('taskflow:plan-limit', { detail: { message: error.response.data.message } }));
+    }
+    return Promise.reject(rewriteApiError(error));
+  }
 );
 
 export default api;

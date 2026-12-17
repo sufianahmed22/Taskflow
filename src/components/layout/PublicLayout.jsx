@@ -26,6 +26,7 @@ export default function PublicLayout() {
   const navLinks = [
     { name: 'Home', href: '/' },
     { name: 'How to Use', href: '/how-to-use' },
+    { name: 'Pricing', href: '/pricing' },
     { name: 'About', href: '/about' },
   ];
 

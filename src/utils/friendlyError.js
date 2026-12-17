@@ -4,6 +4,7 @@
 const RULES = [
   // [pattern in the server message, what happened, what to do]
   [/Super Admin.*(read-only|observer|cannot)/i, 'The SuperAdmin account can only look. It cannot change anything.', 'Sign in with a normal account if you need to make changes.'],
+  [/already (has|have) a subscription/i, 'You already have a plan.', 'Open Settings and press "Manage plan" to change or stop it.'],
   [/Only the Workspace Owner/i, 'Only the Workspace Owner can do this.', 'Ask the Owner of your workspace to do it for you.'],
   [/Only a Workspace Owner can grant the Owner role/i, 'Only the Workspace Owner can make someone an Owner.', 'Ask the Owner to change this role.'],
   [/Only the Project Supervisor can escalate/i, 'Only the project supervisor can pass a problem to the Owner.', 'Ask the supervisor of this project to pass it on.'],

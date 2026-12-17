@@ -32,28 +32,23 @@ import {
   Award,
   Flame,
   Zap,
-  Code2,
-  Edit3,
-  Globe,
-  Mail,
-  ExternalLink,
   Shield,
   HelpCircle,
   Kanban,
   Check,
   BellRing,
 } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from '../components/common/BrandIcons';
 import api from '../api/axios';
 import { useAuth } from '../context/AuthContext';
 import { useWorkspace } from '../context/WorkspaceContext';
 import { useTheme } from '../context/ThemeContext';
-import { Button, Badge, Skeleton, EmptyState, Avatar, Modal, Input } from '../components/ui';
+import { Button, Badge, Skeleton, EmptyState, Avatar } from '../components/ui';
 import SEO from '../components/common/SEO';
 import NotificationModal from '../components/notifications/NotificationModal';
 import OnboardingChecklist from '../components/help/OnboardingChecklist';
 import InfoTip from '../components/ui/InfoTip';
 import { HELP_TIPS, statusLabel, priorityLabel, DASH_TEXT as DT } from '../content/labels';
+import FreePlanWelcome from '../components/billing/FreePlanWelcome';
 import TodayPanel from '../components/dashboard/TodayPanel';
 import { dueText } from '../utils/todayFocus';
 import HowToUseTab from '../components/help/HowToUseTab';
@@ -90,82 +85,6 @@ export default function DashboardPage() {
     const next = !showMore;
     setShowMore(next);
     try { localStorage.setItem('taskflow_dashboard_more', next ? '1' : '0'); } catch { /* optional */ }
-  };
-
-  // Developer Profile State (SuperAdmin Only)
-  const [devProfile, setDevProfile] = useState(null);
-  const [isDevModalOpen, setIsDevModalOpen] = useState(false);
-  const [savingDevProfile, setSavingDevProfile] = useState(false);
-  const [devSuccessMsg, setDevSuccessMsg] = useState('');
-  const [devFormData, setDevFormData] = useState({
-    name: 'Sufian',
-    title: 'Full-Stack MERN & AI Systems Architect',
-    bio: '',
-    skills: '',
-    github: '',
-    linkedin: '',
-    portfolio: '',
-    email: '',
-    availability: '',
-    location: '',
-  });
-
-  const fetchDevProfile = useCallback(async () => {
-    try {
-      const res = await api.get('/developer/profile');
-      const profile = res.data.data.profile;
-      setDevProfile(profile);
-      setDevFormData({
-        name: profile.name || '',
-        title: profile.title || '',
-        bio: profile.bio || '',
-        skills: Array.isArray(profile.skills) ? profile.skills.join(', ') : profile.skills || '',
-        github: profile.github || '',
-        linkedin: profile.linkedin || '',
-        portfolio: profile.portfolio || '',
-        email: profile.email || '',
-        availability: profile.availability || '',
-        location: profile.location || '',
-      });
-    } catch (err) {
-      console.warn('Developer profile fetch skipped or not initialized:', err.message);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (user?.isSuperAdmin) {
-      fetchDevProfile();
-    }
-  }, [user?.isSuperAdmin, fetchDevProfile]);
-
-  const handleSaveDevProfile = async (e) => {
-    if (e) e.preventDefault();
-    setSavingDevProfile(true);
-    setDevSuccessMsg('');
-    try {
-      const skillsArray = devFormData.skills
-        .split(',')
-        .map((s) => s.trim())
-        .filter(Boolean);
-
-      const payload = {
-        ...devFormData,
-        skills: skillsArray,
-      };
-
-      const res = await api.put('/developer/profile', payload);
-      setDevProfile(res.data.data.profile);
-      setDevSuccessMsg('Developer profile updated successfully! Changes now show on Homepage & About.');
-      setTimeout(() => {
-        setIsDevModalOpen(false);
-        setDevSuccessMsg('');
-      }, 1500);
-    } catch (err) {
-      alert(err.response?.data?.message || 'Failed to update developer profile');
-      console.error('Failed to update developer profile:', err);
-    } finally {
-      setSavingDevProfile(false);
-    }
   };
 
   const fetchDashboardData = useCallback(async () => {
@@ -483,260 +402,6 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* SuperAdmin Developer Profile Management Section */}
-      {user?.isSuperAdmin && (
-        <div className="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 border border-indigo-500/30 rounded-3xl p-6 sm:p-7 text-white shadow-xl space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-indigo-600/60 border border-indigo-400/30 text-white flex items-center justify-center font-bold">
-                <Code2 className="w-5 h-5 text-indigo-300" />
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h3 className="text-base font-extrabold tracking-tight">
-                    Developer Profile & Public Spotlight
-                  </h3>
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/30">
-                    SuperAdmin Only
-                  </span>
-                </div>
-                <p className="text-xs text-indigo-200/80 mt-0.5">
-                  Manage your personal developer bio, skills, and portfolio links displayed on the Homepage and About page.
-                </p>
-              </div>
-            </div>
-
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setIsDevModalOpen(true)}
-              leftIcon={Edit3}
-              className="bg-white/10 hover:bg-white/20 text-white border-white/20"
-            >
-              Edit Developer Profile
-            </Button>
-          </div>
-
-          {devProfile && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1 text-xs">
-              <div className="space-y-1">
-                <span className="text-indigo-300 font-semibold block text-[11px] uppercase tracking-wider">
-                  Lead Developer
-                </span>
-                <p className="text-sm font-bold text-white">{devProfile.name}</p>
-                <p className="text-indigo-200 text-xs">{devProfile.title}</p>
-                <span className="inline-block mt-1 px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-semibold">
-                  ● {devProfile.availability}
-                </span>
-              </div>
-
-              <div className="space-y-1 md:col-span-2">
-                <span className="text-indigo-300 font-semibold block text-[11px] uppercase tracking-wider">
-                  Featured Core Competencies & Skills
-                </span>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {(devProfile.skills || []).map((skill, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2 py-0.5 rounded-lg bg-white/10 border border-white/15 text-[11px] text-white font-medium"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex flex-wrap items-center gap-4 pt-3 text-[11px] text-indigo-200">
-                  {devProfile.github && (
-                    <a
-                      href={devProfile.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-white flex items-center gap-1 transition-colors"
-                    >
-                      <GithubIcon className="w-3.5 h-3.5" />
-                      <span>GitHub</span>
-                    </a>
-                  )}
-                  {devProfile.linkedin && (
-                    <a
-                      href={devProfile.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-white flex items-center gap-1 transition-colors"
-                    >
-                      <LinkedinIcon className="w-3.5 h-3.5" />
-                      <span>LinkedIn</span>
-                    </a>
-                  )}
-                  {devProfile.portfolio && (
-                    <a
-                      href={devProfile.portfolio}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-white flex items-center gap-1 transition-colors"
-                    >
-                      <Globe className="w-3.5 h-3.5" />
-                      <span>Portfolio</span>
-                    </a>
-                  )}
-                  {devProfile.email && (
-                    <a
-                      href={`mailto:${devProfile.email}`}
-                      className="hover:text-white flex items-center gap-1 transition-colors"
-                    >
-                      <Mail className="w-3.5 h-3.5" />
-                      <span>{devProfile.email}</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Edit Developer Profile Modal */}
-      <Modal
-        isOpen={isDevModalOpen}
-        onClose={() => setIsDevModalOpen(false)}
-        title="Edit Developer Spotlight"
-        description="Changes saved here will immediately appear in the Developer sections of the Homepage and About page."
-        footer={
-          <div className="flex items-center justify-between w-full">
-            <span className="text-xs text-slate-500 dark:text-slate-400">
-              Only visible to SuperAdmin
-            </span>
-            <div className="flex items-center gap-2">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setIsDevModalOpen(false)}
-                disabled={savingDevProfile}
-              >
-                Cancel
-              </Button>
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={handleSaveDevProfile}
-                isLoading={savingDevProfile}
-              >
-                Save Changes
-              </Button>
-            </div>
-          </div>
-        }
-      >
-        <form onSubmit={handleSaveDevProfile} className="space-y-4">
-          {devSuccessMsg && (
-            <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300">
-              {devSuccessMsg}
-            </div>
-          )}
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <Input
-              label="Developer Name"
-              value={devFormData.name}
-              onChange={(e) =>
-                setDevFormData({ ...devFormData, name: e.target.value })
-              }
-              placeholder="e.g. Sufian"
-              required
-            />
-            <Input
-              label="Title / Role"
-              value={devFormData.title}
-              onChange={(e) =>
-                setDevFormData({ ...devFormData, title: e.target.value })
-              }
-              placeholder="e.g. Full-Stack MERN & AI Systems Architect"
-              required
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-              Bio / Summary
-            </label>
-            <textarea
-              rows={3}
-              value={devFormData.bio}
-              onChange={(e) =>
-                setDevFormData({ ...devFormData, bio: e.target.value })
-              }
-              placeholder="Write your professional bio..."
-              className="w-full text-xs font-medium bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-xl p-3 focus:bg-white dark:focus:bg-slate-800 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all resize-none"
-            />
-          </div>
-
-          <Input
-            label="Key Skills (comma-separated)"
-            value={devFormData.skills}
-            onChange={(e) =>
-              setDevFormData({ ...devFormData, skills: e.target.value })
-            }
-            placeholder="React 19, Node.js, Express v5, MongoDB Atlas, Socket.IO, Tailwind CSS v4"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <Input
-              label="GitHub URL"
-              value={devFormData.github}
-              onChange={(e) =>
-                setDevFormData({ ...devFormData, github: e.target.value })
-              }
-              placeholder="https://github.com/your-username"
-            />
-            <Input
-              label="LinkedIn URL"
-              value={devFormData.linkedin}
-              onChange={(e) =>
-                setDevFormData({ ...devFormData, linkedin: e.target.value })
-              }
-              placeholder="https://linkedin.com/in/your-profile"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <Input
-              label="Portfolio Website"
-              value={devFormData.portfolio}
-              onChange={(e) =>
-                setDevFormData({ ...devFormData, portfolio: e.target.value })
-              }
-              placeholder="https://yourportfolio.dev"
-            />
-            <Input
-              label="Contact Email"
-              value={devFormData.email}
-              onChange={(e) =>
-                setDevFormData({ ...devFormData, email: e.target.value })
-              }
-              placeholder="developer@example.com"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <Input
-              label="Availability Status"
-              value={devFormData.availability}
-              onChange={(e) =>
-                setDevFormData({ ...devFormData, availability: e.target.value })
-              }
-              placeholder="e.g. Available for High-Impact Projects"
-            />
-            <Input
-              label="Location"
-              value={devFormData.location}
-              onChange={(e) =>
-                setDevFormData({ ...devFormData, location: e.target.value })
-              }
-              placeholder="e.g. Global / Remote"
-            />
-          </div>
-        </form>
-      </Modal>
-
       {/* Dashboard tabs */}
       <div role="tablist" aria-label="Dashboard sections" className="flex gap-2 border-b border-slate-200 dark:border-slate-700">
         {tabs.map((t) => (
@@ -768,6 +433,7 @@ export default function DashboardPage() {
         {!user?.isSuperAdmin && (
           <TodayPanel name={user?.name} greeting={greeting.text} tasks={myAssignedTasks} stats={stats} isLead={jobs.some((j) => ['owner', 'admin', 'supervisor'].includes(j))} now={now} />
         )}
+        <FreePlanWelcome />
         <OnboardingChecklist user={user} role={currentWorkspace?.role} stats={data?.stats} myTasks={data?.myAssignedTasks} />
       {/* Error alert if any */}
       {error && (

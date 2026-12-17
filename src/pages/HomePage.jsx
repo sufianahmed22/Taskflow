@@ -1,3 +1,4 @@
+import PricingSection from '../components/billing/PricingSection';
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -492,6 +493,9 @@ export default function HomePage() {
 
       {/* Try the dashboard with sample data */}
       <TutorialSection />
+
+      {/* Plans (sandbox: no real money) */}
+      <PricingSection />
 
       {/* Final Call to Action */}
       <section className="max-w-5xl mx-auto px-4 text-center space-y-6">

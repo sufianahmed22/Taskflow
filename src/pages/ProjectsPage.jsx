@@ -8,6 +8,10 @@ import { useConfirm } from '../components/ui/ConfirmDialog';
 import InfoTip from '../components/ui/InfoTip';
 import { HELP_TIPS } from '../content/labels';
 import api from '../api/axios';
+import { useWorkspaceLimits } from '../hooks/useWorkspaceLimits';
+import { invalidateBilling } from '../hooks/useBilling';
+import LimitNote from '../components/billing/LimitNote';
+import { BILLING_TEXT as BT } from '../content/labels';
 import {
   FolderKanban,
   Plus,
@@ -72,7 +76,11 @@ export default function ProjectsPage() {
   const activeProjectsCount = projects.filter((p) => !p.isArchived).length;
   const isMemberAccount = user?.accountType === 'member';
   const isOwner = !user?.isSuperAdmin && currentWorkspace?.role === 'owner';
-  const canCreateProject = !user?.isSuperAdmin && !isMemberAccount && activeProjectsCount < 2;
+  // The limit comes from the plan (server). Without an answer (tutorial) the Free numbers are used.
+  const planLimits = useWorkspaceLimits(currentWorkspace?._id);
+  const maxProjects = planLimits.maxProjects ?? 2;
+  const projectsFull = activeProjectsCount >= maxProjects;
+  const canCreateProject = !user?.isSuperAdmin && !isMemberAccount && !projectsFull;
 
   // Projects assigned to current user for supervision
   const supervisorProjects = useMemo(() => {
@@ -210,6 +218,7 @@ export default function ProjectsPage() {
       } else {
         // Create Project
         const res = await api.post(`/workspaces/${currentWorkspace._id}/projects`, formData);
+        invalidateBilling();
         setProjects((prev) => [res.data.data.project, ...prev]);
       }
       setIsModalOpen(false);
@@ -256,6 +265,7 @@ export default function ProjectsPage() {
     if (!ok) return;
     try {
       const res = await api.patch(`/projects/${projectId}/archive`);
+      invalidateBilling();
       setProjects((prev) =>
         prev.map((p) => (p._id === projectId ? { ...p, ...res.data.data.project } : p))
       );
@@ -330,7 +340,7 @@ export default function ProjectsPage() {
             leftIcon={Plus}
             onClick={openCreateModal}
             disabled={!canCreateProject}
-            title={!canCreateProject ? 'Maximum 2 active projects reached' : 'Create new project'}
+            title={!canCreateProject ? BT.projectsFullReason(maxProjects) : 'Create new project'}
             className="shadow-sm shadow-indigo-200"
           >
             New Project
@@ -338,14 +348,9 @@ export default function ProjectsPage() {
         )}
       </div>
 
-      {/* Quota Banner when at limit */}
-      {!user?.isSuperAdmin && !isMemberAccount && !canCreateProject && (
-        <div className="bg-amber-50 border border-amber-200 text-amber-800 px-4 py-3 rounded-2xl text-xs flex items-center gap-2.5 dark:bg-amber-950/40 dark:border-amber-800 dark:text-amber-300">
-          <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 dark:text-amber-400" />
-          <span>
-            <strong>Project Quota Reached (2/2):</strong> Each workspace can have at most 2 active projects. To add another, please archive or complete an existing initiative.
-          </span>
-        </div>
+      {/* How much of the plan is used; the button above is switched off at the limit */}
+      {!user?.isSuperAdmin && !isMemberAccount && (
+        <LimitNote text={BT.projectsUsed(activeProjectsCount, maxProjects)} full={projectsFull} />
       )}
 
       {/* Role Project Tabs: Supervisor Projects vs Team Member Projects */}
