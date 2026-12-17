@@ -151,7 +151,7 @@ export default function PublicLayout() {
       </header>
 
       {/* Main Page Content */}
-      <main className="flex-1">
+      <main className="flex-1 min-h-[85vh]">
         <LazyBoundary><Outlet /></LazyBoundary>
       </main>
 

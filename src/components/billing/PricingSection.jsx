@@ -44,7 +44,7 @@ export default function PricingSection({ heading = true }) {
         </div>
       )}
       <SandboxBanner className="max-w-3xl mx-auto" />
-      {isLoading && <p className="text-center text-sm text-slate-500 dark:text-slate-400">{T.loading}</p>}
+      {isLoading && <p className="text-center text-sm text-slate-500 dark:text-slate-400 min-h-[560px] md:min-h-[420px]">{T.loading}</p>}
       {isError && <p role="alert" className="text-center text-sm font-medium text-rose-700 dark:text-rose-300">{T.plansError}</p>}
       <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
         {(data?.plans || []).map((plan) => (

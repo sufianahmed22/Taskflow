@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation, Navigate } from 'react-router-dom';
-import { GoogleLogin } from '@react-oauth/google';
+import GoogleSignInButton from '../components/auth/GoogleSignInButton';
 import { useAuth } from '../context/AuthContext';
 import { Button, Input } from '../components/ui';
 import SEO from '../components/common/SEO';
@@ -204,7 +204,7 @@ export default function RegisterPage() {
             {/* Google One-Click Sign-up */}
             <div className="space-y-3 pt-1">
               <div className="flex justify-center w-full">
-                <GoogleLogin
+                <GoogleSignInButton
                   onSuccess={handleGoogleSuccess}
                   onError={() => setServerError('Google signup was cancelled or failed')}
                   theme="outline"

@@ -4,7 +4,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import LoginPage from './LoginPage';
 
-vi.mock('@react-oauth/google', () => ({ GoogleLogin: () => null }));
+vi.mock('@react-oauth/google', () => ({ GoogleLogin: () => null, GoogleOAuthProvider: ({ children }) => children }));
 vi.mock('../context/AuthContext', () => ({
   useAuth: () => ({ login: vi.fn(), loginWithGoogle: vi.fn(), verifyTwoFactor: vi.fn(), user: null }),
 }));
