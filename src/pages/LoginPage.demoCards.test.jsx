@@ -15,46 +15,30 @@ beforeEach(() => vi.unstubAllEnvs());
 afterEach(() => vi.unstubAllEnvs());
 
 describe('login page: quick-fill cards', () => {
-  it('shows the SuperAdmin and Site Owner cards (and the others) when switched on', () => {
+  it('shows the Owner, Supervisor and Member cards when switched on, and no Super Admin or Site Owner card', () => {
     vi.stubEnv('VITE_SHOW_DEMO_ACCOUNTS', 'true');
     mount();
     expect(screen.getByText('Pre-Seeded Demo Accounts')).toBeInTheDocument();
-    for (const role of ['Super Admin', 'Site Owner', 'Workspace Owner', 'Project Supervisor', 'Team Member']) {
+    for (const role of ['Workspace Owner', 'Project Supervisor', 'Team Member']) {
       expect(screen.getByText(role)).toBeInTheDocument();
     }
+    expect(screen.queryByText('Super Admin')).not.toBeInTheDocument();
+    expect(screen.queryByText('Site Owner')).not.toBeInTheDocument();
   });
 
   it('shows none of them when switched off', () => {
     vi.stubEnv('VITE_SHOW_DEMO_ACCOUNTS', 'false');
     mount();
     expect(screen.queryByText('Pre-Seeded Demo Accounts')).not.toBeInTheDocument();
-    expect(screen.queryByText('Super Admin')).not.toBeInTheDocument();
+    expect(screen.queryByText('Workspace Owner')).not.toBeInTheDocument();
     expect(screen.getByLabelText(/email/i)).toBeInTheDocument();
   });
 
-  it('the SuperAdmin card fills the email and password', () => {
+  it('a card fills the email and password', () => {
     vi.stubEnv('VITE_SHOW_DEMO_ACCOUNTS', 'true');
     mount();
-    fireEvent.click(screen.getByText('Super Admin').closest('button'));
-    expect(screen.getByLabelText(/email/i)).toHaveValue('superadmin@taskflow.dev');
+    fireEvent.click(screen.getByText('Workspace Owner').closest('button'));
+    expect(screen.getByLabelText(/email/i)).toHaveValue('owner@taskflow.dev');
     expect(screen.getByLabelText(/^password/i)).toHaveValue('Password123!');
-  });
-
-  it('the Site Owner card fills only the email, never a password', () => {
-    vi.stubEnv('VITE_SHOW_DEMO_ACCOUNTS', 'true');
-    vi.stubEnv('VITE_SITE_OWNER_EMAIL', 'web.owner@example.com');
-    mount();
-    fireEvent.click(screen.getByText('Site Owner').closest('button'));
-    expect(screen.getByLabelText(/email/i)).toHaveValue('web.owner@example.com');
-    expect(screen.getByLabelText(/^password/i)).toHaveValue('');
-  });
-
-  it('the Site Owner card still works without an email setting (the person types it)', () => {
-    vi.stubEnv('VITE_SHOW_DEMO_ACCOUNTS', 'true');
-    vi.stubEnv('VITE_SITE_OWNER_EMAIL', '');
-    mount();
-    fireEvent.click(screen.getByText('Site Owner').closest('button'));
-    expect(screen.getByLabelText(/email/i)).toHaveValue('');
-    expect(screen.getByLabelText(/^password/i)).toHaveValue('');
   });
 });

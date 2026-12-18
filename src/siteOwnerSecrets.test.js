@@ -22,10 +22,10 @@ describe('Site Owner: nothing secret in the browser code, and the old editor is 
     expect(hits).toEqual([]);
   });
 
-  it('the login page never puts a password in the Site Owner card', () => {
+  it('the login page has no Site Owner or SuperAdmin card and no Site Owner email setting', () => {
     const text = fs.readFileSync(path.join(SRC, 'pages/LoginPage.jsx'), 'utf8');
-    const card = text.slice(text.indexOf("roleId: 'siteowner'"), text.indexOf("roleId: 'siteowner'") + 600);
-    expect(card).toMatch(/password: ''/);
+    expect(text).not.toMatch(/roleId: 'siteowner'|roleId: 'superadmin'|siteOwnerEmailHint|superadmin@taskflow/);
+    expect(fs.readFileSync(path.join(SRC, 'config/demoAccounts.js'), 'utf8')).not.toMatch(/SITE_OWNER/);
   });
 
   it('the SuperAdmin dashboard no longer edits the developer details', () => {

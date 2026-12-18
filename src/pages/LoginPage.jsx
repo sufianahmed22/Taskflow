@@ -6,20 +6,18 @@ import { Button, Input } from '../components/ui';
 import SEO from '../components/common/SEO';
 import AuthCard from '../components/common/AuthCard';
 import TwoStepLogin from '../components/common/TwoStepLogin';
-import { demoAccountsEnabled, siteOwnerEmailHint } from '../config/demoAccounts';
+import { demoAccountsEnabled } from '../config/demoAccounts';
 import {
   LogIn,
   Mail,
   Lock,
   AlertCircle,
   Layers,
-  ShieldCheck,
   Building,
   UserCheck,
   Users,
   Sparkles,
   Check,
-  Globe,
 } from 'lucide-react';
 
 export default function LoginPage() {
@@ -61,18 +59,6 @@ export default function LoginPage() {
 
   const demoAccounts = [
     {
-      roleId: 'superadmin',
-      role: 'Super Admin',
-      name: 'Super Admin',
-      email: 'superadmin@taskflow.dev',
-      password: 'Password123!',
-      badge: '👑 Invisible Observer',
-      badgeColor: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800',
-      desc: 'Centralized Platform Oversight: inspects all workspaces & owners in invisible read-only audit mode',
-      icon: ShieldCheck,
-      iconColor: 'text-amber-600 bg-amber-50 dark:text-amber-400 dark:bg-amber-950/40',
-    },
-    {
       roleId: 'owner',
       role: 'Workspace Owner',
       name: 'Alex Vance',
@@ -107,18 +93,6 @@ export default function LoginPage() {
       desc: 'Runs live project timers, completes 24h tasks & submits for review',
       icon: Users,
       iconColor: 'text-emerald-600 bg-emerald-50 dark:text-emerald-400 dark:bg-emerald-950/40',
-    },
-    {
-      roleId: 'siteowner',
-      role: 'Site Owner',
-      name: 'Website owner',
-      email: siteOwnerEmailHint(),
-      password: '', // never kept in the browser code: type the password you set in the server settings
-      badge: '🌐 Website owner',
-      badgeColor: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800',
-      desc: 'Edits the developer details shown on Home and About. Type the password from your server settings.',
-      icon: Globe,
-      iconColor: 'text-sky-600 bg-sky-50 dark:text-sky-400 dark:bg-sky-950/40',
     },
   ];
 

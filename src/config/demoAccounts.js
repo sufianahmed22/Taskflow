@@ -9,5 +9,3 @@ export const demoAccountsEnabled = () => {
   return !import.meta.env.PROD;
 };
 
-// The Site Owner's email is not a secret, so it may help fill the box. The PASSWORD never lives in the browser code.
-export const siteOwnerEmailHint = () => String(import.meta.env.VITE_SITE_OWNER_EMAIL || '').trim();

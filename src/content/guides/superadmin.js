@@ -32,7 +32,7 @@ export const superadmin = {
       'Read sign-ups, active workspaces and how many new people come back. The tables hold the same numbers as the chart.',
     ]),
   ],
-  can: ['See every workspace, project and task.', 'Edit the public developer profile shown on your Dashboard.'],
+  can: ['See every workspace, project and task.'],
   cannot: [
     'Create or delete workspaces, projects or tasks.',
     'Change roles, invite people or remove people.',
