@@ -39,7 +39,7 @@ Copy `.env.example` to `.env`. Never commit `.env`. Every `VITE_` value ends up 
 | :--- | :--- |
 | `VITE_API_BASE_URL` | API address including `/api`, e.g. `http://localhost:5000/api` |
 | `VITE_SOCKET_URL` | Real-time server (the API address without `/api`) |
-| `VITE_SITE_URL` | Public address of this site, no trailing slash. Used for the sitemap, `robots.txt` and share tags |
+| `VITE_SITE_URL` | Public address of this site, no trailing slash. Used for the canonical link and share tags in `index.html` |
 | `VITE_STRIPE_PUBLISHABLE_KEY` | Stripe **publishable test** key (`pk_test_...`) |
 | `VITE_GOOGLE_CLIENT_ID` | Google sign-in (optional) |
 | `VITE_VAPID_PUBLIC_KEY` | Web push public key (optional) |
