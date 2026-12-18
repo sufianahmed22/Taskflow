@@ -15,6 +15,12 @@ import FrameSwitch from './components/layout/FrameSwitch';
 
 // The dashboard shell is only needed after sign-in, so visitors on the public pages do not download it
 const SiteDetailsPage = lazyPage(() => import('./pages/SiteDetailsPage'));
+const SiteDashboardPage = lazyPage(() => import('./pages/SiteDashboardPage'));
+const SiteVisitorsPage = lazyPage(() => import('./pages/SiteVisitorsPage'));
+const SiteSeoPage = lazyPage(() => import('./pages/SiteSeoPage'));
+const SitePerformancePage = lazyPage(() => import('./pages/SitePerformancePage'));
+const SiteHealthPage = lazyPage(() => import('./pages/SiteHealthPage'));
+const SiteBillingPage = lazyPage(() => import('./pages/SiteBillingPage'));
 const PricingPage = lazyPage(() => import('./pages/PricingPage'));
 const BillingCheckoutPage = lazyPage(() => import('./pages/BillingCheckoutPage'));
 const BillingSuccessPage = lazyPage(() => import('./pages/BillingSuccessPage'));
@@ -51,6 +57,7 @@ const VerifyEmailPage = lazyPage(() => import('./pages/VerifyEmailPage'));
 const UnsubscribePage = lazyPage(() => import('./pages/UnsubscribePage'));
 import ScrollToTop from './components/common/ScrollToTop';
 import PlanLimitWatcher from './components/billing/PlanLimitWatcher';
+import PageViewTracker from './components/common/PageViewTracker';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -75,6 +82,7 @@ export default function App() {
                   <TourProvider>
                   <ScrollToTop />
                   <PlanLimitWatcher />
+                  <PageViewTracker />
                   <DemoScope>
                   <Routes>
                     {/* Public Informational, Marketing & Auth Pages (with Public Navbar & Footer) */}
@@ -110,7 +118,13 @@ export default function App() {
                         <Route path="/leaderboard" element={<LeaderboardPage />} />
                         <Route path="/settings" element={<SettingsPage />} />
                         <Route path="/admin" element={<AdminOverviewPage />} />
-                        <Route path="/site" element={<SiteDetailsPage />} />
+                        <Route path="/site" element={<SiteDashboardPage />} />
+                        <Route path="/site/visitors" element={<SiteVisitorsPage />} />
+                        <Route path="/site/seo" element={<SiteSeoPage />} />
+                        <Route path="/site/performance" element={<SitePerformancePage />} />
+                        <Route path="/site/health" element={<SiteHealthPage />} />
+                        <Route path="/site/billing" element={<SiteBillingPage />} />
+                        <Route path="/site/developer" element={<SiteDetailsPage />} />
                         <Route path="/billing/checkout" element={<BillingCheckoutPage />} />
                         <Route path="/billing/success" element={<BillingSuccessPage />} />
                         <Route path="/billing/cancelled" element={<BillingCancelledPage />} />

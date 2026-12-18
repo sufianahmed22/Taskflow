@@ -1,6 +1,7 @@
 import React from 'react';
 import { Shield, Lock, Eye, Database, FileCheck } from 'lucide-react';
 import SEO from '../components/common/SEO';
+import { SITE_DASH_TEXT } from '../content/labels';
 
 export default function PrivacyPage() {
   return (
@@ -46,6 +47,7 @@ export default function PrivacyPage() {
           <p className="text-slate-500 text-xs dark:text-slate-400">
             We do not use advertising cookies, tracking pixels, or third-party behavioral profiling trackers.
           </p>
+          <p className="text-slate-500 text-xs dark:text-slate-400">{SITE_DASH_TEXT.privacyPage}</p>
         </section>
 
         <section className="space-y-2">

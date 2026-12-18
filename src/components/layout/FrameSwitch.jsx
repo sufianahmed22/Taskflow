@@ -7,7 +7,7 @@ import SiteLayout from './SiteLayout';
 
 const AppLayout = lazyPage(() => import('./AppLayout'));
 
-// The Site Owner has no workspaces, so they get a small frame and only two pages (/site and /settings).
+// The Site Owner has no workspaces, so they get their own frame with the website tabs (/site and everything under it) and /settings.
 // Everyone else gets the normal app, and /site is not for them.
 const SITE_OWNER_PAGES = ['/site', '/settings'];
 

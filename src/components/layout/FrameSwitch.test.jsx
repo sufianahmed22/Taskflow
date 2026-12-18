@@ -18,6 +18,8 @@ const mountAt = (path) =>
           <Route path="/projects" element={<p>projects page</p>} />
           <Route path="/settings" element={<p>settings page</p>} />
           <Route path="/site" element={<p>site page</p>} />
+          <Route path="/site/seo" element={<p>seo page</p>} />
+          <Route path="/site/visitors" element={<p>visitors page</p>} />
         </Route>
       </Routes>
     </MemoryRouter></ThemeProvider>
@@ -29,7 +31,9 @@ describe('the Site Owner gets a small frame and only two pages', () => {
     mountAt('/dashboard');
     expect(await screen.findByText('site page')).toBeInTheDocument();
     expect(screen.queryByTestId('app-layout')).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Website details/ })).toBeInTheDocument();
+    for (const name of ['Dashboard', 'Visitors', 'SEO', 'Loading speed', 'Site health', 'Billing', 'Developer settings', 'Settings']) {
+      expect(screen.getByRole('link', { name })).toBeInTheDocument();
+    }
     expect(screen.getByRole('button', { name: /Sign out/ })).toBeInTheDocument();
   });
 
@@ -44,13 +48,29 @@ describe('the Site Owner gets a small frame and only two pages', () => {
   });
 
   it('has the theme switch and a labelled menu', () => {
+    currentUser = { _id: 's1', name: 'Web Owner', email: 'web@example.com', isSiteOwner: true };
     mountAt('/site');
     expect(screen.getByRole('navigation', { name: 'Website owner menu' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Switch to dark mode' })).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Switch to dark mode' }).length).toBeGreaterThan(0);
+  });
+
+  it('may open the tabs under /site', async () => {
+    mountAt('/site/seo');
+    expect(await screen.findByText('seo page')).toBeInTheDocument();
   });
 });
 
 describe('everyone else', () => {
+  it('is kept out of every /site tab', async () => {
+    currentUser = { _id: 'u2', name: 'Bob', email: 'bob@example.com' };
+    for (const path of ['/site/seo', '/site/visitors']) {
+      const { unmount } = mountAt(path);
+      expect(await screen.findByText('dashboard page')).toBeInTheDocument();
+      expect(screen.queryByText('seo page')).not.toBeInTheDocument();
+      unmount();
+    }
+  });
+
   it('gets the normal app, and /site is not for them', async () => {
     currentUser = { _id: 'u1', name: 'Ann', email: 'ann@example.com' };
     mountAt('/site');

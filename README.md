@@ -10,6 +10,7 @@ The API is the separate [`server`](../server) project. It must be running (or de
 - **Work:** board, list and calendar views; filters and saved views; bulk edit; blockers; repeating tasks; file attachments; `@mentions`; timer; review flow; problem flags
 - **People and points:** leaderboard, badges, streaks, roles (Owner, Admin, Supervisor, Member, SuperAdmin)
 - **Reports:** charts, workload, timesheets, burndown and velocity, CSV export, activity log
+- **Site Owner area:** sidebar with Dashboard, Visitors (cookie-free page views), SEO check, Loading speed, Site health, Billing and Developer settings
 - **Plans and billing:** Free, Pro ($9) and Business ($30) with Stripe in **test mode** only (no real money)
 - **Everything else:** interactive tutorials, global search (`Ctrl+K`), light/dark theme, works at 360px width, keyboard and screen-reader friendly
 
